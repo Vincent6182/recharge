@@ -6,7 +6,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Charge Scénic">
-  <meta name="theme-color" content="#0A0B0E">
+  <meta name="theme-color" content="#0B0C0E">
+  <link rel="icon" type="image/png" sizes="512x512" href="./recharge.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./recharge.png">
+  <link rel="manifest" href="./manifest.json">
   <title>Charge Scénic — E-Tech 87 kWh</title>
 
   <style>
@@ -1708,50 +1711,6 @@
       'use strict';
 
       /* ========================================================================
-         1. ICÔNE PWA APPLE-TOUCH-ICON (CANVAS : FOND NOIR + ÉCLAIR BLEU/ROSE)
-         ======================================================================== */
-      function generateAppleIcon() {
-        try {
-          if (document.querySelector('link[rel="apple-touch-icon"]')) return;
-          const c = document.createElement('canvas');
-          c.width = 180;
-          c.height = 180;
-          const ctx = c.getContext('2d');
-
-          ctx.fillStyle = '#0A0B0E';
-          ctx.fillRect(0, 0, 180, 180);
-
-          const halo = ctx.createRadialGradient(90, 90, 8, 90, 90, 84);
-          halo.addColorStop(0, 'rgba(155, 81, 224, 0.35)');
-          halo.addColorStop(1, 'rgba(10, 11, 14, 0)');
-          ctx.fillStyle = halo;
-          ctx.fillRect(0, 0, 180, 180);
-
-          const grad = ctx.createLinearGradient(54, 30, 126, 150);
-          grad.addColorStop(0, '#00B4F0');
-          grad.addColorStop(0.52, '#9B51E0');
-          grad.addColorStop(1, '#F74C8A');
-
-          ctx.beginPath();
-          ctx.moveTo(104, 28);
-          ctx.lineTo(52, 98);
-          ctx.lineTo(88, 98);
-          ctx.lineTo(76, 152);
-          ctx.lineTo(128, 82);
-          ctx.lineTo(92, 82);
-          ctx.closePath();
-          ctx.fillStyle = grad;
-          ctx.fill();
-
-          const link = document.createElement('link');
-          link.rel = 'apple-touch-icon';
-          link.sizes = '180x180';
-          link.href = c.toDataURL('image/png');
-          document.head.appendChild(link);
-        } catch (e) {}
-      }
-
-      /* ========================================================================
          2. CONSTANTES & CONFIGURATION
          ======================================================================== */
       const STORAGE_SETTINGS_KEY = 'chargeScenic_settings_v3';
@@ -2720,7 +2679,6 @@
       /* ========================================================================
          13. INITIALISATION
          ======================================================================== */
-      generateAppleIcon();
       initCarImage();
       setupDualSlider();
       setupPowerSlider();
