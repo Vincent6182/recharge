@@ -1,6 +1,6 @@
 {
-  "name": "Charge Scénic",
-  "short_name": "Charge Scénic",
+  "name": "Charge",
+  "short_name": "Charge",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
