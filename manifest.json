@@ -1,0 +1,17 @@
+{
+  "name": "Charge Scénic",
+  "short_name": "Charge Scénic",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0A0B0E",
+  "theme_color": "#0B0C0E",
+  "icons": [
+    {
+      "src": "./recharge.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
