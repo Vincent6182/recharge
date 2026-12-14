@@ -1334,20 +1334,20 @@
         </button>
       </div>
 
-      <!-- Résumé 30% -> 80% + barre batterie + synthèse -->
+      <!-- Résumé 20% -> 60% + barre batterie + synthèse -->
       <div class="hero-stats">
         <div class="hero-soc-flow tabular">
-          <span id="heroStartSoc">30%</span>
+          <span id="heroStartSoc">20%</span>
           <span class="hero-soc-arrow">→</span>
-          <span id="heroEndSoc">80%</span>
+          <span id="heroEndSoc">60%</span>
         </div>
         <div class="hero-bar-shell">
-          <div id="heroBarStart" class="hero-bar-start" style="width: 30%;"></div>
-          <div id="heroBarGain" class="hero-bar-gain" style="left: 30%; width: 50%;"></div>
+          <div id="heroBarStart" class="hero-bar-start" style="width: 20%;"></div>
+          <div id="heroBarGain" class="hero-bar-gain" style="left: 20%; width: 40%;"></div>
           <div class="hero-bar-80"></div>
         </div>
         <div id="heroSummaryLine" class="hero-summary-line tabular">
-          Fin à <strong>01:37 (J+1)</strong> • <strong>+256 km</strong> mixte
+          Début à <strong>13:18</strong> • <strong>04h42</strong> • <strong>+205 km</strong> mixte
         </div>
       </div>
     </header>
@@ -1363,20 +1363,20 @@
           <span id="locationEffTag" class="section-meta tabular">Rendement 90 %</span>
         </div>
         <div class="location-grid" id="locationGrid">
-          <button type="button" class="loc-tile active" data-loc="work">
-            <svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-            <span class="loc-name">Travail</span>
-            <span class="loc-sub tabular">7,4 kW · 0€</span>
+          <button type="button" class="loc-tile" data-loc="home_domestic">
+            <svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="9" y1="10" x2="9" y2="10.01" stroke-width="2.5"/><line x1="15" y1="10" x2="15" y2="10.01" stroke-width="2.5"/><line x1="12" y1="15" x2="12" y2="16.5"/></svg>
+            <span class="loc-name">Domicile Prise</span>
+            <span class="loc-sub tabular">2,3 kW</span>
           </button>
           <button type="button" class="loc-tile" data-loc="home_reinforced">
             <svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M12 12v5"/></svg>
             <span class="loc-name">Domicile Renforcé</span>
             <span class="loc-sub tabular">3,7 kW</span>
           </button>
-          <button type="button" class="loc-tile" data-loc="home_domestic">
-            <svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="9" y1="10" x2="9" y2="10.01" stroke-width="2.5"/><line x1="15" y1="10" x2="15" y2="10.01" stroke-width="2.5"/><line x1="12" y1="15" x2="12" y2="16.5"/></svg>
-            <span class="loc-name">Domicile Prise</span>
-            <span class="loc-sub tabular">2,3 kW</span>
+          <button type="button" class="loc-tile active" data-loc="work">
+            <svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            <span class="loc-name">Travail</span>
+            <span class="loc-sub tabular">7,4 kW · 0€</span>
           </button>
           <button type="button" class="loc-tile" data-loc="city">
             <svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="10" height="18" rx="1.5"/><path d="M14 8h4a2 2 0 0 1 2 2v11H14"/><line x1="8" y1="7" x2="10" y2="7"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/></svg>
@@ -1397,7 +1397,7 @@
       <section class="card">
         <div class="card-header">
           <h2 class="section-title">Niveau de batterie</h2>
-          <span id="socDeltaTag" class="section-meta tabular">+50 %</span>
+          <span id="socDeltaTag" class="section-meta tabular">+40 %</span>
         </div>
 
         <div class="soc-header-row">
@@ -1405,7 +1405,7 @@
           <div id="boxStartSoc" class="soc-side target-pill-box">
             <div class="soc-meta-col">
               <span class="soc-label">Début</span>
-              <span id="startSocVal" class="soc-value blue tabular">30%</span>
+              <span id="startSocVal" class="soc-value blue tabular">20%</span>
             </div>
             <button type="button" class="target-btn" data-target="startSoc" aria-label="Calculer le pourcentage de début" title="Calculer le % de début">
               <span class="target-glass">
@@ -1418,7 +1418,7 @@
           <div id="boxEndSoc" class="soc-side right target-pill-box">
             <div class="soc-meta-col">
               <span class="soc-label">Cible</span>
-              <span id="endSocVal" class="soc-value pink tabular">80%</span>
+              <span id="endSocVal" class="soc-value pink tabular">60%</span>
             </div>
             <button type="button" class="target-btn" data-target="endSoc" aria-label="Calculer le pourcentage cible" title="Calculer le % cible">
               <span class="target-glass">
@@ -1432,10 +1432,10 @@
         <div id="dualSlider" class="dual-slider-wrap" role="group" aria-label="Curseur niveau de batterie">
           <div class="dual-track">
             <div class="dual-ticks"></div>
-            <div id="dualFill" class="dual-fill" style="left: 30%; width: 50%;"></div>
+            <div id="dualFill" class="dual-fill" style="left: 20%; width: 40%;"></div>
           </div>
-          <div id="thumbStart" class="dual-thumb start" style="left: 30%;" role="slider" tabindex="0" aria-label="Pourcentage de début" aria-valuemin="0" aria-valuemax="99" aria-valuenow="30"></div>
-          <div id="thumbEnd" class="dual-thumb end" style="left: 80%;" role="slider" tabindex="0" aria-label="Pourcentage cible" aria-valuemin="1" aria-valuemax="100" aria-valuenow="80"></div>
+          <div id="thumbStart" class="dual-thumb start" style="left: 20%;" role="slider" tabindex="0" aria-label="Pourcentage de début" aria-valuemin="0" aria-valuemax="99" aria-valuenow="20"></div>
+          <div id="thumbEnd" class="dual-thumb end" style="left: 60%;" role="slider" tabindex="0" aria-label="Pourcentage cible" aria-valuemin="1" aria-valuemax="100" aria-valuenow="60"></div>
         </div>
         <div class="slider-scale-labels tabular">
           <span>0%</span><span>20%</span><span>40%</span><span>60%</span><span>80%</span><span>100%</span>
@@ -1450,15 +1450,15 @@
       <section class="card">
         <div class="card-header">
           <h2 class="section-title">Horaires & Durée</h2>
-          <span id="activeTargetLabel" class="section-meta">Calcul : Heure de fin</span>
+          <span id="activeTargetLabel" class="section-meta">Calcul : Heure de début</span>
         </div>
 
         <div class="time-row-wrap">
           <!-- Heure de début -->
-          <div id="boxStartTime" class="time-col">
+          <div id="boxStartTime" class="time-col is-target-box">
             <div class="time-col-top">
-              <span class="time-col-label">Début</span>
-              <button type="button" class="target-btn" data-target="startTime" aria-label="Calculer l'heure de début" title="Calculer l'heure de début">
+              <span class="time-col-label">Début<span id="jMinusTag" class="jplus-tag" style="display:none;">J-1</span></span>
+              <button type="button" class="target-btn is-target" data-target="startTime" aria-label="Calculer l'heure de début" title="Calculer l'heure de début">
                 <span class="target-glass">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.8 2.6c.2-.6 1.1-.6 1.3 0l1.5 4.4c.4 1.2 1.3 2.1 2.5 2.5l4.4 1.5c.6.2.6 1.1 0 1.3l-4.4 1.5c-1.2.4-2.1 1.3-2.5 2.5l-1.5 4.4c-.2.6-1.1.6-1.3 0l-1.5-4.4c-.4-1.2-1.3-2.1-2.5-2.5l-4.4-1.5c-.6-.2-.6-1.1 0-1.3l4.4-1.5c1.2-.4 2.1-1.3 2.5-2.5l1.5-4.4z"/><path d="M18.4 3.2c.1-.3.6-.3.7 0l.6 1.7c.2.5.6.9 1.1 1.1l1.7.6c.3.1.3.6 0 .7l-1.7.6c-.5.2-.9.6-1.1 1.1l-.6 1.7c-.1.3-.6.3-.7 0l-.6-1.7c-.2-.5-.6-.9-1.1-1.1l-1.7-.6c-.3-.1-.3-.6 0-.7l1.7-.6c.5-.2.9-.6 1.1-1.1l.6-1.7z"/></svg>
                 </span>
@@ -1480,23 +1480,23 @@
               </button>
             </div>
             <button type="button" id="durationTrigger" class="duration-trigger tabular" aria-label="Modifier la durée">
-              <span id="durationDisplay">05h52</span>
+              <span id="durationDisplay">04h42</span>
             </button>
           </div>
 
           <span class="time-sep" aria-hidden="true">⇆</span>
 
           <!-- Heure de fin -->
-          <div id="boxEndTime" class="time-col is-target-box">
+          <div id="boxEndTime" class="time-col">
             <div class="time-col-top">
               <span class="time-col-label">Fin<span id="jPlusTag" class="jplus-tag" style="display:none;">J+1</span></span>
-              <button type="button" class="target-btn is-target" data-target="endTime" aria-label="Calculer l'heure de fin" title="Calculer l'heure de fin">
+              <button type="button" class="target-btn" data-target="endTime" aria-label="Calculer l'heure de fin" title="Calculer l'heure de fin">
                 <span class="target-glass">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.8 2.6c.2-.6 1.1-.6 1.3 0l1.5 4.4c.4 1.2 1.3 2.1 2.5 2.5l4.4 1.5c.6.2.6 1.1 0 1.3l-4.4 1.5c-1.2.4-2.1 1.3-2.5 2.5l-1.5 4.4c-.2.6-1.1.6-1.3 0l-1.5-4.4c-.4-1.2-1.3-2.1-2.5-2.5l-4.4-1.5c-.6-.2-.6-1.1 0-1.3l4.4-1.5c1.2-.4 2.1-1.3 2.5-2.5l1.5-4.4z"/><path d="M18.4 3.2c.1-.3.6-.3.7 0l.6 1.7c.2.5.6.9 1.1 1.1l1.7.6c.3.1.3.6 0 .7l-1.7.6c-.5.2-.9.6-1.1 1.1l-.6 1.7c-.1.3-.6.3-.7 0l-.6-1.7c-.2-.5-.6-.9-1.1-1.1l-1.7-.6c-.3-.1-.3-.6 0-.7l1.7-.6c.5-.2.9-.6 1.1-1.1l.6-1.7z"/></svg>
                 </span>
               </button>
             </div>
-            <input type="time" id="endTimeInput" class="time-input-native tabular" aria-label="Heure de fin">
+            <input type="time" id="endTimeInput" class="time-input-native tabular" value="18:00" aria-label="Heure de fin">
           </div>
         </div>
       </section>
@@ -1558,16 +1558,16 @@
         <div class="metrics-box cols-3 tabular">
           <div class="metric-item">
             <span class="metric-label">Énergie utile</span>
-            <span id="bilUsefulKwh" class="metric-val">43,5 kWh</span>
+            <span id="bilUsefulKwh" class="metric-val">34,8 kWh</span>
           </div>
           <div class="metric-item">
             <span id="bilLossLabel" class="metric-label">Pertes (10 %)</span>
-            <span id="bilLossKwh" class="metric-val text-amber">4,8 kWh</span>
+            <span id="bilLossKwh" class="metric-val text-amber">3,9 kWh</span>
             <span id="bilLossEuro" class="metric-sub">0,00 €</span>
           </div>
           <div class="metric-item">
             <span class="metric-label">Total appelé</span>
-            <span id="bilDrawnKwh" class="metric-val">48,3 kWh</span>
+            <span id="bilDrawnKwh" class="metric-val">38,7 kWh</span>
           </div>
         </div>
 
@@ -1575,12 +1575,12 @@
         <div class="metrics-box cols-2 tabular">
           <div class="metric-item">
             <span class="metric-label">Ville / Mixte</span>
-            <span id="bilKmCity" class="metric-val text-blue">+256 km</span>
+            <span id="bilKmCity" class="metric-val text-blue">+205 km</span>
             <span id="bilKmCitySub" class="metric-sub">17,0 kWh/100 km</span>
           </div>
           <div class="metric-item">
             <span class="metric-label">Autoroute (130 km/h)</span>
-            <span id="bilKmHighway" class="metric-val text-blue">+189 km</span>
+            <span id="bilKmHighway" class="metric-val text-blue">+151 km</span>
             <span id="bilKmHighwaySub" class="metric-sub">23,0 kWh/100 km</span>
           </div>
         </div>
@@ -1613,7 +1613,7 @@
             <span class="dur-box-label">Heures</span>
             <div class="dur-stepper">
               <button type="button" id="durHourMinus" class="step-btn" aria-label="Moins 1 heure">−</button>
-              <span id="durHourVal" class="dur-num">5</span>
+              <span id="durHourVal" class="dur-num">4</span>
               <button type="button" id="durHourPlus" class="step-btn" aria-label="Plus 1 heure">+</button>
             </div>
           </div>
@@ -1621,7 +1621,7 @@
             <span class="dur-box-label">Minutes</span>
             <div class="dur-stepper">
               <button type="button" id="durMinMinus" class="step-btn" aria-label="Moins 5 minutes">−</button>
-              <span id="durMinVal" class="dur-num">50</span>
+              <span id="durMinVal" class="dur-num">45</span>
               <button type="button" id="durMinPlus" class="step-btn" aria-label="Plus 5 minutes">+</button>
             </div>
           </div>
@@ -1711,7 +1711,7 @@
       'use strict';
 
       /* ========================================================================
-         2. CONSTANTES & CONFIGURATION
+         1. CONSTANTES & CONFIGURATION
          ======================================================================== */
       const STORAGE_SETTINGS_KEY = 'chargeScenic_settings_v3';
       const STORAGE_CAR_KEY = 'chargeScenic_carImg';
@@ -1727,15 +1727,15 @@
       };
 
       const SEASONS = {
-        summer: { label: 'Été', city: 15.5, highway: 21.5 },
+        summer: { label: 'Été',       city: 15.5, highway: 21.5 },
         mid:    { label: 'Mi-Saison', city: 17.0, highway: 23.0 },
-        winter: { label: 'Hiver', city: 20.5, highway: 26.5 }
+        winter: { label: 'Hiver',     city: 20.5, highway: 26.5 }
       };
 
       const LOCATIONS = {
-        work:            { name: 'Travail',           type: 'ac', defaultPower: 7.4, eff: 0.90, min: 1.4, max: 7.4, step: 0.1, notches: [1.8, 2.3, 3.0, 3.7, 5.0, 7.4] },
-        home_reinforced: { name: 'Domicile Renforcé', type: 'ac', defaultPower: 3.7, eff: 0.87, min: 1.4, max: 7.4, step: 0.1, notches: [1.8, 2.3, 3.0, 3.7, 5.0, 7.4] },
         home_domestic:   { name: 'Domicile Prise',    type: 'ac', defaultPower: 2.3, eff: 0.84, min: 1.4, max: 7.4, step: 0.1, notches: [1.8, 2.3, 3.0, 3.7, 5.0, 7.4] },
+        home_reinforced: { name: 'Domicile Renforcé', type: 'ac', defaultPower: 3.7, eff: 0.87, min: 1.4, max: 7.4, step: 0.1, notches: [1.8, 2.3, 3.0, 3.7, 5.0, 7.4] },
+        work:            { name: 'Travail',           type: 'ac', defaultPower: 7.4, eff: 0.90, min: 1.4, max: 7.4, step: 0.1, notches: [1.8, 2.3, 3.0, 3.7, 5.0, 7.4] },
         city:            { name: 'Ville AC',          type: 'ac', defaultPower: 7.4, eff: 0.90, min: 1.4, max: 7.4, step: 0.1, notches: [1.8, 2.3, 3.0, 3.7, 5.0, 7.4] },
         highway:         { name: 'Autoroute DC',      type: 'dc', defaultPower: 150, eff: 0.92, min: 30,  max: 150, step: 5,   notches: [50, 75, 100, 125, 150] }
       };
@@ -1751,9 +1751,32 @@
       const MONTHS_FR = ['Janv.', 'Févr.', 'Mars', 'Avr.', 'Mai', 'Juin', 'Juil.', 'Août', 'Sept.', 'Oct.', 'Nov.', 'Déc.'];
 
       /* ========================================================================
+         2. PERSISTANCE DES RÉGLAGES
+         ======================================================================== */
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_SETTINGS_KEY);
+          if (!raw) return Object.assign({}, DEFAULT_SETTINGS);
+          const parsed = JSON.parse(raw);
+          return Object.assign({}, DEFAULT_SETTINGS, parsed);
+        } catch (err) {
+          return Object.assign({}, DEFAULT_SETTINGS);
+        }
+      }
+
+      function saveSettings() {
+        try {
+          localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings));
+        } catch (err) {
+          // Stockage privé ou quota dépassé : on ignore silencieusement
+        }
+      }
+
+      /* ========================================================================
          3. ÉTAT GLOBAL
          ======================================================================== */
       let settings = loadSettings();
+      let toastTimer = null;
 
       function detectSeason() {
         const m = new Date().getMonth() + 1;
@@ -1772,178 +1795,22 @@
         powerKw: 7.4,
         season: detectSeason(),
         preconditioned: true,
-        startSoc: 30,
-        endSoc: 80,
+        startSoc: 20,
+        endSoc: 60,
         startMinutes: getRoundedNowMins(),
-        endMinutes: 0,
-        durationMinutes: 0,
-        targetVar: 'endTime'
+        endMinutes: 18 * 60,
+        durationMinutes: 282,
+        targetVar: 'startTime'
       };
 
       /* ========================================================================
-         4. UTILITAIRES
-         ======================================================================== */
-      function loadSettings() {
-        try {
-          const raw = localStorage.getItem(STORAGE_SETTINGS_KEY);
-          return raw ? Object.assign({}, DEFAULT_SETTINGS, JSON.parse(raw)) : Object.assign({}, DEFAULT_SETTINGS);
-        } catch (e) {
-          return Object.assign({}, DEFAULT_SETTINGS);
-        }
-      }
-
-      function saveSettings() {
-        try { localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
-      }
-
-      let toastTimer = null;
-      function showToast(msg) {
-        const t = el.iosToast;
-        t.textContent = msg;
-        t.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
-      }
-
-      function fmtNum(n, dec) {
-        return Number(n).toFixed(dec).replace('.', ',');
-      }
-
-      function fmtEuro(n) {
-        return fmtNum(n, 2) + ' €';
-      }
-
-      function minsToInput(mins) {
-        const m = ((Math.round(mins) % 1440) + 1440) % 1440;
-        return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-      }
-
-      function minsToHM(mins) {
-        const m = Math.max(0, Math.round(mins));
-        const h = Math.floor(m / 60);
-        const r = m % 60;
-        return String(h).padStart(2, '0') + 'h' + String(r).padStart(2, '0');
-      }
-
-      function parseInputMins(str) {
-        if (!str || !str.includes(':')) return 0;
-        const [h, m] = str.split(':').map((v) => parseInt(v, 10) || 0);
-        return (h * 60 + m) % 1440;
-      }
-
-      function formatRegDateLabel(ym) {
-        const [y, m] = (ym || '2026-06').split('-').map((v) => parseInt(v, 10));
-        return `${MONTHS_FR[(m || 6) - 1]} ${y || 2026}`;
-      }
-
-      /* ========================================================================
-         5. MODÈLE SOH & COURBES DE CHARGE (INTÉGRATION PAR PAS DE 1 %)
-         ======================================================================== */
-      function computeSoh() {
-        const [y, m] = (settings.regDate || '2026-06').split('-').map((v) => parseInt(v, 10));
-        const reg = new Date(y || 2026, (m || 6) - 1, 1);
-        const ageYears = Math.max(0, (Date.now() - reg.getTime()) / (1000 * 60 * 60 * 24 * 365.25));
-
-        const deg = ageYears <= 1 ? ageYears * 2.5 : 2.5 + (ageYears - 1) * 1.2;
-        const autoSoh = Math.max(50, Math.min(100, 100 - deg));
-        const autoCap = NEW_CAPACITY_KWH * (autoSoh / 100);
-
-        const parsedManual = parseFloat(settings.manualCapValue);
-        const isManual = !isNaN(parsedManual) && settings.manualCapValue !== '';
-        const usableCap = isManual ? Math.max(40, Math.min(90, parsedManual)) : autoCap;
-        const effSoh = (usableCap / NEW_CAPACITY_KWH) * 100;
-
-        return { autoSoh, autoCap, usableCap, effSoh, isManual };
-      }
-
-      function getDcKwAtSoc(soc, stationCap, winterPenalty) {
-        let kw;
-        if (soc <= 35) kw = 150;
-        else if (soc <= 80) kw = 150 - ((soc - 35) / 45) * 75;
-        else kw = 42;
-        if (winterPenalty) kw *= 0.80;
-        return Math.min(kw, stationCap);
-      }
-
-      function calcDurationHours(startSoc, endSoc, usableCap) {
-        if (endSoc <= startSoc) return 0;
-        const loc = LOCATIONS[state.location];
-        if (loc.type === 'ac') {
-          return (usableCap * ((endSoc - startSoc) / 100)) / state.powerKw;
-        }
-        const winterPen = state.season === 'winter' && !state.preconditioned;
-        let hrs = 0;
-        for (let s = startSoc; s < endSoc; s += 1) {
-          const next = Math.min(endSoc, s + 1);
-          const mid = (s + next) / 2;
-          hrs += (usableCap * ((next - s) / 100)) / getDcKwAtSoc(mid, state.powerKw, winterPen);
-        }
-        return hrs;
-      }
-
-      function calcEndSocFromDuration(startSoc, durHours, usableCap) {
-        if (durHours <= 0 || startSoc >= 100) {
-          return { soc: startSoc, limitAtHours: startSoc >= 100 ? 0 : null };
-        }
-        const loc = LOCATIONS[state.location];
-        if (loc.type === 'ac') {
-          const addedPct = ((state.powerKw * durHours) / usableCap) * 100;
-          if (startSoc + addedPct >= 100) {
-            const hrsToFull = (usableCap * ((100 - startSoc) / 100)) / state.powerKw;
-            return { soc: 100, limitAtHours: hrsToFull };
-          }
-          return { soc: Math.min(100, Math.round(startSoc + addedPct)), limitAtHours: null };
-        }
-        const winterPen = state.season === 'winter' && !state.preconditioned;
-        let elapsed = 0;
-        for (let s = startSoc; s < 100; s += 1) {
-          const next = Math.min(100, s + 1);
-          const mid = (s + next) / 2;
-          const stepH = (usableCap * ((next - s) / 100)) / getDcKwAtSoc(mid, state.powerKw, winterPen);
-          if (elapsed + stepH >= durHours) {
-            const frac = (durHours - elapsed) / stepH;
-            return { soc: Math.min(100, Math.round(s + (next - s) * frac)), limitAtHours: null };
-          }
-          elapsed += stepH;
-        }
-        return { soc: 100, limitAtHours: elapsed };
-      }
-
-      function calcStartSocFromDuration(endSoc, durHours, usableCap) {
-        if (durHours <= 0 || endSoc <= 0) {
-          return { soc: endSoc, hitZero: endSoc <= 0 };
-        }
-        const loc = LOCATIONS[state.location];
-        if (loc.type === 'ac') {
-          const removedPct = ((state.powerKw * durHours) / usableCap) * 100;
-          if (endSoc - removedPct <= 0) return { soc: 0, hitZero: true };
-          return { soc: Math.max(0, Math.round(endSoc - removedPct)), hitZero: false };
-        }
-        const winterPen = state.season === 'winter' && !state.preconditioned;
-        let elapsed = 0;
-        for (let s = endSoc; s > 0; s -= 1) {
-          const prev = Math.max(0, s - 1);
-          const mid = (s + prev) / 2;
-          const stepH = (usableCap * ((s - prev) / 100)) / getDcKwAtSoc(mid, state.powerKw, winterPen);
-          if (elapsed + stepH >= durHours) {
-            const frac = (durHours - elapsed) / stepH;
-            return { soc: Math.max(0, Math.round(s - (s - prev) * frac)), hitZero: false };
-          }
-          elapsed += stepH;
-        }
-        return { soc: 0, hitZero: true };
-      }
-
-      /* ========================================================================
-         6. RÉFÉRENCES DOM
+         4. RÉFÉRENCES DOM
          ======================================================================== */
       const el = {
         headerSohSubtitle: document.getElementById('headerSohSubtitle'),
         carImg: document.getElementById('carImg'),
         carPlaceholder: document.getElementById('carPlaceholder'),
         carFileInput: document.getElementById('carFileInput'),
-        iosToast: document.getElementById('iosToast'),
-
         heroStartSoc: document.getElementById('heroStartSoc'),
         heroEndSoc: document.getElementById('heroEndSoc'),
         heroBarStart: document.getElementById('heroBarStart'),
@@ -1972,10 +1839,11 @@
         endTimeInput: document.getElementById('endTimeInput'),
         durationTrigger: document.getElementById('durationTrigger'),
         durationDisplay: document.getElementById('durationDisplay'),
+        jMinusTag: document.getElementById('jMinusTag'),
         jPlusTag: document.getElementById('jPlusTag'),
 
-        seasonControl: document.getElementById('seasonControl'),
         seasonConsoTag: document.getElementById('seasonConsoTag'),
+        seasonControl: document.getElementById('seasonControl'),
         precondSwitch: document.getElementById('precondSwitch'),
         precondHint: document.getElementById('precondHint'),
         powerLabelPrefix: document.getElementById('powerLabelPrefix'),
@@ -2000,6 +1868,8 @@
         bilKmHighwaySub: document.getElementById('bilKmHighwaySub'),
         bilCostContainer: document.getElementById('bilCostContainer'),
 
+        iosToast: document.getElementById('iosToast'),
+
         durationBackdrop: document.getElementById('durationBackdrop'),
         closeDurationBtn: document.getElementById('closeDurationBtn'),
         durHourMinus: document.getElementById('durHourMinus'),
@@ -2012,8 +1882,8 @@
         openSettingsBtn: document.getElementById('openSettingsBtn'),
         settingsBackdrop: document.getElementById('settingsBackdrop'),
         closeSettingsBtn: document.getElementById('closeSettingsBtn'),
-        setRegDate: document.getElementById('setRegDate'),
         setSohSummary: document.getElementById('setSohSummary'),
+        setRegDate: document.getElementById('setRegDate'),
         setManualCapVal: document.getElementById('setManualCapVal'),
         btnImportCar: document.getElementById('btnImportCar'),
         btnRemoveCar: document.getElementById('btnRemoveCar'),
@@ -2026,172 +1896,306 @@
       };
 
       /* ========================================================================
-         7. GESTION PHOTO PNG DU VÉHICULE (ZÉRO SVG + EXPORT AUTONOME)
+         5. OUTILS DE FORMATAGE & FEEDBACK
          ======================================================================== */
-      function showCarImage(src) {
-        el.carImg.src = src;
-        el.carImg.classList.remove('hidden');
-        el.carPlaceholder.classList.remove('visible');
+      function fmtNum(val, decimals) {
+        const d = typeof decimals === 'number' ? decimals : 1;
+        return Number(val).toFixed(d).replace('.', ',');
       }
 
-      function showCarPlaceholder() {
-        el.carImg.classList.add('hidden');
-        el.carPlaceholder.classList.add('visible');
+      function fmtEuro(val) {
+        return `${fmtNum(val, 2)} €`;
       }
 
-      function initCarImage() {
-        let saved = null;
-        try { saved = localStorage.getItem(STORAGE_CAR_KEY); } catch (e) {}
+      function minsToInput(mins) {
+        const norm = ((Math.round(mins) % 1440) + 1440) % 1440;
+        const h = Math.floor(norm / 60);
+        const m = norm % 60;
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      }
 
-        el.carImg.addEventListener('error', () => {
-          showCarPlaceholder();
-        });
+      function inputToMins(str) {
+        if (!str || !str.includes(':')) return 0;
+        const parts = str.split(':');
+        const h = parseInt(parts[0], 10);
+        const m = parseInt(parts[1], 10);
+        if (Number.isNaN(h) || Number.isNaN(m)) return 0;
+        return ((h * 60 + m) % 1440 + 1440) % 1440;
+      }
 
-        el.carImg.addEventListener('load', () => {
-          el.carImg.classList.remove('hidden');
-          el.carPlaceholder.classList.remove('visible');
-        });
+      function minsToHM(totalMins) {
+        const safe = Math.max(0, Math.round(totalMins));
+        const h = Math.floor(safe / 60);
+        const m = safe % 60;
+        return `${String(h).padStart(2, '0')}h${String(m).padStart(2, '0')}`;
+      }
 
-        if (saved && saved.startsWith('data:image/')) {
-          showCarImage(saved);
-        } else {
-          // Si le fichier a déjà une data URL intégrée (export autonome), on la conserve
-          const currentSrc = el.carImg.getAttribute('src') || '';
-          if (currentSrc.startsWith('data:image/')) {
-            el.carImg.classList.remove('hidden');
-            el.carPlaceholder.classList.remove('visible');
-          } else if (el.carImg.complete && el.carImg.naturalWidth === 0) {
-            showCarPlaceholder();
-          }
+      function formatRegDateLabel(ym) {
+        if (!ym || !ym.includes('-')) return 'Juin 2026';
+        const parts = ym.split('-');
+        const year = parseInt(parts[0], 10);
+        const monthIdx = parseInt(parts[1], 10) - 1;
+        const mName = MONTHS_FR[monthIdx] || 'Juin';
+        return `${mName} ${year}`;
+      }
+
+      function showToast(msg) {
+        el.iosToast.textContent = msg;
+        el.iosToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.iosToast.classList.remove('show');
+        }, 2300);
+      }
+
+      function triggerHaptic() {
+        if (navigator.vibrate) {
+          try { navigator.vibrate(5); } catch (e) {}
         }
       }
 
-      function triggerCarImport() {
-        el.carFileInput.value = '';
-        el.carFileInput.click();
-      }
-
-      el.carPlaceholder.addEventListener('click', triggerCarImport);
-      el.btnImportCar.addEventListener('click', triggerCarImport);
-
-      el.carFileInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          const dataUrl = reader.result;
-          if (typeof dataUrl === 'string' && dataUrl.startsWith('data:image/')) {
-            try { localStorage.setItem(STORAGE_CAR_KEY, dataUrl); } catch (err) {}
-            showCarImage(dataUrl);
-            showToast('Photo du Scénic intégrée');
-          }
-        };
-        reader.readAsDataURL(file);
-      });
-
-      el.btnRemoveCar.addEventListener('click', () => {
-        try { localStorage.removeItem(STORAGE_CAR_KEY); } catch (e) {}
-        el.carImg.setAttribute('src', './scenic.png');
-        showCarPlaceholder();
-        showToast('Photo retirée');
-      });
-
-      el.btnExportStandalone.addEventListener('click', () => {
-        let dataUrl = null;
-        try { dataUrl = localStorage.getItem(STORAGE_CAR_KEY); } catch (e) {}
-        if (!dataUrl) {
-          const attrSrc = el.carImg.getAttribute('src') || '';
-          if (attrSrc.startsWith('data:image/')) dataUrl = attrSrc;
-        }
-        if (!dataUrl) {
-          showToast('Importez d’abord une photo PNG');
-          return;
-        }
-
-        const docClone = document.documentElement.cloneNode(true);
-        // Nettoyer l'état transitoire dans le clone
-        docClone.querySelectorAll('.sheet-backdrop.open').forEach((n) => {
-          n.classList.remove('open');
-          n.setAttribute('aria-hidden', 'true');
-        });
-        const toastClone = docClone.querySelector('#iosToast');
-        if (toastClone) { toastClone.classList.remove('show'); toastClone.textContent = ''; }
-
-        const imgClone = docClone.querySelector('#carImg');
-        const phClone = docClone.querySelector('#carPlaceholder');
-        if (imgClone) {
-          imgClone.setAttribute('src', dataUrl);
-          imgClone.classList.remove('hidden');
-        }
-        if (phClone) {
-          phClone.classList.remove('visible');
-        }
-
-        const htmlString = '<!DOCTYPE html>\n' + docClone.outerHTML;
-        const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'index.html';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-        showToast('index.html autonome téléchargé');
-      });
-
-      /* ========================================================================
-         8. CRANS PUISSANCE & INDICATEURS CIBLES
-         ======================================================================== */
-      function renderPowerNotches() {
-        const loc = LOCATIONS[state.location];
-        el.powerTrack.querySelectorAll('.power-notch-dot').forEach((n) => n.remove());
-        loc.notches.forEach((val) => {
-          const pct = ((val - loc.min) / (loc.max - loc.min)) * 100;
-          const dot = document.createElement('div');
-          dot.className = 'power-notch-dot';
-          dot.style.left = `${pct}%`;
-          el.powerTrack.appendChild(dot);
-        });
-        el.powerNotchLabels.innerHTML = loc.notches
-          .map((v) => `<span>${loc.type === 'dc' ? v : fmtNum(v, 1)}</span>`)
-          .join('');
-      }
-
-      function flashTargetBox(varName) {
-        const map = {
-          startSoc: el.startSocVal,
-          endSoc: el.endSocVal,
-          startTime: el.boxStartTime,
-          duration: el.boxDuration,
-          endTime: el.boxEndTime
-        };
-        const node = map[varName];
+      function flashNode(node) {
         if (!node) return;
         node.classList.remove('flash-calc');
         void node.offsetWidth;
         node.classList.add('flash-calc');
       }
 
+      /* ========================================================================
+         6. MOTEUR PHYSIQUE : SOH & COURBES DE CHARGE AC / DC
+         ======================================================================== */
+      function computeSoh() {
+        const now = new Date();
+        const parts = (settings.regDate || '2026-06').split('-');
+        const regYear = parseInt(parts[0], 10) || 2026;
+        const regMonth = (parseInt(parts[1], 10) || 6) - 1;
+        const regDate = new Date(regYear, regMonth, 1);
+
+        const diffMs = now.getTime() - regDate.getTime();
+        const ageYears = Math.max(0, diffMs / (1000 * 60 * 60 * 24 * 365.25));
+
+        let lossPct = 0;
+        if (ageYears <= 1) {
+          lossPct = ageYears * 2.5;
+        } else {
+          lossPct = 2.5 + (ageYears - 1) * 1.2;
+        }
+        const autoSoh = Math.max(60, Math.min(100, 100 - lossPct));
+        const autoCap = NEW_CAPACITY_KWH * (autoSoh / 100);
+
+        const manualRaw = parseFloat(String(settings.manualCapValue).replace(',', '.'));
+        const isManual = !Number.isNaN(manualRaw) && manualRaw >= 40 && manualRaw <= 90;
+        const usableCap = isManual ? manualRaw : autoCap;
+        const effSoh = Math.min(100, (usableCap / NEW_CAPACITY_KWH) * 100);
+
+        return { autoSoh, autoCap, usableCap, effSoh, isManual };
+      }
+
+      /**
+       * Puissance instantanée (kW) délivrée à la batterie au pourcentage `soc`.
+       * Courbe DC Scénic 87 kWh : 150 kW (0-35 %), linéaire vers 75 kW (80 %), puis 42 kW (>80 %).
+       * Pénalité -20 % en hiver si non préconditionnée.
+       */
+      function getInstantPowerKw(soc) {
+        const loc = LOCATIONS[state.location];
+        if (loc.type === 'ac') {
+          return Math.max(0.5, state.powerKw);
+        }
+        const scale = Math.max(0.1, state.powerKw / 150);
+        const winterFactor = (state.season === 'winter' && !state.preconditioned) ? 0.80 : 1.0;
+        let baseKw = 150;
+        if (soc <= 35) {
+          baseKw = 150;
+        } else if (soc <= 80) {
+          baseKw = 150 - ((soc - 35) / 45) * 75;
+        } else {
+          baseKw = 42;
+        }
+        return Math.max(5, baseKw * scale * winterFactor);
+      }
+
+      /** Calcule la durée (en heures) pour passer de startSoc à endSoc. */
+      function calcDurationHours(startSoc, endSoc, usableCap) {
+        if (endSoc <= startSoc) return 0;
+        const loc = LOCATIONS[state.location];
+        if (loc.type === 'ac') {
+          const kwh = usableCap * ((endSoc - startSoc) / 100);
+          return kwh / Math.max(0.5, state.powerKw);
+        }
+        const step = 0.25;
+        let hours = 0;
+        for (let s = startSoc; s < endSoc; s += step) {
+          const nextS = Math.min(endSoc, s + step);
+          const midS = (s + nextS) / 2;
+          const dKwh = usableCap * ((nextS - s) / 100);
+          hours += dKwh / getInstantPowerKw(midS);
+        }
+        return hours;
+      }
+
+      /** Calcule le % final atteint depuis startSoc après `hours` heures (plafonné à 100 %). */
+      function calcEndSocAfterHours(startSoc, hours, usableCap) {
+        if (hours <= 0) return { soc: startSoc, reachedFullAtHours: null };
+        const fullHours = calcDurationHours(startSoc, 100, usableCap);
+        if (hours >= fullHours) {
+          return { soc: 100, reachedFullAtHours: fullHours };
+        }
+        const loc = LOCATIONS[state.location];
+        if (loc.type === 'ac') {
+          const addedKwh = state.powerKw * hours;
+          const addedPct = (addedKwh / usableCap) * 100;
+          return { soc: Math.min(100, Math.round(startSoc + addedPct)), reachedFullAtHours: null };
+        }
+        const step = 0.25;
+        let elapsed = 0;
+        let s = startSoc;
+        while (s < 100) {
+          const nextS = Math.min(100, s + step);
+          const midS = (s + nextS) / 2;
+          const dKwh = usableCap * ((nextS - s) / 100);
+          const dt = dKwh / getInstantPowerKw(midS);
+          if (elapsed + dt >= hours) {
+            const frac = (hours - elapsed) / dt;
+            s = s + (nextS - s) * frac;
+            break;
+          }
+          elapsed += dt;
+          s = nextS;
+        }
+        return { soc: Math.min(100, Math.round(s)), reachedFullAtHours: null };
+      }
+
+      /** Calcule le % de début nécessaire pour finir à endSoc après `hours` heures (planchonné à 0 %). */
+      function calcStartSocBeforeHours(endSoc, hours, usableCap) {
+        if (hours <= 0) return { soc: endSoc, reachedZeroAtHours: null };
+        const fullFromZeroHours = calcDurationHours(0, endSoc, usableCap);
+        if (hours >= fullFromZeroHours) {
+          return { soc: 0, reachedZeroAtHours: fullFromZeroHours };
+        }
+        const loc = LOCATIONS[state.location];
+        if (loc.type === 'ac') {
+          const addedKwh = state.powerKw * hours;
+          const addedPct = (addedKwh / usableCap) * 100;
+          return { soc: Math.max(0, Math.round(endSoc - addedPct)), reachedZeroAtHours: null };
+        }
+        const step = 0.25;
+        let elapsed = 0;
+        let s = endSoc;
+        while (s > 0) {
+          const prevS = Math.max(0, s - step);
+          const midS = (s + prevS) / 2;
+          const dKwh = usableCap * ((s - prevS) / 100);
+          const dt = dKwh / getInstantPowerKw(midS);
+          if (elapsed + dt >= hours) {
+            const frac = (hours - elapsed) / dt;
+            s = s - (s - prevS) * frac;
+            break;
+          }
+          elapsed += dt;
+          s = prevS;
+        }
+        return { soc: Math.max(0, Math.round(s)), reachedZeroAtHours: null };
+      }
+
+      /* ========================================================================
+         7. MISE À JOUR DES INDICATEURS CIBLES & RECALCUL PRINCIPAL (5 VOIES)
+         ======================================================================== */
       function updateTargetIndicators() {
+        el.activeTargetLabel.textContent = `Calcul : ${TARGET_LABELS[state.targetVar]}`;
+
         document.querySelectorAll('.target-btn').forEach((btn) => {
           btn.classList.toggle('is-target', btn.dataset.target === state.targetVar);
         });
+
         el.boxStartSoc.classList.toggle('is-target-box', state.targetVar === 'startSoc');
         el.boxEndSoc.classList.toggle('is-target-box', state.targetVar === 'endSoc');
         el.boxStartTime.classList.toggle('is-target-box', state.targetVar === 'startTime');
         el.boxDuration.classList.toggle('is-target-box', state.targetVar === 'duration');
         el.boxEndTime.classList.toggle('is-target-box', state.targetVar === 'endTime');
-        el.activeTargetLabel.textContent = `Calcul : ${TARGET_LABELS[state.targetVar]}`;
       }
 
-      /* ========================================================================
-         9. MOTEUR DE CALCUL 5 VOIES (ZÉRO BOUTON CALCULER)
-         ======================================================================== */
+      function renderCostBlock(locKey, drawnKwh, lossKwh) {
+        const homeRefCost = drawnKwh * settings.priceHome;
+        let html = '';
+
+        if (locKey === 'work') {
+          html = `
+            <div class="metric-item">
+              <span class="metric-label">Coût total</span>
+              <span class="metric-val text-green">0,00 €</span>
+              <span class="metric-sub">Gratuit au travail</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Économie vs Domicile</span>
+              <span class="badge-green">+${fmtEuro(homeRefCost)}</span>
+              <span class="metric-sub">Base ${fmtNum(settings.priceHome, 2)} €/kWh</span>
+            </div>
+          `;
+          el.bilLossEuro.textContent = `0,00 € (écon. ${fmtEuro(lossKwh * settings.priceHome)})`;
+        } else if (locKey === 'home_domestic' || locKey === 'home_reinforced') {
+          const cost = drawnKwh * settings.priceHome;
+          const lossCost = lossKwh * settings.priceHome;
+          html = `
+            <div class="metric-item">
+              <span class="metric-label">Coût total domicile</span>
+              <span class="metric-val">${fmtEuro(cost)}</span>
+              <span class="metric-sub">${fmtNum(settings.priceHome, 2)} €/kWh</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Dont pertes thermiques</span>
+              <span class="metric-val text-amber">${fmtEuro(lossCost)}</span>
+              <span class="metric-sub">${fmtNum(lossKwh, 1)} kWh non stockés</span>
+            </div>
+          `;
+          el.bilLossEuro.textContent = fmtEuro(lossCost);
+        } else if (locKey === 'city') {
+          const cost = drawnKwh * settings.priceCity;
+          const diff = cost - homeRefCost;
+          const lossCost = lossKwh * settings.priceCity;
+          const diffSign = diff >= 0 ? '+' : '';
+          html = `
+            <div class="metric-item">
+              <span class="metric-label">Coût Ville AC</span>
+              <span class="metric-val">${fmtEuro(cost)}</span>
+              <span class="metric-sub">${fmtNum(settings.priceCity, 2)} €/kWh</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Surcoût vs Domicile</span>
+              <span class="metric-val ${diff > 0 ? 'text-amber' : 'text-green'}">${diffSign}${fmtEuro(diff)}</span>
+              <span class="metric-sub">Domicile : ${fmtEuro(homeRefCost)}</span>
+            </div>
+          `;
+          el.bilLossEuro.textContent = fmtEuro(lossCost);
+        } else {
+          // Autoroute DC : Tesla Supercharger & TotalEnergies HPC côte à côte
+          const teslaCost = drawnKwh * settings.priceTesla;
+          const totalCost = drawnKwh * settings.priceTotalDc;
+          const teslaDiff = teslaCost - homeRefCost;
+          const totalDiff = totalCost - homeRefCost;
+          const lossTesla = lossKwh * settings.priceTesla;
+          html = `
+            <div class="metric-item">
+              <span class="metric-label">Tesla Supercharger</span>
+              <span class="metric-val">${fmtEuro(teslaCost)}</span>
+              <span class="metric-sub">${fmtNum(settings.priceTesla, 2)} €/kWh · <span class="text-amber">+${fmtEuro(Math.max(0, teslaDiff))}</span> vs dom.</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">TotalEnergies HPC</span>
+              <span class="metric-val">${fmtEuro(totalCost)}</span>
+              <span class="metric-sub">${fmtNum(settings.priceTotalDc, 2)} €/kWh · <span class="text-amber">+${fmtEuro(Math.max(0, totalDiff))}</span> vs dom.</span>
+            </div>
+          `;
+          el.bilLossEuro.textContent = `~${fmtEuro(lossTesla)}`;
+        }
+
+        el.bilCostContainer.innerHTML = html;
+      }
+
       function recalculate(shouldFlash) {
         const soh = computeSoh();
         const usableCap = soh.usableCap;
         const loc = LOCATIONS[state.location];
+        let isPrevDay = false;
         let isNextDay = false;
         let noticeText = '';
         let noticeWarn = false;
@@ -2208,32 +2212,29 @@
           const hrs = calcDurationHours(state.startSoc, state.endSoc, usableCap);
           state.durationMinutes = Math.round(hrs * 60);
           const rawStart = state.endMinutes - state.durationMinutes;
-          isNextDay = rawStart < 0;
+          isPrevDay = rawStart < 0;
           state.startMinutes = ((rawStart % 1440) + 1440) % 1440;
         } else if (state.targetVar === 'endSoc') {
-          let diff = state.endMinutes - state.startMinutes;
-          if (diff <= 0) {
-            diff += 1440;
-            isNextDay = true;
-          }
-          state.durationMinutes = diff;
-          const res = calcEndSocFromDuration(state.startSoc, diff / 60, usableCap);
+          const slotHours = Math.max(0, state.durationMinutes / 60);
+          const res = calcEndSocAfterHours(state.startSoc, slotHours, usableCap);
           state.endSoc = Math.max(state.startSoc, res.soc);
-          if (res.limitAtHours !== null && res.limitAtHours * 60 < diff - 1) {
-            const fullAt = (state.startMinutes + Math.round(res.limitAtHours * 60)) % 1440;
-            noticeText = `100 % atteint à ${minsToInput(fullAt)} (créneau supérieur à la charge complète)`;
+          const rawEnd = state.startMinutes + state.durationMinutes;
+          isNextDay = rawEnd >= 1440;
+          if (res.reachedFullAtHours !== null) {
+            const fullMins = Math.round(res.reachedFullAtHours * 60);
+            const fullAtRaw = state.startMinutes + fullMins;
+            const fullNextDay = fullAtRaw >= 1440;
+            noticeText = `100 % atteints à ${minsToInput(fullAtRaw)}${fullNextDay ? ' (J+1)' : ''} (${minsToHM(fullMins)} de charge)`;
           }
         } else if (state.targetVar === 'startSoc') {
-          let diff = state.endMinutes - state.startMinutes;
-          if (diff <= 0) {
-            diff += 1440;
-            isNextDay = true;
-          }
-          state.durationMinutes = diff;
-          const res = calcStartSocFromDuration(state.endSoc, diff / 60, usableCap);
+          const slotHours = Math.max(0, state.durationMinutes / 60);
+          const res = calcStartSocBeforeHours(state.endSoc, slotHours, usableCap);
           state.startSoc = Math.min(state.endSoc, res.soc);
-          if (res.hitZero) {
-            noticeText = `0 % atteint avant la fin du créneau pour arriver à ${state.endSoc} %`;
+          const rawEnd = state.startMinutes + state.durationMinutes;
+          isNextDay = rawEnd >= 1440;
+          if (res.reachedZeroAtHours !== null) {
+            const neededMins = Math.round(res.reachedZeroAtHours * 60);
+            noticeText = `0 % → ${state.endSoc} % ne demande que ${minsToHM(neededMins)} sur ce créneau`;
             noticeWarn = true;
           }
         }
@@ -2241,15 +2242,10 @@
         const deltaSoc = Math.max(0, state.endSoc - state.startSoc);
         const usefulKwh = usableCap * (deltaSoc / 100);
         const drawnKwh = usefulKwh / loc.eff;
-        const lostKwh = Math.max(0, drawnKwh - usefulKwh);
-        const effPct = Math.round(loc.eff * 100);
-        const lossPct = 100 - effPct;
-
-        const seasonData = SEASONS[state.season];
-        const kmCity = Math.round((usefulKwh / seasonData.city) * 100);
-        const kmHighway = Math.round((usefulKwh / seasonData.highway) * 100);
-        const avgKw = state.durationMinutes > 0 ? usefulKwh / (state.durationMinutes / 60) : state.powerKw;
-        const homeRefCost = (usefulKwh / LOCATIONS.home_reinforced.eff) * settings.priceHome;
+        const lossKwh = drawnKwh - usefulKwh;
+        const seasonObj = SEASONS[state.season];
+        const kmCity = Math.round((usefulKwh / seasonObj.city) * 100);
+        const kmHighway = Math.round((usefulKwh / seasonObj.highway) * 100);
 
         // BLOC 1 : HÉRO
         const sohTag = soh.isManual ? 'Manuel' : `SOH ${fmtNum(soh.effSoh, 1)} % (${formatRegDateLabel(settings.regDate)})`;
@@ -2259,255 +2255,378 @@
         el.heroBarStart.style.width = `${state.startSoc}%`;
         el.heroBarGain.style.left = `${state.startSoc}%`;
         el.heroBarGain.style.width = `${deltaSoc}%`;
+        const startStr = `${minsToInput(state.startMinutes)}${isPrevDay ? ' (J-1)' : ''}`;
         const endStr = `${minsToInput(state.endMinutes)}${isNextDay ? ' (J+1)' : ''}`;
-        el.heroSummaryLine.innerHTML = `Fin à <strong>${endStr}</strong> • <strong>+${kmCity} km</strong> mixte`;
+        el.heroSummaryLine.innerHTML = state.targetVar === 'startTime'
+          ? `Début à <strong>${startStr}</strong> • <strong>${minsToHM(state.durationMinutes)}</strong> • <strong>+${kmCity} km</strong> mixte`
+          : `Fin à <strong>${endStr}</strong> • <strong>${minsToHM(state.durationMinutes)}</strong> • <strong>+${kmCity} km</strong> mixte`;
 
         // BLOC 2 : LIEU
-        el.locationEffTag.textContent = `Rendement ${effPct} %`;
+        el.locationEffTag.textContent = `Rendement ${Math.round(loc.eff * 100)} %`;
 
-        // BLOC 3 : DOUBLE SLIDER
+        // BLOC 3 : NIVEAU DE BATTERIE
         el.socDeltaTag.textContent = `+${deltaSoc} %`;
         el.startSocVal.textContent = `${state.startSoc}%`;
         el.endSocVal.textContent = `${state.endSoc}%`;
-        el.thumbStart.style.left = `${state.startSoc}%`;
-        el.thumbEnd.style.left = `${state.endSoc}%`;
-        el.thumbStart.setAttribute('aria-valuenow', state.startSoc);
-        el.thumbEnd.setAttribute('aria-valuenow', state.endSoc);
         el.dualFill.style.left = `${state.startSoc}%`;
         el.dualFill.style.width = `${deltaSoc}%`;
+        el.thumbStart.style.left = `${state.startSoc}%`;
+        el.thumbStart.setAttribute('aria-valuenow', String(state.startSoc));
+        el.thumbEnd.style.left = `${state.endSoc}%`;
+        el.thumbEnd.setAttribute('aria-valuenow', String(state.endSoc));
 
-        el.socCapNotice.textContent = noticeText;
-        el.socCapNotice.classList.toggle('visible', Boolean(noticeText));
-        el.socCapNotice.classList.toggle('warn', noticeWarn);
+        if (noticeText) {
+          el.socCapNotice.textContent = noticeText;
+          el.socCapNotice.classList.add('visible');
+          el.socCapNotice.classList.toggle('warn', noticeWarn);
+        } else {
+          el.socCapNotice.classList.remove('visible', 'warn');
+        }
 
         // BLOC 4 : HORAIRES & DURÉE
         el.startTimeInput.value = minsToInput(state.startMinutes);
         el.endTimeInput.value = minsToInput(state.endMinutes);
         el.durationDisplay.textContent = minsToHM(state.durationMinutes);
+        el.jMinusTag.style.display = isPrevDay ? 'inline-block' : 'none';
         el.jPlusTag.style.display = isNextDay ? 'inline-block' : 'none';
         updateTargetIndicators();
 
         // BLOC 5 : PUISSANCE & SAISON
-        el.seasonConsoTag.textContent = `${fmtNum(seasonData.city, 1)} / ${fmtNum(seasonData.highway, 1)} kWh/100`;
-        const winterDcPenalty = loc.type === 'dc' && state.season === 'winter' && !state.preconditioned;
-        el.precondHint.textContent = winterDcPenalty
-          ? '−20 % puissance DC (hiver sans précond.)'
-          : (state.preconditioned ? 'Actif • Puissance DC optimale en hiver' : 'Désactivé • −20 % puissance DC en hiver');
-        el.precondHint.classList.toggle('text-amber', winterDcPenalty);
-
-        el.powerLabelPrefix.textContent = loc.type === 'dc' ? 'Pic DC' : 'Puissance réelle';
-        el.powerValueText.textContent = loc.type === 'dc' ? `${Math.round(state.powerKw)} kW` : `${fmtNum(state.powerKw, 1)} kW`;
-        el.powerAvgHint.textContent = loc.type === 'dc' ? `Moy. réelle : ${fmtNum(avgKw, 1)} kW` : 'Plafond AC : 7,4 kW';
-
-        const pPct = Math.max(0, Math.min(100, ((state.powerKw - loc.min) / (loc.max - loc.min)) * 100));
-        el.powerFill.style.width = `${pPct}%`;
-        el.powerThumb.style.left = `${pPct}%`;
-
-        // BLOC 6 : BILAN FUSIONNÉ
-        el.bilUsefulKwh.textContent = `${fmtNum(usefulKwh, 1)} kWh`;
-        el.bilLossLabel.textContent = `Pertes (${lossPct} %)`;
-        el.bilLossKwh.textContent = `${fmtNum(lostKwh, 1)} kWh`;
-        el.bilDrawnKwh.textContent = `${fmtNum(drawnKwh, 1)} kWh`;
-
-        let unitLossPrice = 0;
-        if (state.location === 'home_reinforced' || state.location === 'home_domestic') unitLossPrice = settings.priceHome;
-        else if (state.location === 'city') unitLossPrice = settings.priceCity;
-        else if (state.location === 'highway') unitLossPrice = settings.priceTesla;
-        el.bilLossEuro.textContent = unitLossPrice > 0 ? `dont ${fmtEuro(lostKwh * unitLossPrice)}` : '0,00 €';
-
-        el.bilKmCity.textContent = `+${kmCity} km`;
-        el.bilKmCitySub.textContent = `${fmtNum(seasonData.city, 1)} kWh/100 km`;
-        el.bilKmHighway.textContent = `+${kmHighway} km`;
-        el.bilKmHighwaySub.textContent = `${fmtNum(seasonData.highway, 1)} kWh/100 km`;
-
-        if (state.location === 'work') {
-          el.bilCostContainer.innerHTML = `
-            <div class="metric-item">
-              <span class="metric-label">Coût total</span>
-              <span class="metric-val">0,00 €</span>
-              <span class="metric-sub">Gratuit au travail</span>
-            </div>
-            <div class="metric-item">
-              <span class="metric-label">Économie vs Domicile</span>
-              <span class="badge-green">+${fmtEuro(homeRefCost)}</span>
-              <span class="metric-sub">Gratuit au travail</span>
-            </div>
-          `;
-        } else if (state.location === 'home_reinforced' || state.location === 'home_domestic') {
-          const cost = drawnKwh * settings.priceHome;
-          el.bilCostContainer.innerHTML = `
-            <div class="metric-item">
-              <span class="metric-label">Coût total</span>
-              <span class="metric-val">${fmtEuro(cost)}</span>
-              <span class="metric-sub">${fmtNum(settings.priceHome, 2)} €/kWh</span>
-            </div>
-            <div class="metric-item">
-              <span class="metric-label">Dont pertes</span>
-              <span class="metric-val text-amber">${fmtEuro(lostKwh * settings.priceHome)}</span>
-              <span class="metric-sub">${fmtNum(lostKwh, 1)} kWh dissipés</span>
-            </div>
-          `;
-        } else if (state.location === 'city') {
-          const cost = drawnKwh * settings.priceCity;
-          const extra = Math.max(0, cost - homeRefCost);
-          el.bilCostContainer.innerHTML = `
-            <div class="metric-item">
-              <span class="metric-label">Coût total (Ville AC)</span>
-              <span class="metric-val">${fmtEuro(cost)}</span>
-              <span class="metric-sub">${fmtNum(settings.priceCity, 2)} €/kWh</span>
-            </div>
-            <div class="metric-item">
-              <span class="metric-label">Surcoût vs Domicile</span>
-              <span class="metric-val text-pink">+${fmtEuro(extra)}</span>
-              <span class="metric-sub">vs ${fmtEuro(homeRefCost)} à dom.</span>
-            </div>
-          `;
+        el.seasonConsoTag.textContent = `${fmtNum(seasonObj.city, 1)} / ${fmtNum(seasonObj.highway, 1)} kWh/100`;
+        if (loc.type === 'dc') {
+          const winterPenalty = state.season === 'winter' && !state.preconditioned;
+          const effPeak = winterPenalty ? state.powerKw * 0.8 : state.powerKw;
+          el.powerLabelPrefix.textContent = 'Pic DC borne';
+          el.powerValueText.textContent = `${Math.round(effPeak)} kW`;
+          const actualHours = calcDurationHours(state.startSoc, state.endSoc, usableCap);
+          const avgKw = actualHours > 0 ? usefulKwh / actualHours : effPeak;
+          el.powerAvgHint.textContent = `Moy. ${fmtNum(avgKw, 0)} kW`;
+          el.precondHint.textContent = winterPenalty
+            ? 'Désactivé • −20 % de puissance DC en hiver'
+            : (state.season === 'winter' ? 'Actif • Puissance DC optimale en hiver' : 'Utile en hiver sur borne rapide DC');
         } else {
-          const costTesla = drawnKwh * settings.priceTesla;
-          const extraTesla = Math.max(0, costTesla - homeRefCost);
-          const costTotal = drawnKwh * settings.priceTotalDc;
-          const extraTotal = Math.max(0, costTotal - homeRefCost);
-          el.bilCostContainer.innerHTML = `
-            <div class="metric-item">
-              <span class="metric-label">Tesla Supercharger</span>
-              <span class="metric-val">${fmtEuro(costTesla)}</span>
-              <span class="metric-sub text-amber">+${fmtEuro(extraTesla)} vs dom.</span>
-            </div>
-            <div class="metric-item">
-              <span class="metric-label">TotalEnergies HPC</span>
-              <span class="metric-val">${fmtEuro(costTotal)}</span>
-              <span class="metric-sub text-amber">+${fmtEuro(extraTotal)} vs dom.</span>
-            </div>
-          `;
+          el.powerLabelPrefix.textContent = 'Puissance réelle';
+          el.powerValueText.textContent = `${fmtNum(state.powerKw, 1)} kW`;
+          el.powerAvgHint.textContent = 'AC monophasé (max 7,4 kW)';
+          el.precondHint.textContent = 'Actif uniquement sur charge rapide DC';
         }
+        updatePowerSliderVisual();
 
-        if (shouldFlash) flashTargetBox(state.targetVar);
+        // BLOC 6 : BILAN
+        el.bilUsefulKwh.textContent = `${fmtNum(usefulKwh, 1)} kWh`;
+        el.bilLossLabel.textContent = `Pertes (${Math.round((1 - loc.eff) * 100)} %)`;
+        el.bilLossKwh.textContent = `${fmtNum(lossKwh, 1)} kWh`;
+        el.bilDrawnKwh.textContent = `${fmtNum(drawnKwh, 1)} kWh`;
+        el.bilKmCity.textContent = `+${kmCity} km`;
+        el.bilKmCitySub.textContent = `${fmtNum(seasonObj.city, 1)} kWh/100 km`;
+        el.bilKmHighway.textContent = `+${kmHighway} km`;
+        el.bilKmHighwaySub.textContent = `${fmtNum(seasonObj.highway, 1)} kWh/100 km`;
+        renderCostBlock(state.location, drawnKwh, lossKwh);
+
+        // Flash visuel discret sur la variable recalculée
+        if (shouldFlash) {
+          const flashMap = {
+            startSoc: el.startSocVal,
+            endSoc: el.endSocVal,
+            startTime: el.boxStartTime,
+            duration: el.boxDuration,
+            endTime: el.boxEndTime
+          };
+          flashNode(flashMap[state.targetVar]);
+        }
       }
 
       /* ========================================================================
-         10. DOUBLE SLIDER À CRANS MAGNÉTIQUES (±1 % -> MULTIPLES DE 5 %)
+         8. DOUBLE SLIDER BATTERIE À CRANS MAGNÉTIQUES (5 %)
          ======================================================================== */
-      function snapSocWithDetent(rawPct) {
+      function snapSocWithMagnet(rawPct) {
         const clamped = Math.max(0, Math.min(100, rawPct));
         const nearest5 = Math.round(clamped / 5) * 5;
-        if (Math.abs(clamped - nearest5) <= 1.0) return nearest5;
+        if (Math.abs(clamped - nearest5) <= 1.25) {
+          return nearest5;
+        }
         return Math.round(clamped);
       }
 
       function setupDualSlider() {
         let activeThumb = null;
+        let lastVal = null;
 
-        function getPctFromEvent(e) {
+        function getPctFromClientX(clientX) {
           const rect = el.dualSlider.getBoundingClientRect();
-          const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
-          return (x / rect.width) * 100;
+          if (rect.width <= 0) return 0;
+          const ratio = (clientX - rect.left) / rect.width;
+          return Math.max(0, Math.min(100, ratio * 100));
         }
 
-        function updateFromPointer(rawPct) {
-          const snapped = snapSocWithDetent(rawPct);
+        function applyDragValue(clientX) {
+          const snapped = snapSocWithMagnet(getPctFromClientX(clientX));
           if (activeThumb === 'start') {
-            const next = Math.max(0, Math.min(snapped, state.endSoc - 1));
-            if (next !== state.startSoc) {
-              state.startSoc = next;
+            const bounded = Math.min(snapped, Math.max(0, state.endSoc - 1));
+            if (bounded !== state.startSoc) {
               if (state.targetVar === 'startSoc') state.targetVar = 'endTime';
+              state.startSoc = bounded;
+              if (bounded % 5 === 0 && bounded !== lastVal) triggerHaptic();
+              lastVal = bounded;
               recalculate(false);
             }
           } else if (activeThumb === 'end') {
-            const next = Math.min(100, Math.max(snapped, state.startSoc + 1));
-            if (next !== state.endSoc) {
-              state.endSoc = next;
+            const bounded = Math.max(snapped, Math.min(100, state.startSoc + 1));
+            if (bounded !== state.endSoc) {
               if (state.targetVar === 'endSoc') state.targetVar = 'endTime';
+              state.endSoc = bounded;
+              if (bounded % 5 === 0 && bounded !== lastVal) triggerHaptic();
+              lastVal = bounded;
               recalculate(false);
             }
           }
         }
 
         el.dualSlider.addEventListener('pointerdown', (e) => {
-          e.preventDefault();
-          const pct = getPctFromEvent(e);
-          if (e.target === el.thumbStart) activeThumb = 'start';
-          else if (e.target === el.thumbEnd) activeThumb = 'end';
-          else activeThumb = Math.abs(pct - state.startSoc) <= Math.abs(pct - state.endSoc) ? 'start' : 'end';
-
-          el.dualSlider.setPointerCapture(e.pointerId);
-          (activeThumb === 'start' ? el.thumbStart : el.thumbEnd).classList.add('dragging');
-          updateFromPointer(pct);
+          const pct = getPctFromClientX(e.clientX);
+          if (e.target === el.thumbStart) {
+            activeThumb = 'start';
+          } else if (e.target === el.thumbEnd) {
+            activeThumb = 'end';
+          } else {
+            const distStart = Math.abs(pct - state.startSoc);
+            const distEnd = Math.abs(pct - state.endSoc);
+            activeThumb = distStart <= distEnd ? 'start' : 'end';
+          }
+          lastVal = activeThumb === 'start' ? state.startSoc : state.endSoc;
+          el.thumbStart.classList.toggle('dragging', activeThumb === 'start');
+          el.thumbEnd.classList.toggle('dragging', activeThumb === 'end');
+          if (el.dualSlider.setPointerCapture) {
+            try { el.dualSlider.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+          applyDragValue(e.clientX);
         });
 
         el.dualSlider.addEventListener('pointermove', (e) => {
           if (!activeThumb) return;
-          e.preventDefault();
-          updateFromPointer(getPctFromEvent(e));
+          applyDragValue(e.clientX);
         });
 
-        const endDrag = () => {
+        function endDrag() {
           if (!activeThumb) return;
+          activeThumb = null;
           el.thumbStart.classList.remove('dragging');
           el.thumbEnd.classList.remove('dragging');
-          activeThumb = null;
-          flashTargetBox(state.targetVar);
-        };
+          recalculate(true);
+        }
 
         el.dualSlider.addEventListener('pointerup', endDrag);
         el.dualSlider.addEventListener('pointercancel', endDrag);
+
+        // Accessibilité clavier
+        [el.thumbStart, el.thumbEnd].forEach((thumb) => {
+          thumb.addEventListener('keydown', (e) => {
+            const isStart = thumb === el.thumbStart;
+            const delta = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 5
+              : (e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -5 : 0);
+            if (!delta) return;
+            e.preventDefault();
+            if (isStart) {
+              if (state.targetVar === 'startSoc') state.targetVar = 'endTime';
+              state.startSoc = Math.max(0, Math.min(state.endSoc - 1, state.startSoc + delta));
+            } else {
+              if (state.targetVar === 'endSoc') state.targetVar = 'endTime';
+              state.endSoc = Math.min(100, Math.max(state.startSoc + 1, state.endSoc + delta));
+            }
+            recalculate(true);
+          });
+        });
       }
 
       /* ========================================================================
-         11. SLIDER PUISSANCE À CRANS MAGNÉTIQUES
+         9. SLIDER PUISSANCE À CRANS MAGNÉTIQUES
          ======================================================================== */
+      function renderPowerNotches() {
+        const loc = LOCATIONS[state.location];
+        el.powerTrack.querySelectorAll('.power-notch-dot').forEach((n) => n.remove());
+
+        loc.notches.forEach((val) => {
+          const ratio = ((val - loc.min) / (loc.max - loc.min)) * 100;
+          const dot = document.createElement('div');
+          dot.className = 'power-notch-dot';
+          dot.style.left = `${ratio}%`;
+          el.powerTrack.appendChild(dot);
+        });
+
+        el.powerNotchLabels.innerHTML = loc.notches
+          .map((v) => `<span>${loc.type === 'dc' ? v : fmtNum(v, 1)}</span>`)
+          .join('');
+      }
+
+      function updatePowerSliderVisual() {
+        const loc = LOCATIONS[state.location];
+        const ratio = Math.max(0, Math.min(1, (state.powerKw - loc.min) / (loc.max - loc.min)));
+        const pct = ratio * 100;
+        el.powerFill.style.width = `${pct}%`;
+        el.powerThumb.style.left = `${pct}%`;
+      }
+
+      function snapPowerWithMagnet(rawKw) {
+        const loc = LOCATIONS[state.location];
+        const clamped = Math.max(loc.min, Math.min(loc.max, rawKw));
+        const threshold = (loc.max - loc.min) * 0.032;
+        for (let i = 0; i < loc.notches.length; i++) {
+          if (Math.abs(clamped - loc.notches[i]) <= threshold) {
+            return loc.notches[i];
+          }
+        }
+        const stepped = Math.round(clamped / loc.step) * loc.step;
+        return Number(stepped.toFixed(loc.type === 'dc' ? 0 : 1));
+      }
+
       function setupPowerSlider() {
         let dragging = false;
+        let lastNotch = null;
 
-        function snapPower(rawVal) {
-          const loc = LOCATIONS[state.location];
-          const clamped = Math.max(loc.min, Math.min(loc.max, rawVal));
-          const threshold = (loc.max - loc.min) * 0.04;
-          for (const notch of loc.notches) {
-            if (Math.abs(clamped - notch) <= threshold) return notch;
-          }
-          return Math.round(clamped / loc.step) * loc.step;
-        }
-
-        function updateFromClientX(clientX) {
+        function applyFromX(clientX) {
           const loc = LOCATIONS[state.location];
           const rect = el.powerSlider.getBoundingClientRect();
+          if (rect.width <= 0) return;
           const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-          const rawVal = loc.min + ratio * (loc.max - loc.min);
-          const next = Math.round(snapPower(rawVal) * 10) / 10;
-          if (next !== state.powerKw) {
-            state.powerKw = next;
+          const rawKw = loc.min + ratio * (loc.max - loc.min);
+          const snapped = snapPowerWithMagnet(rawKw);
+          if (snapped !== state.powerKw) {
+            state.powerKw = snapped;
+            if (loc.notches.includes(snapped) && snapped !== lastNotch) {
+              triggerHaptic();
+              lastNotch = snapped;
+            }
             recalculate(false);
           }
         }
 
         el.powerSlider.addEventListener('pointerdown', (e) => {
-          e.preventDefault();
           dragging = true;
-          el.powerSlider.setPointerCapture(e.pointerId);
+          lastNotch = state.powerKw;
           el.powerThumb.classList.add('dragging');
-          updateFromClientX(e.clientX);
+          if (el.powerSlider.setPointerCapture) {
+            try { el.powerSlider.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+          applyFromX(e.clientX);
         });
 
         el.powerSlider.addEventListener('pointermove', (e) => {
           if (!dragging) return;
-          e.preventDefault();
-          updateFromClientX(e.clientX);
+          applyFromX(e.clientX);
         });
 
-        const endDrag = () => {
+        function stopPowerDrag() {
           if (!dragging) return;
           dragging = false;
           el.powerThumb.classList.remove('dragging');
-          flashTargetBox(state.targetVar);
-        };
+          recalculate(true);
+        }
 
-        el.powerSlider.addEventListener('pointerup', endDrag);
-        el.powerSlider.addEventListener('pointercancel', endDrag);
+        el.powerSlider.addEventListener('pointerup', stopPowerDrag);
+        el.powerSlider.addEventListener('pointercancel', stopPowerDrag);
+
+        el.powerMinusBtn.addEventListener('click', () => {
+          const loc = LOCATIONS[state.location];
+          const delta = loc.type === 'dc' ? 10 : 0.2;
+          state.powerKw = Number(Math.max(loc.min, state.powerKw - delta).toFixed(loc.type === 'dc' ? 0 : 1));
+          recalculate(true);
+        });
+
+        el.powerPlusBtn.addEventListener('click', () => {
+          const loc = LOCATIONS[state.location];
+          const delta = loc.type === 'dc' ? 10 : 0.2;
+          state.powerKw = Number(Math.min(loc.max, state.powerKw + delta).toFixed(loc.type === 'dc' ? 0 : 1));
+          recalculate(true);
+        });
       }
 
       /* ========================================================================
-         12. ÉVÉNEMENTS INTERFACE
+         10. GESTION DE LA PHOTO PNG DU SCÉNIC & EXPORT AUTONOME
          ======================================================================== */
+      function showCarPlaceholder() {
+        el.carImg.classList.add('hidden');
+        el.carPlaceholder.classList.add('visible');
+      }
+
+      function showCarImage(src) {
+        el.carImg.src = src;
+        el.carImg.classList.remove('hidden');
+        el.carPlaceholder.classList.remove('visible');
+      }
+
+      function initCarImage() {
+        el.carImg.addEventListener('error', () => {
+          showCarPlaceholder();
+        });
+        el.carImg.addEventListener('load', () => {
+          el.carImg.classList.remove('hidden');
+          el.carPlaceholder.classList.remove('visible');
+        });
+
+        try {
+          const savedImg = localStorage.getItem(STORAGE_CAR_KEY);
+          if (savedImg) {
+            showCarImage(savedImg);
+            return;
+          }
+        } catch (err) {}
+
+        // Vérifie si ./scenic.png est déjà chargé ou en échec
+        if (el.carImg.complete && el.carImg.naturalWidth === 0) {
+          showCarPlaceholder();
+        }
+      }
+
+      function handleCarFileSelect(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = reader.result;
+          showCarImage(dataUrl);
+          try {
+            localStorage.setItem(STORAGE_CAR_KEY, dataUrl);
+            showToast('Photo enregistrée');
+          } catch (err) {
+            showToast('Photo affichée (trop lourde pour le cache)');
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function exportStandaloneHtml() {
+        try {
+          const clone = document.documentElement.cloneNode(true);
+          const cloneImg = clone.querySelector('#carImg');
+          const clonePlaceholder = clone.querySelector('#carPlaceholder');
+          let currentData = null;
+          try { currentData = localStorage.getItem(STORAGE_CAR_KEY); } catch (e) {}
+          if (currentData && cloneImg) {
+            cloneImg.setAttribute('src', currentData);
+            cloneImg.classList.remove('hidden');
+            if (clonePlaceholder) clonePlaceholder.classList.remove('visible');
+          }
+          // Ferme les modales dans le fichier exporté
+          clone.querySelectorAll('.sheet-backdrop.open').forEach((b) => b.classList.remove('open'));
+          const htmlText = '<!DOCTYPE html>\n' + clone.outerHTML;
+          const blob = new Blob([htmlText], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'index.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('index.html téléchargé');
+        } catch (err) {
+          showToast('Export indisponible sur ce navigateur');
+        }
+      }
+
+      /* ========================================================================
+         11. ÉCOUTEURS D'ÉVÉNEMENTS PRINCIPAUX
+         ======================================================================== */
+      // Lieux de recharge
       el.locationGrid.addEventListener('click', (e) => {
         const tile = e.target.closest('.loc-tile');
         if (!tile) return;
@@ -2515,78 +2634,57 @@
         if (!LOCATIONS[key]) return;
         state.location = key;
         state.powerKw = LOCATIONS[key].defaultPower;
+        if (key === 'highway') {
+          state.startSoc = 20;
+          state.endSoc = 80;
+        }
         el.locationGrid.querySelectorAll('.loc-tile').forEach((t) => t.classList.toggle('active', t === tile));
         renderPowerNotches();
         recalculate(true);
       });
 
+      // Sélection directe de la variable cible (icônes Liquid Glass Sparkles)
       document.querySelectorAll('.target-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.targetVar = btn.dataset.target;
+          const nextTarget = btn.dataset.target;
+          if (!nextTarget || nextTarget === state.targetVar) return;
+          state.targetVar = nextTarget;
+          triggerHaptic();
           recalculate(true);
         });
       });
 
-      el.startTimeInput.addEventListener('change', () => {
-        state.startMinutes = parseInputMins(el.startTimeInput.value);
-        if (state.targetVar === 'startTime') state.targetVar = 'endTime';
-        recalculate(true);
-      });
-
-      el.endTimeInput.addEventListener('change', () => {
-        state.endMinutes = parseInputMins(el.endTimeInput.value);
-        if (state.targetVar === 'endTime' || state.targetVar === 'duration') {
-          state.targetVar = 'endSoc';
+      // Modification directe de l'heure de début
+      el.startTimeInput.addEventListener('input', () => {
+        const mins = inputToMins(el.startTimeInput.value);
+        state.startMinutes = mins;
+        if (state.targetVar === 'startTime') {
+          state.targetVar = 'endTime';
+        } else if (state.targetVar === 'endSoc' || state.targetVar === 'startSoc') {
+          // Recalcule le créneau entre startMinutes et endMinutes (passage minuit géré)
+          let diff = state.endMinutes - state.startMinutes;
+          if (diff <= 0) diff += 1440;
+          state.durationMinutes = diff;
         }
         recalculate(true);
       });
 
-      // Éditeur de durée
-      let tempDurH = 0;
-      let tempDurM = 0;
-
-      function syncDurSheetDisplay() {
-        el.durHourVal.textContent = String(tempDurH);
-        el.durMinVal.textContent = String(tempDurM).padStart(2, '0');
-      }
-
-      el.durationTrigger.addEventListener('click', () => {
-        tempDurH = Math.floor(state.durationMinutes / 60);
-        tempDurM = Math.round((state.durationMinutes % 60) / 5) * 5;
-        if (tempDurM === 60) { tempDurH += 1; tempDurM = 0; }
-        syncDurSheetDisplay();
-        el.durationBackdrop.classList.add('open');
-        el.durationBackdrop.setAttribute('aria-hidden', 'false');
-      });
-
-      el.durHourMinus.addEventListener('click', () => { tempDurH = Math.max(0, tempDurH - 1); syncDurSheetDisplay(); });
-      el.durHourPlus.addEventListener('click', () => { tempDurH = Math.min(23, tempDurH + 1); syncDurSheetDisplay(); });
-      el.durMinMinus.addEventListener('click', () => {
-        tempDurM -= 5;
-        if (tempDurM < 0) { if (tempDurH > 0) { tempDurH -= 1; tempDurM = 55; } else { tempDurM = 0; } }
-        syncDurSheetDisplay();
-      });
-      el.durMinPlus.addEventListener('click', () => {
-        tempDurM += 5;
-        if (tempDurM >= 60) { tempDurH = Math.min(23, tempDurH + 1); tempDurM = 0; }
-        syncDurSheetDisplay();
-      });
-
-      function applyDurationAndClose() {
-        const totalM = Math.max(5, tempDurH * 60 + tempDurM);
-        state.durationMinutes = totalM;
-        state.endMinutes = (state.startMinutes + totalM) % 1440;
-        if (state.targetVar === 'duration' || state.targetVar === 'endTime') {
+      // Modification directe de l'heure de fin
+      el.endTimeInput.addEventListener('input', () => {
+        const mins = inputToMins(el.endTimeInput.value);
+        state.endMinutes = mins;
+        if (state.targetVar === 'endTime') {
+          // Bascule bidirectionnelle automatique vers % cible
           state.targetVar = 'endSoc';
+          let diff = state.endMinutes - state.startMinutes;
+          if (diff <= 0) diff += 1440;
+          state.durationMinutes = diff;
+        } else if (state.targetVar === 'endSoc' || state.targetVar === 'startSoc') {
+          let diff = state.endMinutes - state.startMinutes;
+          if (diff <= 0) diff += 1440;
+          state.durationMinutes = diff;
         }
-        el.durationBackdrop.classList.remove('open');
-        el.durationBackdrop.setAttribute('aria-hidden', 'true');
         recalculate(true);
-      }
-
-      el.closeDurationBtn.addEventListener('click', applyDurationAndClose);
-      el.durationBackdrop.addEventListener('click', (e) => {
-        if (e.target === el.durationBackdrop) applyDurationAndClose();
       });
 
       // Saison
@@ -2604,80 +2702,168 @@
         recalculate(true);
       });
 
+      // Préconditionnement batterie
       el.precondSwitch.addEventListener('change', () => {
         state.preconditioned = el.precondSwitch.checked;
         recalculate(true);
       });
 
-      el.powerMinusBtn.addEventListener('click', () => {
-        const loc = LOCATIONS[state.location];
-        const step = loc.type === 'dc' ? 10 : 0.2;
-        state.powerKw = Math.max(loc.min, Math.round((state.powerKw - step) * 10) / 10);
+      // Import photo véhicule
+      el.carPlaceholder.addEventListener('click', () => el.carFileInput.click());
+      el.btnImportCar.addEventListener('click', () => el.carFileInput.click());
+      el.carFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        handleCarFileSelect(file);
+        e.target.value = '';
+      });
+      el.btnRemoveCar.addEventListener('click', () => {
+        try { localStorage.removeItem(STORAGE_CAR_KEY); } catch (err) {}
+        showCarPlaceholder();
+        showToast('Photo retirée');
+      });
+      el.btnExportStandalone.addEventListener('click', exportStandaloneHtml);
+
+      /* ========================================================================
+         12. BOTTOM SHEETS : DURÉE & RÉGLAGES
+         ======================================================================== */
+      let draftHours = 4;
+      let draftMins = 45;
+
+      function renderDraftDuration() {
+        el.durHourVal.textContent = String(draftHours);
+        el.durMinVal.textContent = String(draftMins).padStart(2, '0');
+      }
+
+      function applyDraftDuration() {
+        const total = Math.max(5, draftHours * 60 + draftMins);
+        state.durationMinutes = total;
+        if (state.targetVar === 'duration' || state.targetVar === 'endTime') {
+          state.targetVar = 'endSoc';
+        }
+        state.endMinutes = (state.startMinutes + state.durationMinutes) % 1440;
         recalculate(true);
+      }
+
+      el.durationTrigger.addEventListener('click', () => {
+        const rounded = Math.max(5, Math.round(state.durationMinutes / 5) * 5);
+        draftHours = Math.floor(rounded / 60);
+        draftMins = rounded % 60;
+        renderDraftDuration();
+        el.durationBackdrop.classList.add('open');
+        el.durationBackdrop.setAttribute('aria-hidden', 'false');
       });
 
-      el.powerPlusBtn.addEventListener('click', () => {
-        const loc = LOCATIONS[state.location];
-        const step = loc.type === 'dc' ? 10 : 0.2;
-        state.powerKw = Math.min(loc.max, Math.round((state.powerKw + step) * 10) / 10);
-        recalculate(true);
+      function closeDurationSheet() {
+        el.durationBackdrop.classList.remove('open');
+        el.durationBackdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      el.closeDurationBtn.addEventListener('click', closeDurationSheet);
+      el.durationBackdrop.addEventListener('click', (e) => {
+        if (e.target === el.durationBackdrop) closeDurationSheet();
+      });
+
+      el.durHourMinus.addEventListener('click', () => {
+        draftHours = Math.max(0, draftHours - 1);
+        if (draftHours === 0 && draftMins === 0) draftMins = 5;
+        renderDraftDuration();
+        applyDraftDuration();
+      });
+      el.durHourPlus.addEventListener('click', () => {
+        draftHours = Math.min(48, draftHours + 1);
+        renderDraftDuration();
+        applyDraftDuration();
+      });
+      el.durMinMinus.addEventListener('click', () => {
+        if (draftMins >= 5) {
+          draftMins -= 5;
+        } else if (draftHours > 0) {
+          draftHours -= 1;
+          draftMins = 55;
+        }
+        if (draftHours === 0 && draftMins === 0) draftMins = 5;
+        renderDraftDuration();
+        applyDraftDuration();
+      });
+      el.durMinPlus.addEventListener('click', () => {
+        draftMins += 5;
+        if (draftMins >= 60) {
+          draftMins = 0;
+          draftHours = Math.min(48, draftHours + 1);
+        }
+        renderDraftDuration();
+        applyDraftDuration();
       });
 
       // Réglages
-      function populateSettings() {
+      function syncSettingsFields() {
         const soh = computeSoh();
-        el.setRegDate.value = settings.regDate;
+        el.setRegDate.value = settings.regDate || '2026-06';
         el.setSohSummary.textContent = `SOH auto : ${fmtNum(soh.autoSoh, 1)} % (${fmtNum(soh.autoCap, 1)} kWh)`;
-        el.setManualCapVal.value = settings.manualCapValue;
-        el.setPriceHome.value = settings.priceHome.toFixed(2);
-        el.setPriceCity.value = settings.priceCity.toFixed(2);
-        el.setPriceTesla.value = settings.priceTesla.toFixed(2);
-        el.setPriceTotalDc.value = settings.priceTotalDc.toFixed(2);
-      }
-
-      function syncSettings() {
-        settings.regDate = el.setRegDate.value || '2026-06';
-        settings.manualCapValue = el.setManualCapVal.value.trim();
-        const ph = parseFloat(el.setPriceHome.value); if (!isNaN(ph)) settings.priceHome = Math.max(0, ph);
-        const pc = parseFloat(el.setPriceCity.value); if (!isNaN(pc)) settings.priceCity = Math.max(0, pc);
-        const pt = parseFloat(el.setPriceTesla.value); if (!isNaN(pt)) settings.priceTesla = Math.max(0, pt);
-        const pd = parseFloat(el.setPriceTotalDc.value); if (!isNaN(pd)) settings.priceTotalDc = Math.max(0, pd);
-
-        saveSettings();
-        const soh = computeSoh();
-        el.setSohSummary.textContent = `SOH auto : ${fmtNum(soh.autoSoh, 1)} % (${fmtNum(soh.autoCap, 1)} kWh)`;
-        recalculate(false);
+        el.setManualCapVal.value = settings.manualCapValue === '' ? '' : settings.manualCapValue;
+        el.setPriceHome.value = settings.priceHome;
+        el.setPriceCity.value = settings.priceCity;
+        el.setPriceTesla.value = settings.priceTesla;
+        el.setPriceTotalDc.value = settings.priceTotalDc;
       }
 
       el.openSettingsBtn.addEventListener('click', () => {
-        populateSettings();
+        syncSettingsFields();
         el.settingsBackdrop.classList.add('open');
         el.settingsBackdrop.setAttribute('aria-hidden', 'false');
       });
 
-      const closeSettings = () => {
+      function closeSettingsSheet() {
         el.settingsBackdrop.classList.remove('open');
         el.settingsBackdrop.setAttribute('aria-hidden', 'true');
-      };
+      }
 
-      el.closeSettingsBtn.addEventListener('click', closeSettings);
+      el.closeSettingsBtn.addEventListener('click', closeSettingsSheet);
       el.settingsBackdrop.addEventListener('click', (e) => {
-        if (e.target === el.settingsBackdrop) closeSettings();
+        if (e.target === el.settingsBackdrop) closeSettingsSheet();
       });
 
-      [el.setRegDate, el.setManualCapVal, el.setPriceHome, el.setPriceCity, el.setPriceTesla, el.setPriceTotalDc]
-        .forEach((inp) => inp.addEventListener('change', syncSettings));
+      el.setRegDate.addEventListener('change', () => {
+        if (el.setRegDate.value) {
+          settings.regDate = el.setRegDate.value;
+          saveSettings();
+          syncSettingsFields();
+          recalculate(false);
+        }
+      });
+
+      el.setManualCapVal.addEventListener('input', () => {
+        settings.manualCapValue = el.setManualCapVal.value.trim();
+        saveSettings();
+        recalculate(false);
+      });
+
+      [
+        [el.setPriceHome, 'priceHome'],
+        [el.setPriceCity, 'priceCity'],
+        [el.setPriceTesla, 'priceTesla'],
+        [el.setPriceTotalDc, 'priceTotalDc']
+      ].forEach(([input, key]) => {
+        input.addEventListener('input', () => {
+          const val = parseFloat(String(input.value).replace(',', '.'));
+          if (!Number.isNaN(val) && val >= 0) {
+            settings[key] = val;
+            saveSettings();
+            recalculate(false);
+          }
+        });
+      });
 
       el.resetSettingsBtn.addEventListener('click', () => {
         settings = Object.assign({}, DEFAULT_SETTINGS);
         saveSettings();
-        populateSettings();
-        recalculate(false);
+        syncSettingsFields();
+        recalculate(true);
         showToast('Réglages réinitialisés');
       });
 
       /* ========================================================================
-         13. INITIALISATION
+         13. INITIALISATION & SERVICE WORKER HORS-LIGNE
          ======================================================================== */
       initCarImage();
       setupDualSlider();
@@ -2685,6 +2871,12 @@
       renderPowerNotches();
       updateSeasonButtons();
       recalculate(false);
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
     })();
   </script>
 </body>
