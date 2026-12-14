@@ -1343,7 +1343,7 @@
            ==================================================================== -->
       <section class="card">
         <div class="card-header">
-          <h2 class="section-title">Lieu de recharge</h2>
+          <h2 class="section-title">Lieu</h2>
           <span id="locationEffTag" class="section-meta tabular">Rendement 90 %</span>
         </div>
         <div class="location-grid" id="locationGrid">
@@ -1380,7 +1380,7 @@
            ==================================================================== -->
       <section class="card">
         <div class="card-header">
-          <h2 class="section-title">Niveau de batterie</h2>
+          <h2 class="section-title">Batterie</h2>
           <span id="socDeltaTag" class="section-meta tabular">+40 %</span>
         </div>
 
@@ -1433,7 +1433,7 @@
            ==================================================================== -->
       <section class="card">
         <div class="card-header">
-          <h2 class="section-title">Horaires & Durée</h2>
+          <h2 class="section-title">Horaires</h2>
           <span id="activeTargetLabel" class="section-meta">Calcul : Heure de début</span>
         </div>
 
@@ -1535,13 +1535,13 @@
            ==================================================================== -->
       <section class="card">
         <div class="card-header" style="margin-bottom: 6px;">
-          <h2 class="section-title">Bilan de recharge & Économies</h2>
+          <h2 class="section-title">Bilan</h2>
         </div>
 
-        <div class="summary-sub-label">Énergie & Pertes</div>
+        <div class="summary-sub-label">Énergie</div>
         <div class="metrics-box cols-3 tabular">
           <div class="metric-item">
-            <span class="metric-label">Énergie utile</span>
+            <span class="metric-label">Utile</span>
             <span id="bilUsefulKwh" class="metric-val">34,8 kWh</span>
           </div>
           <div class="metric-item">
@@ -1550,26 +1550,26 @@
             <span id="bilLossEuro" class="metric-sub">0,00 €</span>
           </div>
           <div class="metric-item">
-            <span class="metric-label">Total appelé</span>
+            <span class="metric-label">Total</span>
             <span id="bilDrawnKwh" class="metric-val">38,7 kWh</span>
           </div>
         </div>
 
-        <div class="summary-sub-label">Kilomètres gagnés</div>
+        <div class="summary-sub-label">Autonomie</div>
         <div class="metrics-box cols-2 tabular">
           <div class="metric-item">
-            <span class="metric-label">Ville / Mixte</span>
+            <span class="metric-label">Mixte</span>
             <span id="bilKmCity" class="metric-val text-blue">+205 km</span>
             <span id="bilKmCitySub" class="metric-sub">17,0 kWh/100 km</span>
           </div>
           <div class="metric-item">
-            <span class="metric-label">Autoroute (130 km/h)</span>
+            <span class="metric-label">Autoroute</span>
             <span id="bilKmHighway" class="metric-val text-blue">+151 km</span>
             <span id="bilKmHighwaySub" class="metric-sub">23,0 kWh/100 km</span>
           </div>
         </div>
 
-        <div class="summary-sub-label">Coût & Économie</div>
+        <div class="summary-sub-label">Coût</div>
         <div id="bilCostContainer" class="metrics-box cols-2 tabular"></div>
       </section>
     </main>
@@ -2126,7 +2126,7 @@
         if (locKey === 'work') {
           html = `
             <div class="metric-item">
-              <span class="metric-label">Coût total</span>
+              <span class="metric-label">Total</span>
               <span class="metric-val text-green">0,00 €</span>
               <span class="metric-sub">Gratuit au travail</span>
             </div>
@@ -2136,7 +2136,7 @@
               <span class="metric-sub">Base ${fmtNum(settings.priceHome, 2)} €/kWh</span>
             </div>
           `;
-          el.bilLossEuro.textContent = `0,00 € (écon. ${fmtEuro(lossKwh * settings.priceHome)})`;
+          el.bilLossEuro.textContent = `0,00 € (éco ${fmtEuro(lossKwh * settings.priceHome)})`;
         } else if (locKey === 'home_domestic' || locKey === 'home_reinforced') {
           const cost = drawnKwh * settings.priceHome;
           const lossCost = lossKwh * settings.priceHome;
