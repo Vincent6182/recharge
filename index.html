@@ -14,7 +14,7 @@
 
   <style>
     /* ==========================================================================
-       DESIGN SYSTEM : MY RENAULT / OPENR LINK DARK + APPLE HIG iOS 26 !
+       DESIGN SYSTEM : MY RENAULT / OPENR LINK DARK + APPLE HIG iOS 26
        ========================================================================== */
     :root {
       --bg-app: #0A0B0E;
@@ -160,22 +160,24 @@
     /* Emplacement photo PNG du véhicule (ZÉRO SVG voiture) */
     .car-stage {
       position: relative;
-      min-height: 104px;
+      min-height: 108px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px 12px 6px;
+      padding: 2px 12px 6px;
     }
 
     #carImg {
-      max-height: 112px;
-      max-width: 86%;
+      max-height: 120px;
+      max-width: 88%;
       width: auto;
+      height: auto;
       object-fit: contain;
       display: block;
       margin: 0 auto;
       position: relative;
       z-index: 2;
+      pointer-events: none;
     }
 
     #carImg.hidden {
@@ -185,8 +187,8 @@
     #carPlaceholder {
       height: 92px;
       width: 100%;
-      max-width: 290px;
-      margin: 6px auto;
+      max-width: 296px;
+      margin: 4px auto;
       border-radius: 16px;
       border: 1px dashed rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.04);
@@ -297,6 +299,13 @@
       gap: 12px;
     }
 
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
     .card {
       background-color: var(--bg-card);
       border-radius: var(--radius-card);
@@ -309,6 +318,7 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 10px;
+      gap: 8px;
     }
 
     .section-title {
@@ -324,6 +334,7 @@
       font-size: 11px;
       font-weight: 500;
       color: var(--text-secondary);
+      text-align: right;
     }
 
     /* ==========================================================================
@@ -511,7 +522,6 @@
     .soc-value.blue { color: var(--blue); }
     .soc-value.pink { color: var(--pink); }
 
-    /* Piste double curseur personnalisée */
     .dual-slider-wrap {
       position: relative;
       height: 44px;
@@ -713,7 +723,7 @@
     }
 
     /* ==========================================================================
-       BLOC 5 : CHARGEUR & SAISON
+       BLOC 5A & 5B : CHARGEUR & SAISON
        ========================================================================== */
     .segmented {
       position: relative;
@@ -875,6 +885,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .power-title-wrap {
@@ -924,6 +935,11 @@
       color: var(--blue);
       white-space: nowrap;
       flex-shrink: 0;
+      display: none;
+    }
+
+    .cap-pill-inline.visible {
+      display: inline-block;
     }
 
     .cap-pill-inline.is-dc {
@@ -970,12 +986,12 @@
     .power-notch-dot {
       position: absolute;
       top: 50%;
-      width: 3px;
+      width: 2.5px;
       height: 11px;
-      margin-left: -1.5px;
+      margin-left: -1.25px;
       margin-top: -5.5px;
       border-radius: 2px;
-      background: rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.28);
       pointer-events: none;
       z-index: 1;
     }
@@ -1033,7 +1049,7 @@
       height: 14px;
       font-size: 9.5px;
       color: var(--text-tertiary);
-      margin-right: 92px;
+      margin: 0 96px 0 4px;
     }
 
     .power-notches-labels span {
@@ -1313,6 +1329,69 @@
       cursor: pointer;
     }
 
+    /* Synchronisation iPhone ↔ Voiture */
+    .sync-paste-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 11px 14px 12px;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .sync-paste-box.open {
+      display: flex;
+    }
+
+    .sync-input {
+      width: 100%;
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-control);
+      color: #FFFFFF;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 8px 10px;
+      outline: none;
+      resize: none;
+    }
+
+    .sync-input:focus {
+      border-color: var(--blue);
+    }
+
+    .sync-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sync-apply-btn {
+      flex: 1;
+      min-height: 38px;
+      border-radius: 10px;
+      border: none;
+      background: var(--grad-brand-diag);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sync-cancel-btn {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-control);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     /* Sélecteur de durée */
     .duration-picker-grid {
       display: grid;
@@ -1380,6 +1459,442 @@
       opacity: 1;
       transform: translate(-50%, 0);
     }
+
+    /* ==========================================================================
+       ADAPTATION GRAND ÉCRAN — RENAULT SCÉNIC E-TECH 12" PORTRAIT (OPENR LINK)
+       Zéro scroll vertical, Héro 2 zones côte à côte, Grille 2 colonnes,
+       Curseurs & typographie agrandis pour l'ergonomie conduite
+       ========================================================================== */
+    @media (min-width: 600px) {
+      html, body {
+        height: 100dvh;
+        max-height: 100dvh;
+        overflow: hidden;
+      }
+
+      .app-shell {
+        max-width: 960px;
+        width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding-top: max(6px, env(safe-area-inset-top));
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+      }
+
+      /* 2. BANDEAU HÉRO EN 2 ZONES CÔTE À CÔTE (sans écraser la photo) */
+      .hero-wrapper {
+        flex-shrink: 0;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        grid-template-rows: auto auto;
+        align-items: center;
+        column-gap: 16px;
+        row-gap: 8px;
+        padding: 12px 18px;
+        border-radius: 0 0 22px 22px;
+      }
+
+      .car-stage {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        min-height: 112px;
+        padding: 0 6px;
+      }
+
+      #carImg {
+        max-height: min(125px, 16dvh);
+        max-width: 96%;
+      }
+
+      #carPlaceholder {
+        height: 106px;
+        max-width: 340px;
+        margin: 0 auto;
+      }
+
+      .top-bar {
+        grid-column: 2;
+        grid-row: 1;
+        padding: 0;
+        align-self: end;
+        gap: 10px;
+      }
+
+      .top-bar-spacer {
+        display: none;
+      }
+
+      .top-bar-center {
+        text-align: left;
+        flex: 1;
+      }
+
+      .app-title {
+        font-size: 18px;
+        letter-spacing: 0.13em;
+      }
+
+      .soh-subtitle {
+        font-size: 13px;
+        margin-top: 3px;
+      }
+
+      .icon-btn {
+        width: 48px;
+        height: 48px;
+      }
+
+      .icon-btn svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .hero-stats {
+        grid-column: 2;
+        grid-row: 2;
+        padding: 0;
+        align-self: start;
+        justify-content: stretch;
+      }
+
+      .hero-range-grid {
+        max-width: none;
+        width: 100%;
+        padding: 9px 14px;
+        border-radius: 16px;
+      }
+
+      .hero-range-val {
+        font-size: 24px;
+      }
+
+      .hero-range-unit {
+        font-size: 14px;
+      }
+
+      .hero-range-sub {
+        font-size: 13.5px;
+      }
+
+      /* 3. GRILLE PRINCIPALE EN 2 COLONNES ÉGALES */
+      .main-stack {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding: 10px 18px 4px;
+        overflow: hidden;
+      }
+
+      .main-col {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-height: 0;
+        height: 100%;
+      }
+
+      .card {
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 0;
+      }
+
+      .main-col-left > .card:nth-child(1) { flex: 1; }
+      .main-col-left > .card:nth-child(2) { flex: 1.2; }
+      .main-col-left > .card:nth-child(3) { flex: 1; }
+
+      .main-col-right > .card:nth-child(1) { flex: 1.15; }
+      .main-col-right > .card:nth-child(2) { flex: 0.65; }
+      .main-col-right > .card:nth-child(3) { flex: 1.4; }
+
+      .card-header {
+        margin-bottom: 8px;
+      }
+
+      .section-title {
+        font-size: 12.5px;
+      }
+
+      .section-meta {
+        font-size: 12.5px;
+      }
+
+      /* 4. ERGONOMIE TACTILE & LISIBILITÉ CONDUITE (+15 % à +20 %) */
+      .location-grid {
+        gap: 8px;
+      }
+
+      .loc-tile {
+        min-height: 86px;
+        padding: 8px 4px;
+        gap: 5px;
+      }
+
+      .loc-icon {
+        width: 24px;
+        height: 24px;
+      }
+
+      .loc-name {
+        font-size: 12px;
+      }
+
+      .loc-sub {
+        font-size: 10.5px;
+      }
+
+      .target-glass {
+        width: 31px;
+        height: 31px;
+        border-radius: 10px;
+      }
+
+      .target-glass svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .soc-header-row {
+        margin-bottom: 10px;
+      }
+
+      .soc-label {
+        font-size: 13px;
+      }
+
+      .soc-value {
+        font-size: 26px;
+      }
+
+      .dual-slider-wrap {
+        height: 48px;
+        margin: 0 12px;
+      }
+
+      .dual-track {
+        height: 11px;
+      }
+
+      .dual-thumb {
+        width: 38px;
+        height: 38px;
+        margin-left: -19px;
+        margin-top: -19px;
+        border-width: 3.5px;
+      }
+
+      .slider-scale-labels {
+        font-size: 11.5px;
+        margin: 2px 10px 0;
+      }
+
+      .cap-notice {
+        margin-top: 6px;
+        padding: 5px 8px;
+        font-size: 12px;
+      }
+
+      .time-col {
+        padding: 9px 9px;
+        gap: 6px;
+      }
+
+      .time-col-label {
+        font-size: 12px;
+      }
+
+      .time-input-native,
+      .duration-trigger {
+        font-size: 21px;
+        min-height: 40px;
+      }
+
+      .time-sep {
+        font-size: 15px;
+      }
+
+      .jplus-tag {
+        font-size: 10px;
+      }
+
+      .power-section {
+        gap: 6px;
+      }
+
+      .plug-badge {
+        width: 34px;
+        height: 34px;
+      }
+
+      .plug-badge svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .power-title {
+        font-size: 16px;
+      }
+
+      .cap-pill-inline {
+        font-size: 11.5px;
+        padding: 3px 8px;
+      }
+
+      .single-slider-wrap {
+        height: 48px;
+        margin: 0 10px;
+      }
+
+      .single-track {
+        height: 11px;
+      }
+
+      .power-notch-dot {
+        height: 15px;
+        margin-top: -7.5px;
+      }
+
+      .single-thumb {
+        width: 38px;
+        height: 38px;
+        margin-left: -19px;
+        margin-top: -19px;
+      }
+
+      .step-btn {
+        width: 46px;
+        height: 46px;
+        font-size: 24px;
+        border-radius: 13px;
+      }
+
+      .power-notches-labels {
+        font-size: 11px;
+        height: 15px;
+        margin: 0 118px 0 10px;
+      }
+
+      .switch-row {
+        margin-top: 8px;
+        padding: 8px 0 0;
+      }
+
+      .switch-title {
+        font-size: 15px;
+      }
+
+      .switch-sub {
+        font-size: 12px;
+      }
+
+      .seg-btn {
+        min-height: 48px;
+      }
+
+      .seg-label {
+        font-size: 14.5px;
+      }
+
+      .seg-temp {
+        font-size: 11.5px;
+      }
+
+      .summary-sub-label {
+        font-size: 11px;
+        margin: 7px 0 4px;
+      }
+
+      .metrics-box {
+        padding: 8px 11px;
+        gap: 8px;
+      }
+
+      .metric-label {
+        font-size: 12px;
+      }
+
+      .metric-val {
+        font-size: 19px;
+      }
+
+      .badge-green {
+        font-size: 18px;
+        padding: 2px 8px;
+      }
+
+      .metric-sub {
+        font-size: 12px;
+      }
+
+      .bottom-sheet {
+        max-width: 560px;
+      }
+    }
+
+    /* Sécurité anti-débordement pour les hauteurs utiles OpenR Link <= 780 px */
+    @media (min-width: 600px) and (max-height: 780px) {
+      .hero-wrapper {
+        padding: 8px 16px;
+        row-gap: 6px;
+      }
+
+      .car-stage {
+        min-height: 92px;
+      }
+
+      #carImg {
+        max-height: min(106px, 14.5dvh);
+      }
+
+      .main-stack {
+        padding: 8px 16px 4px;
+        gap: 10px;
+      }
+
+      .main-col {
+        gap: 8px;
+      }
+
+      .card {
+        padding: 9px 12px;
+      }
+
+      .card-header {
+        margin-bottom: 6px;
+      }
+
+      .loc-tile {
+        min-height: 74px;
+      }
+
+      .summary-sub-label {
+        margin: 5px 0 3px;
+      }
+
+      .metrics-box {
+        padding: 6px 10px;
+      }
+
+      .metric-val {
+        font-size: 17.5px;
+      }
+
+      .badge-green {
+        font-size: 16.5px;
+      }
+
+      .seg-btn {
+        min-height: 42px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1393,7 +1908,7 @@
         <div class="top-bar-spacer" aria-hidden="true"></div>
         <div class="top-bar-center">
           <h1 class="app-title">Charge Scénic</h1>
-          <div id="headerSohSubtitle" class="soh-subtitle tabular">87,0 kWh • SOH 100,0 % (Juin 2026)</div>
+          <div id="headerSohSubtitle" class="soh-subtitle tabular">85,8 kWh • SOH 98,6 % (Juin 2026)</div>
         </div>
         <button id="openSettingsBtn" class="icon-btn" type="button" aria-label="Ouvrir les réglages">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1403,9 +1918,15 @@
         </button>
       </div>
 
-      <!-- Emplacement photo PNG réelle du Scénic (ZÉRO voiture SVG) -->
+      <!-- Emplacement photo PNG réelle du Scénic (bascule immédiate sans icône cassée si absent) -->
       <div class="car-stage">
-        <img id="carImg" src="./scenic.png" alt="Renault Scénic E-Tech">
+        <img
+          id="carImg"
+          src="./scenic.png"
+          alt="Renault Scénic E-Tech"
+          onload="this.classList.remove('hidden');var p=document.getElementById('carPlaceholder');if(p)p.classList.remove('visible');"
+          onerror="this.classList.add('hidden');var p=document.getElementById('carPlaceholder');if(p)p.classList.add('visible');"
+        >
         <button id="carPlaceholder" type="button" aria-label="Importer la photo PNG du Scénic">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="5" width="18" height="14" rx="3"></rect>
@@ -1434,6 +1955,7 @@
     </header>
 
     <main class="main-stack">
+      <div class="main-col main-col-left">
 
       <!-- ====================================================================
            BLOC 2 : LIEU DE RECHARGE (4 TUILES)
@@ -1556,7 +2078,7 @@
               </button>
             </div>
             <button type="button" id="durationTrigger" class="duration-trigger tabular" aria-label="Modifier la durée">
-              <span id="durationDisplay">04h42</span>
+              <span id="durationDisplay">04h38</span>
             </button>
           </div>
 
@@ -1576,14 +2098,16 @@
           </div>
         </div>
       </section>
+      </div>
 
+      <div class="main-col main-col-right">
       <!-- ====================================================================
-           BLOC 5A : CHARGEUR (RÉGLETTE PUISSANCE + PRÉCONDITIONNEMENT)
+           BLOC 5A : CHARGEUR (RÉGLETTE 16 CRANS + PRISE + PRÉCONDITIONNEMENT)
            ==================================================================== -->
       <section class="card">
         <div class="card-header">
           <h2 class="section-title">Chargeur</h2>
-          <span id="powerAvgHint" class="section-meta tabular"></span>
+          <span id="powerAvgHint" class="section-meta tabular">AC monophasé</span>
         </div>
 
         <div class="power-section">
@@ -1592,6 +2116,7 @@
               <span id="plugIconBox" class="plug-badge" aria-hidden="true"></span>
               <span class="power-title"><span id="powerLabelPrefix">Puissance réelle</span> : <span id="powerValueText" class="power-val-accent tabular">7,4 kW</span></span>
             </div>
+            <span id="powerCapPill" class="cap-pill-inline"></span>
           </div>
           <div class="power-controls-row">
             <div id="powerSlider" class="single-slider-wrap" role="slider" tabindex="0" aria-label="Puissance de charge">
@@ -1624,7 +2149,7 @@
       <section class="card">
         <div class="card-header">
           <h2 class="section-title">Saison</h2>
-          <span id="seasonConsoTag" class="section-meta tabular">18,0 / 24,8 kWh/100</span>
+          <span id="seasonConsoTag" class="section-meta tabular">21,5 / 28,5 kWh/100</span>
         </div>
 
         <div class="segmented" id="seasonControl" role="tablist" aria-label="Saison">
@@ -1656,16 +2181,16 @@
         <div class="metrics-box cols-3 tabular">
           <div class="metric-item">
             <span class="metric-label">Utile</span>
-            <span id="bilUsefulKwh" class="metric-val">34,8 kWh</span>
+            <span id="bilUsefulKwh" class="metric-val">34,3 kWh</span>
           </div>
           <div class="metric-item">
             <span id="bilLossLabel" class="metric-label">Pertes (10 %)</span>
-            <span id="bilLossKwh" class="metric-val text-amber">3,9 kWh</span>
+            <span id="bilLossKwh" class="metric-val text-amber">3,8 kWh</span>
             <span id="bilLossEuro" class="metric-sub">0,00 €</span>
           </div>
           <div class="metric-item">
             <span class="metric-label">Total</span>
-            <span id="bilDrawnKwh" class="metric-val">38,7 kWh</span>
+            <span id="bilDrawnKwh" class="metric-val">38,1 kWh</span>
           </div>
         </div>
 
@@ -1673,19 +2198,20 @@
         <div class="metrics-box cols-2 tabular">
           <div class="metric-item">
             <span class="metric-label">Mixte</span>
-            <span id="bilKmCity" class="metric-val text-blue">+205 km</span>
-            <span id="bilKmCitySub" class="metric-sub">17,0 kWh/100 km</span>
+            <span id="bilKmCity" class="metric-val text-blue">+160 km</span>
+            <span id="bilKmCitySub" class="metric-sub">21,5 kWh/100 km</span>
           </div>
           <div class="metric-item">
             <span class="metric-label">Autoroute</span>
-            <span id="bilKmHighway" class="metric-val text-blue">+151 km</span>
-            <span id="bilKmHighwaySub" class="metric-sub">23,0 kWh/100 km</span>
+            <span id="bilKmHighway" class="metric-val text-blue">+120 km</span>
+            <span id="bilKmHighwaySub" class="metric-sub">28,5 kWh/100 km</span>
           </div>
         </div>
 
         <div class="summary-sub-label">Coût</div>
         <div id="bilCostContainer" class="metrics-box cols-2 tabular"></div>
       </section>
+      </div>
     </main>
   </div>
 
@@ -1719,7 +2245,7 @@
             <span class="dur-box-label">Minutes</span>
             <div class="dur-stepper">
               <button type="button" id="durMinMinus" class="step-btn" aria-label="Moins 5 minutes">−</button>
-              <span id="durMinVal" class="dur-num">45</span>
+              <span id="durMinVal" class="dur-num">40</span>
               <button type="button" id="durMinPlus" class="step-btn" aria-label="Plus 5 minutes">+</button>
             </div>
           </div>
@@ -1745,7 +2271,7 @@
             <div class="settings-row">
               <div class="settings-label">
                 <span>Mise en circulation</span>
-                <span id="setSohSummary" class="settings-sub tabular">SOH auto : 100,0 %</span>
+                <span id="setSohSummary" class="settings-sub tabular">SOH auto : 98,6 %</span>
               </div>
               <input type="month" id="setRegDate" class="settings-input tabular">
             </div>
@@ -1835,6 +2361,27 @@
           </div>
         </div>
 
+        <div>
+          <div class="section-title" style="margin:0 0 8px 4px;">Synchronisation iPhone ↔ Voiture</div>
+          <div class="settings-group">
+            <button type="button" id="btnCopySettings" class="action-btn accent">
+              <span>Copier mes réglages</span>
+              <span>⎘</span>
+            </button>
+            <button type="button" id="btnPasteSettings" class="action-btn">
+              <span>Coller des réglages</span>
+              <span>↓</span>
+            </button>
+            <div id="syncPasteBox" class="sync-paste-box">
+              <textarea id="syncInput" class="sync-input" rows="2" spellcheck="false" autocomplete="off" placeholder="Collez ici le code CS1:… copié depuis l'iPhone"></textarea>
+              <div class="sync-actions">
+                <button type="button" id="btnApplySync" class="sync-apply-btn">Appliquer</button>
+                <button type="button" id="btnCancelSync" class="sync-cancel-btn">Annuler</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <button type="button" id="resetSettingsBtn" class="reset-btn">Réinitialiser par défaut</button>
       </div>
     </div>
@@ -1847,7 +2394,7 @@
       /* ========================================================================
          1. CONSTANTES & CONFIGURATION
          ======================================================================== */
-      const STORAGE_SETTINGS_KEY = 'chargeScenic_settings_v3';
+      const STORAGE_SETTINGS_KEY = 'chargeScenic_settings_v4';
       const STORAGE_CAR_KEY = 'chargeScenic_carImg';
       const NEW_CAPACITY_KWH = 87.0;
 
@@ -1865,22 +2412,23 @@
       };
 
       /* Consommations réelles mesurées sur Renault Scénic E-Tech 87 kWh (juin 2026, 625 km WLTP)
-         intégrant la perte d'autonomie réelle vs WLTP (poids, aéro 130 km/h, PAC hiver). */
+         + impact thermique DC sans préconditionnement (Hiver -20 %, Mi-Saison -8 %, Été 0 %). */
       const SEASONS = {
-        summer: { label: 'Été',       city: 16.5, highway: 22.8 },
-        mid:    { label: 'Mi-Saison', city: 18.0, highway: 24.8 },
-        winter: { label: 'Hiver',     city: 21.5, highway: 28.5 }
+        summer: { label: 'Été',       index: 0, tempRange: '> 20 °C',  city: 16.5, highway: 22.8, unprecondFactor: 1.00, unprecondLossPct: 0 },
+        mid:    { label: 'Mi-Saison', index: 1, tempRange: '10–20 °C', city: 18.0, highway: 24.8, unprecondFactor: 0.92, unprecondLossPct: 8 },
+        winter: { label: 'Hiver',     index: 2, tempRange: '< 10 °C',  city: 21.5, highway: 28.5, unprecondFactor: 0.80, unprecondLossPct: 20 }
       };
 
       /* 16 crans exacts de puissance de borne (kW) */
       const POWER_STEPS = [2.3, 3.7, 7.4, 11, 22, 50, 80, 90, 100, 120, 150, 180, 200, 250, 300, 350];
+      const POWER_LABEL_INDICES = [0, 2, 4, 5, 8, 10, 13, 15];
 
       /* 4 lieux de recharge */
       const LOCATIONS = {
-        home:    { name: 'Domicile',  defaultPowerIndex: 1 },  // 3,7 kW
-        work:    { name: 'Travail',   defaultPowerIndex: 2 },  // 7,4 kW
-        city:    { name: 'Ville',     defaultPowerIndex: 4 },  // 22 kW
-        highway: { name: 'Autoroute', defaultPowerIndex: 10 }  // 150 kW
+        home:    { name: 'Domicile',  defaultPowerIndex: 1,  targetSettingKey: 'targetSocHome' },    // 3,7 kW
+        work:    { name: 'Travail',   defaultPowerIndex: 2,  targetSettingKey: 'targetSocWork' },    // 7,4 kW
+        city:    { name: 'Ville',     defaultPowerIndex: 4,  targetSettingKey: 'targetSocCity' },    // 22 kW
+        highway: { name: 'Autoroute', defaultPowerIndex: 10, targetSettingKey: 'targetSocHighway' }  // 150 kW
       };
 
       /* 4 pictogrammes de prises SVG distincts */
@@ -1906,7 +2454,7 @@
          ======================================================================== */
       function loadSettings() {
         try {
-          const raw = localStorage.getItem(STORAGE_SETTINGS_KEY);
+          const raw = localStorage.getItem(STORAGE_SETTINGS_KEY) || localStorage.getItem('chargeScenic_settings_v3');
           if (!raw) return Object.assign({}, DEFAULT_SETTINGS);
           const parsed = JSON.parse(raw);
           return Object.assign({}, DEFAULT_SETTINGS, parsed);
@@ -1929,10 +2477,17 @@
       let settings = loadSettings();
       let toastTimer = null;
 
+      /**
+       * Détection automatique de la saison selon le mois courant, calibrée sur les
+       * températures moyennes récentes (8h–18h) de l'axe Paris–Lyon :
+       * - Été (> 20 °C)        : Juin, Juillet, Août, Septembre (mois 6 à 9)
+       * - Hiver (< 10 °C)      : Novembre, Décembre, Janvier, Février (mois 11, 12, 1, 2)
+       * - Mi-Saison (10–20 °C) : Mars, Avril, Mai, Octobre (mois 3, 4, 5, 10)
+       */
       function detectSeason() {
         const m = new Date().getMonth() + 1;
-        if (m >= 6 && m <= 8) return 'summer';
-        if (m === 12 || m <= 2) return 'winter';
+        if (m >= 6 && m <= 9) return 'summer';
+        if (m === 11 || m === 12 || m <= 2) return 'winter';
         return 'mid';
       }
 
@@ -1941,33 +2496,26 @@
         return (Math.round((d.getHours() * 60 + d.getMinutes()) / 15) * 15) % 1440;
       }
 
-      function getTargetSocForLocation(locKey) {
-        const map = {
-          home: settings.targetSocHome,
-          work: settings.targetSocWork,
-          city: settings.targetSocCity,
-          highway: settings.targetSocHighway
-        };
-        const raw = parseInt(map[locKey], 10);
+      function getLocationTargetSoc(locKey) {
+        const loc = LOCATIONS[locKey] || LOCATIONS.work;
+        const raw = Number(settings[loc.targetSettingKey]);
         if (Number.isNaN(raw)) return locKey === 'highway' ? 80 : 60;
-        return Math.max(10, Math.min(100, raw));
+        return Math.max(10, Math.min(100, Math.round(raw)));
       }
 
+      const initialTargetSoc = getLocationTargetSoc('work');
       const state = {
         location: 'work',
-        powerIndex: 2, // 7,4 kW par défaut (Travail)
+        powerIndex: LOCATIONS.work.defaultPowerIndex,
         season: detectSeason(),
         preconditioned: true,
-        startSoc: 20,
-        endSoc: getTargetSocForLocation('work'),
+        startSoc: Math.min(20, initialTargetSoc - 1),
+        endSoc: initialTargetSoc,
         startMinutes: getRoundedNowMins(),
         endMinutes: 18 * 60,
-        durationMinutes: 282,
+        durationMinutes: 278,
         targetVar: 'startTime'
       };
-      if (state.startSoc >= state.endSoc) {
-        state.startSoc = Math.max(0, state.endSoc - 10);
-      }
 
       /* ========================================================================
          4. RÉFÉRENCES DOM
@@ -2014,6 +2562,7 @@
         plugIconBox: document.getElementById('plugIconBox'),
         powerLabelPrefix: document.getElementById('powerLabelPrefix'),
         powerValueText: document.getElementById('powerValueText'),
+        powerCapPill: document.getElementById('powerCapPill'),
         powerAvgHint: document.getElementById('powerAvgHint'),
         powerSlider: document.getElementById('powerSlider'),
         powerTrack: document.getElementById('powerTrack'),
@@ -2064,6 +2613,12 @@
         setPriceCity: document.getElementById('setPriceCity'),
         setPriceTesla: document.getElementById('setPriceTesla'),
         setPriceTotalDc: document.getElementById('setPriceTotalDc'),
+        btnCopySettings: document.getElementById('btnCopySettings'),
+        btnPasteSettings: document.getElementById('btnPasteSettings'),
+        syncPasteBox: document.getElementById('syncPasteBox'),
+        syncInput: document.getElementById('syncInput'),
+        btnApplySync: document.getElementById('btnApplySync'),
+        btnCancelSync: document.getElementById('btnCancelSync'),
         resetSettingsBtn: document.getElementById('resetSettingsBtn')
       };
 
@@ -2076,7 +2631,7 @@
       }
 
       function fmtKw(val) {
-        return Number.isInteger(val) ? String(val) : fmtNum(val, 1);
+        return val < 10 ? fmtNum(val, 1) : String(Math.round(val));
       }
 
       function fmtEuro(val) {
@@ -2138,36 +2693,8 @@
       }
 
       /* ========================================================================
-         6. MOTEUR PHYSIQUE : SOH, PROFIL DE BORNE & COURBES AC / DC
+         6. MOTEUR PHYSIQUE : SOH, PROFIL PUISSANCE (16 CRANS) & COURBE DC
          ======================================================================== */
-      function getPowerProfile() {
-        const stationKw = POWER_STEPS[state.powerIndex] || 7.4;
-        if (stationKw === 2.3) {
-          return { stationKw, vehicleKw: 2.3, type: 'ac', eff: 0.84, plug: 'domestic', capped: false };
-        }
-        if (stationKw === 3.7) {
-          return { stationKw, vehicleKw: 3.7, type: 'ac', eff: 0.87, plug: 'reinforced', capped: false };
-        }
-        if (stationKw <= 22) {
-          return {
-            stationKw,
-            vehicleKw: Math.min(stationKw, 7.4),
-            type: 'ac',
-            eff: 0.90,
-            plug: 'type2',
-            capped: stationKw > 7.4
-          };
-        }
-        return {
-          stationKw,
-          vehicleKw: Math.min(stationKw, 150),
-          type: 'dc',
-          eff: 0.92,
-          plug: 'ccs',
-          capped: stationKw > 150
-        };
-      }
-
       function computeSoh() {
         const now = new Date();
         const parts = (settings.regDate || '2026-06').split('-');
@@ -2196,48 +2723,88 @@
       }
 
       /**
-       * Puissance instantanée (kW) délivrée à la batterie au pourcentage `soc`.
-       * Courbe DC réelle du Scénic E-Tech 87 kWh (version juin 2026 : 15→80 % en ~37 min) :
-       * 150 kW jusqu'à 20 %, 150→105 kW (20-40 %), 105→75 kW (40-65 %), 75→55 kW (65-80 %), puis 38 kW (>80 %).
-       * Plafonnée par la borne si stationKw < 150 kW, avec pénalité thermique sans préconditionnement :
-       * −20 % en Hiver (< 10 °C), −8 % en Mi-Saison (10–20 °C), 0 % en Été (> 20 °C).
+       * Retourne les caractéristiques électriques du cran de puissance actif
+       * pour le Scénic E-Tech 87 kWh (AC embarqué 7,4 kW max ; DC 150 kW max).
        */
-      function getInstantPowerKw(soc) {
-        const prof = getPowerProfile();
-        if (prof.type === 'ac') {
-          return Math.max(0.5, prof.vehicleKw);
+      function getPowerProfile() {
+        const idx = Math.max(0, Math.min(POWER_STEPS.length - 1, state.powerIndex));
+        const stationKw = POWER_STEPS[idx];
+
+        if (stationKw <= 2.3) {
+          return { stationKw, vehicleKw: 2.3, type: 'ac', eff: 0.84, plug: 'domestic', capped: false, capText: '' };
         }
-        let tempFactor = 1.0;
-        if (!state.preconditioned) {
-          if (state.season === 'winter') {
-            tempFactor = 0.80;
-          } else if (state.season === 'mid') {
-            tempFactor = 0.92;
-          }
+        if (stationKw <= 3.7) {
+          return { stationKw, vehicleKw: 3.7, type: 'ac', eff: 0.87, plug: 'reinforced', capped: false, capText: '' };
         }
-        let carCurveKw = 150;
-        if (soc <= 20) {
-          carCurveKw = 150;
-        } else if (soc <= 40) {
-          carCurveKw = 150 - ((soc - 20) / 20) * 45;
-        } else if (soc <= 65) {
-          carCurveKw = 105 - ((soc - 40) / 25) * 30;
-        } else if (soc <= 80) {
-          carCurveKw = 75 - ((soc - 65) / 15) * 20;
-        } else {
-          carCurveKw = 38;
+        if (stationKw <= 22) {
+          const capped = stationKw > 7.4;
+          return {
+            stationKw,
+            vehicleKw: 7.4,
+            type: 'ac',
+            eff: 0.90,
+            plug: 'type2',
+            capped,
+            capText: capped ? 'Plafonné 7,4 kW véhicule' : ''
+          };
         }
-        const carLimitKw = carCurveKw * tempFactor;
-        return Math.max(5, Math.min(prof.vehicleKw, carLimitKw));
+        const capped = stationKw > 150;
+        return {
+          stationKw,
+          vehicleKw: Math.min(150, stationKw),
+          type: 'dc',
+          eff: 0.92,
+          plug: 'ccs',
+          capped,
+          capText: capped ? 'Plafonné 150 kW véhicule' : ''
+        };
       }
 
-      /** Calcule la durée (en heures) pour passer de startSoc à endSoc. */
-      function calcDurationHours(startSoc, endSoc, usableCap) {
+      /**
+       * Facteur thermique DC :
+       * - Hiver (< 10 °C) sans préconditionnement : 0,80 (−20 %)
+       * - Mi-Saison (10–20 °C) sans préconditionnement : 0,92 (−8 %)
+       * - Été (> 20 °C) ou préconditionné : 1,00 (0 %)
+       */
+      function getDcThermalFactor() {
+        const s = SEASONS[state.season];
+        if (s.unprecondLossPct === 0 || state.preconditioned) return 1.0;
+        return s.unprecondFactor;
+      }
+
+      /**
+       * Puissance instantanée (kW) délivrée à la batterie au pourcentage `soc`.
+       * Courbe DC réelle Scénic E-Tech 87 kWh juin 2026 (~35 min sur 20→80 %, ~37 min sur 15→80 %) :
+       * 150 kW jusqu'à 20 %, 150→105 kW (20-40 %), 105→75 kW (40-65 %), 75→55 kW (65-80 %), 38 kW (>80 %).
+       */
+      function getInstantPowerKw(soc, profile) {
+        const p = profile || getPowerProfile();
+        if (p.type === 'ac') {
+          return Math.max(0.5, p.vehicleKw);
+        }
+        let baseKw = 150;
+        if (soc <= 20) {
+          baseKw = 150;
+        } else if (soc <= 40) {
+          baseKw = 150 - ((soc - 20) / 20) * 45;
+        } else if (soc <= 65) {
+          baseKw = 105 - ((soc - 40) / 25) * 30;
+        } else if (soc <= 80) {
+          baseKw = 75 - ((soc - 65) / 15) * 20;
+        } else {
+          baseKw = 38;
+        }
+        const thermalFactor = getDcThermalFactor();
+        const carAcceptKw = baseKw * thermalFactor;
+        return Math.max(5, Math.min(p.vehicleKw, carAcceptKw));
+      }
+
+      function calcDurationHours(startSoc, endSoc, usableCap, profile) {
         if (endSoc <= startSoc) return 0;
-        const prof = getPowerProfile();
-        if (prof.type === 'ac') {
+        const p = profile || getPowerProfile();
+        if (p.type === 'ac') {
           const kwh = usableCap * ((endSoc - startSoc) / 100);
-          return kwh / Math.max(0.5, prof.vehicleKw);
+          return kwh / Math.max(0.5, p.vehicleKw);
         }
         const step = 0.25;
         let hours = 0;
@@ -2245,21 +2812,20 @@
           const nextS = Math.min(endSoc, s + step);
           const midS = (s + nextS) / 2;
           const dKwh = usableCap * ((nextS - s) / 100);
-          hours += dKwh / getInstantPowerKw(midS);
+          hours += dKwh / getInstantPowerKw(midS, p);
         }
         return hours;
       }
 
-      /** Calcule le % final atteint depuis startSoc après `hours` heures (plafonné à 100 %). */
-      function calcEndSocAfterHours(startSoc, hours, usableCap) {
+      function calcEndSocAfterHours(startSoc, hours, usableCap, profile) {
         if (hours <= 0) return { soc: startSoc, reachedFullAtHours: null };
-        const fullHours = calcDurationHours(startSoc, 100, usableCap);
+        const p = profile || getPowerProfile();
+        const fullHours = calcDurationHours(startSoc, 100, usableCap, p);
         if (hours >= fullHours) {
           return { soc: 100, reachedFullAtHours: fullHours };
         }
-        const prof = getPowerProfile();
-        if (prof.type === 'ac') {
-          const addedKwh = prof.vehicleKw * hours;
+        if (p.type === 'ac') {
+          const addedKwh = p.vehicleKw * hours;
           const addedPct = (addedKwh / usableCap) * 100;
           return { soc: Math.min(100, Math.round(startSoc + addedPct)), reachedFullAtHours: null };
         }
@@ -2270,7 +2836,7 @@
           const nextS = Math.min(100, s + step);
           const midS = (s + nextS) / 2;
           const dKwh = usableCap * ((nextS - s) / 100);
-          const dt = dKwh / getInstantPowerKw(midS);
+          const dt = dKwh / getInstantPowerKw(midS, p);
           if (elapsed + dt >= hours) {
             const frac = (hours - elapsed) / dt;
             s = s + (nextS - s) * frac;
@@ -2282,16 +2848,15 @@
         return { soc: Math.min(100, Math.round(s)), reachedFullAtHours: null };
       }
 
-      /** Calcule le % de début nécessaire pour finir à endSoc après `hours` heures (planchonné à 0 %). */
-      function calcStartSocBeforeHours(endSoc, hours, usableCap) {
+      function calcStartSocBeforeHours(endSoc, hours, usableCap, profile) {
         if (hours <= 0) return { soc: endSoc, reachedZeroAtHours: null };
-        const fullFromZeroHours = calcDurationHours(0, endSoc, usableCap);
+        const p = profile || getPowerProfile();
+        const fullFromZeroHours = calcDurationHours(0, endSoc, usableCap, p);
         if (hours >= fullFromZeroHours) {
           return { soc: 0, reachedZeroAtHours: fullFromZeroHours };
         }
-        const prof = getPowerProfile();
-        if (prof.type === 'ac') {
-          const addedKwh = prof.vehicleKw * hours;
+        if (p.type === 'ac') {
+          const addedKwh = p.vehicleKw * hours;
           const addedPct = (addedKwh / usableCap) * 100;
           return { soc: Math.max(0, Math.round(endSoc - addedPct)), reachedZeroAtHours: null };
         }
@@ -2302,7 +2867,7 @@
           const prevS = Math.max(0, s - step);
           const midS = (s + prevS) / 2;
           const dKwh = usableCap * ((s - prevS) / 100);
-          const dt = dKwh / getInstantPowerKw(midS);
+          const dt = dKwh / getInstantPowerKw(midS, p);
           if (elapsed + dt >= hours) {
             const frac = (hours - elapsed) / dt;
             s = s - (s - prevS) * frac;
@@ -2315,7 +2880,7 @@
       }
 
       /* ========================================================================
-         7. MISE À JOUR DES INDICATEURS CIBLES & RECALCUL PRINCIPAL (5 VOIES)
+         7. MISE À JOUR DES INDICATEURS & RECALCUL PRINCIPAL (5 VOIES)
          ======================================================================== */
       function updateTargetIndicators() {
         el.activeTargetLabel.textContent = `Calcul : ${TARGET_LABELS[state.targetVar]}`;
@@ -2411,7 +2976,8 @@
       function recalculate(shouldFlash) {
         const soh = computeSoh();
         const usableCap = soh.usableCap;
-        const prof = getPowerProfile();
+        const profile = getPowerProfile();
+        const seasonObj = SEASONS[state.season];
         let isPrevDay = false;
         let isNextDay = false;
         let noticeText = '';
@@ -2419,21 +2985,21 @@
 
         if (state.targetVar === 'endTime' || state.targetVar === 'duration') {
           if (state.endSoc <= state.startSoc) state.endSoc = Math.min(100, state.startSoc + 1);
-          const hrs = calcDurationHours(state.startSoc, state.endSoc, usableCap);
+          const hrs = calcDurationHours(state.startSoc, state.endSoc, usableCap, profile);
           state.durationMinutes = Math.round(hrs * 60);
           const rawEnd = state.startMinutes + state.durationMinutes;
           isNextDay = rawEnd >= 1440;
           state.endMinutes = rawEnd % 1440;
         } else if (state.targetVar === 'startTime') {
           if (state.endSoc <= state.startSoc) state.endSoc = Math.min(100, state.startSoc + 1);
-          const hrs = calcDurationHours(state.startSoc, state.endSoc, usableCap);
+          const hrs = calcDurationHours(state.startSoc, state.endSoc, usableCap, profile);
           state.durationMinutes = Math.round(hrs * 60);
           const rawStart = state.endMinutes - state.durationMinutes;
           isPrevDay = rawStart < 0;
           state.startMinutes = ((rawStart % 1440) + 1440) % 1440;
         } else if (state.targetVar === 'endSoc') {
           const slotHours = Math.max(0, state.durationMinutes / 60);
-          const res = calcEndSocAfterHours(state.startSoc, slotHours, usableCap);
+          const res = calcEndSocAfterHours(state.startSoc, slotHours, usableCap, profile);
           state.endSoc = Math.max(state.startSoc, res.soc);
           const rawEnd = state.startMinutes + state.durationMinutes;
           isNextDay = rawEnd >= 1440;
@@ -2445,7 +3011,7 @@
           }
         } else if (state.targetVar === 'startSoc') {
           const slotHours = Math.max(0, state.durationMinutes / 60);
-          const res = calcStartSocBeforeHours(state.endSoc, slotHours, usableCap);
+          const res = calcStartSocBeforeHours(state.endSoc, slotHours, usableCap, profile);
           state.startSoc = Math.min(state.endSoc, res.soc);
           const rawEnd = state.startMinutes + state.durationMinutes;
           isNextDay = rawEnd >= 1440;
@@ -2458,9 +3024,8 @@
 
         const deltaSoc = Math.max(0, state.endSoc - state.startSoc);
         const usefulKwh = usableCap * (deltaSoc / 100);
-        const drawnKwh = usefulKwh / prof.eff;
+        const drawnKwh = usefulKwh / profile.eff;
         const lossKwh = drawnKwh - usefulKwh;
-        const seasonObj = SEASONS[state.season];
         const kmCity = Math.round((usefulKwh / seasonObj.city) * 100);
         const kmHighway = Math.round((usefulKwh / seasonObj.highway) * 100);
 
@@ -2476,7 +3041,7 @@
         el.heroRangeFast.textContent = String(totalKmFast);
 
         // BLOC 2 : LIEU
-        el.locationEffTag.textContent = `Rendement ${Math.round(prof.eff * 100)} %`;
+        el.locationEffTag.textContent = `Rendement ${Math.round(profile.eff * 100)} %`;
 
         // BLOC 3 : NIVEAU DE BATTERIE
         el.socDeltaTag.textContent = `+${deltaSoc} %`;
@@ -2505,62 +3070,57 @@
         el.jPlusTag.style.display = isNextDay ? 'inline-block' : 'none';
         updateTargetIndicators();
 
-        // BLOC 5A & 5B : CHARGEUR & SAISON
-        el.seasonConsoTag.textContent = `${fmtNum(seasonObj.city, 1)} / ${fmtNum(seasonObj.highway, 1)} kWh/100`;
-        const isDc = prof.type === 'dc';
-        const precondUseful = isDc && state.season !== 'summer';
+        // BLOC 5A : CHARGEUR (PRISES, PUISSANCE 16 CRANS & PRÉCONDITIONNEMENT)
+        const isDc = profile.type === 'dc';
+        el.plugIconBox.innerHTML = PLUG_ICONS[profile.plug];
+        el.plugIconBox.classList.toggle('is-dc', isDc);
+
+        if (profile.capped) {
+          el.powerCapPill.textContent = profile.capText;
+          el.powerCapPill.classList.add('visible');
+          el.powerCapPill.classList.toggle('is-dc', isDc);
+        } else {
+          el.powerCapPill.classList.remove('visible', 'is-dc');
+        }
+
+        const precondUseful = isDc && seasonObj.unprecondLossPct > 0;
         el.precondRow.classList.toggle('is-disabled', !precondUseful);
         el.precondSwitch.disabled = !precondUseful;
         el.precondHint.classList.remove('text-amber');
 
-        // Picto de prise dynamique
-        el.plugIconBox.innerHTML = PLUG_ICONS[prof.plug];
-        el.plugIconBox.classList.toggle('is-dc', isDc);
-
         if (isDc) {
-          const isWinter = state.season === 'winter';
-          const isMid = state.season === 'mid';
-          const hasPenalty = !state.preconditioned && (isWinter || isMid);
+          const thermalFactor = getDcThermalFactor();
+          const effPeak = Math.min(profile.vehicleKw, 150 * thermalFactor);
           el.powerLabelPrefix.textContent = 'Pic DC borne';
-          el.powerValueText.textContent = `${fmtKw(prof.stationKw)} kW`;
-          const actualHours = calcDurationHours(state.startSoc, state.endSoc, usableCap);
-          const avgKw = actualHours > 0 ? usefulKwh / actualHours : prof.vehicleKw;
-          if (prof.capped) {
-            el.powerAvgHint.innerHTML = `<span class="cap-pill-inline is-dc">Plafonné 150 kW véhicule · moy. ${fmtNum(avgKw, 0)} kW</span>`;
-          } else {
-            el.powerAvgHint.textContent = `Moy. ${fmtNum(avgKw, 0)} kW`;
-          }
-          if (state.season === 'summer') {
-            el.precondHint.textContent = 'Inutile en été';
-          } else if (hasPenalty) {
-            el.precondHint.textContent = isWinter
-              ? 'Désactivé • −20 % de puissance DC'
-              : 'Désactivé • −8 % de puissance DC';
+          el.powerValueText.textContent = `${fmtKw(profile.stationKw)} kW`;
+          const actualHours = calcDurationHours(state.startSoc, state.endSoc, usableCap, profile);
+          const avgKw = actualHours > 0 ? usefulKwh / actualHours : effPeak;
+          el.powerAvgHint.textContent = `Moy. ${fmtNum(avgKw, 0)} kW`;
+
+          if (!precondUseful) {
+            el.precondHint.textContent = 'Inutile en été (> 20 °C)';
+          } else if (!state.preconditioned) {
+            el.precondHint.textContent = `Désactivé • −${seasonObj.unprecondLossPct} % de puissance DC (${seasonObj.tempRange})`;
             el.precondHint.classList.add('text-amber');
           } else {
-            el.precondHint.textContent = isWinter
-              ? 'Actif • Puissance DC optimale en hiver'
-              : 'Actif • Puissance DC optimale en mi-saison';
+            el.precondHint.textContent = `Actif • GPS Renault (${seasonObj.tempRange})`;
           }
         } else {
-          el.powerLabelPrefix.textContent = prof.capped ? 'Borne AC' : 'Puissance réelle';
-          el.powerValueText.textContent = `${fmtKw(prof.stationKw)} kW`;
-          if (prof.capped) {
-            el.powerAvgHint.innerHTML = '<span class="cap-pill-inline">Plafonné 7,4 kW véhicule</span>';
-          } else if (prof.plug === 'domestic') {
-            el.powerAvgHint.textContent = 'Prise domestique Type E';
-          } else if (prof.plug === 'reinforced') {
-            el.powerAvgHint.textContent = 'Prise renforcée Green\'Up';
-          } else {
-            el.powerAvgHint.textContent = 'Type 2 AC (max 7,4 kW)';
-          }
+          el.powerLabelPrefix.textContent = profile.capped ? 'Borne AC' : 'Puissance réelle';
+          el.powerValueText.textContent = `${fmtKw(profile.stationKw)} kW`;
+          el.powerAvgHint.textContent = profile.stationKw <= 2.3
+            ? 'Prise domestique (Type E)'
+            : (profile.stationKw <= 3.7 ? 'Prise renforcée (Green’Up)' : 'Type 2 AC (max 7,4 kW)');
           el.precondHint.textContent = 'Uniquement en charge rapide DC';
         }
         updatePowerSliderVisual();
 
+        // BLOC 5B : SAISON
+        el.seasonConsoTag.textContent = `${fmtNum(seasonObj.city, 1)} / ${fmtNum(seasonObj.highway, 1)} kWh/100`;
+
         // BLOC 6 : BILAN
         el.bilUsefulKwh.textContent = `${fmtNum(usefulKwh, 1)} kWh`;
-        el.bilLossLabel.textContent = `Pertes (${Math.round((1 - prof.eff) * 100)} %)`;
+        el.bilLossLabel.textContent = `Pertes (${Math.round((1 - profile.eff) * 100)} %)`;
         el.bilLossKwh.textContent = `${fmtNum(lossKwh, 1)} kWh`;
         el.bilDrawnKwh.textContent = `${fmtNum(drawnKwh, 1)} kWh`;
         el.bilKmCity.textContent = `+${kmCity} km`;
@@ -2569,7 +3129,6 @@
         el.bilKmHighwaySub.textContent = `${fmtNum(seasonObj.highway, 1)} kWh/100 km`;
         renderCostBlock(state.location, drawnKwh, lossKwh);
 
-        // Flash visuel discret sur la variable recalculée
         if (shouldFlash) {
           const flashMap = {
             startSoc: el.startSocVal,
@@ -2684,44 +3243,41 @@
       }
 
       /* ========================================================================
-         9. SLIDER PUISSANCE À 16 CRANS EXACTS (2,3 → 350 kW)
+         9. SLIDER PUISSANCE À 16 CRANS EXACTS (CRAN PAR CRAN)
          ======================================================================== */
       function renderPowerNotches() {
         const maxIdx = POWER_STEPS.length - 1;
         el.powerTrack.querySelectorAll('.power-notch-dot').forEach((n) => n.remove());
 
         for (let i = 0; i <= maxIdx; i++) {
-          const pct = (i / maxIdx) * 100;
+          const ratio = (i / maxIdx) * 100;
           const dot = document.createElement('div');
           dot.className = 'power-notch-dot';
-          dot.style.left = `${pct}%`;
+          dot.style.left = `${ratio}%`;
           el.powerTrack.appendChild(dot);
         }
 
-        // Repères lisibles espacés sur les 16 crans
-        const labelIndices = [0, 2, 4, 5, 10, 15];
-        el.powerNotchLabels.innerHTML = labelIndices
-          .map((idx) => {
-            const pct = (idx / maxIdx) * 100;
-            return `<span style="left:${pct}%;">${fmtKw(POWER_STEPS[idx])}</span>`;
-          })
-          .join('');
+        el.powerNotchLabels.innerHTML = POWER_LABEL_INDICES.map((idx) => {
+          const ratio = (idx / maxIdx) * 100;
+          return `<span style="left:${ratio.toFixed(2)}%">${fmtKw(POWER_STEPS[idx])}</span>`;
+        }).join('');
       }
 
       function updatePowerSliderVisual() {
         const maxIdx = POWER_STEPS.length - 1;
-        const pct = (state.powerIndex / maxIdx) * 100;
+        const clampedIdx = Math.max(0, Math.min(maxIdx, state.powerIndex));
+        const pct = (clampedIdx / maxIdx) * 100;
         el.powerFill.style.width = `${pct}%`;
         el.powerThumb.style.left = `${pct}%`;
         el.powerSlider.setAttribute('aria-valuemin', '0');
         el.powerSlider.setAttribute('aria-valuemax', String(maxIdx));
-        el.powerSlider.setAttribute('aria-valuenow', String(state.powerIndex));
-        el.powerSlider.setAttribute('aria-valuetext', `${fmtKw(POWER_STEPS[state.powerIndex])} kW`);
+        el.powerSlider.setAttribute('aria-valuenow', String(clampedIdx));
+        el.powerSlider.setAttribute('aria-valuetext', `${fmtKw(POWER_STEPS[clampedIdx])} kW`);
       }
 
       function setupPowerSlider() {
-        let dragging = false;
         const maxIdx = POWER_STEPS.length - 1;
+        let dragging = false;
 
         function applyFromX(clientX) {
           const rect = el.powerSlider.getBoundingClientRect();
@@ -2764,10 +3320,9 @@
             : (e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0);
           if (!delta) return;
           e.preventDefault();
-          const nextIdx = Math.max(0, Math.min(maxIdx, state.powerIndex + delta));
-          if (nextIdx !== state.powerIndex) {
-            state.powerIndex = nextIdx;
-            triggerHaptic();
+          const next = Math.max(0, Math.min(maxIdx, state.powerIndex + delta));
+          if (next !== state.powerIndex) {
+            state.powerIndex = next;
             recalculate(true);
           }
         });
@@ -2790,7 +3345,7 @@
       }
 
       /* ========================================================================
-         10. GESTION DE LA PHOTO PNG DU SCÉNIC & EXPORT AUTONOME / PWA
+         10. GESTION DE LA PHOTO PNG DU SCÉNIC & FICHIERS PWA
          ======================================================================== */
       function showCarPlaceholder() {
         el.carImg.classList.add('hidden');
@@ -2804,14 +3359,6 @@
       }
 
       function initCarImage() {
-        el.carImg.addEventListener('error', () => {
-          showCarPlaceholder();
-        });
-        el.carImg.addEventListener('load', () => {
-          el.carImg.classList.remove('hidden');
-          el.carPlaceholder.classList.remove('visible');
-        });
-
         try {
           const savedImg = localStorage.getItem(STORAGE_CAR_KEY);
           if (savedImg) {
@@ -2820,8 +3367,14 @@
           }
         } catch (err) {}
 
-        if (el.carImg.complete && el.carImg.naturalWidth === 0) {
-          showCarPlaceholder();
+        // Vérifie l'état réel de ./scenic.png au moment où le script s'initialise
+        if (el.carImg.complete) {
+          if (el.carImg.naturalWidth > 0) {
+            el.carImg.classList.remove('hidden');
+            el.carPlaceholder.classList.remove('visible');
+          } else {
+            showCarPlaceholder();
+          }
         }
       }
 
@@ -2889,7 +3442,7 @@
 
       function downloadSwFile() {
         const swCode = [
-          "const CACHE_NAME = 'charge-scenic-v1';",
+          "const CACHE_NAME = 'charge-scenic-v2';",
           "const CORE_ASSETS = ['./', './index.html'];",
           "const OPTIONAL_ASSETS = ['./scenic.png', './recharge.png', './manifest.json'];",
           "",
@@ -2962,20 +3515,25 @@
       /* ========================================================================
          11. ÉCOUTEURS D'ÉVÉNEMENTS PRINCIPAUX
          ======================================================================== */
-      // Lieux de recharge (4 tuiles)
+      // Lieux de recharge (4 tuiles) : 20 % au départ + cible auto personnalisable
       el.locationGrid.addEventListener('click', (e) => {
         const tile = e.target.closest('.loc-tile');
         if (!tile) return;
         const key = tile.dataset.loc;
         if (!LOCATIONS[key]) return;
+
         state.location = key;
         state.powerIndex = LOCATIONS[key].defaultPowerIndex;
-        const nextEndSoc = getTargetSocForLocation(key);
+
+        const targetSoc = getLocationTargetSoc(key);
+        state.endSoc = targetSoc;
+        state.startSoc = Math.min(20, Math.max(0, targetSoc - 1));
+
+        // Si la cible de calcul était un %, on repasse sur Heure de début pour conserver le 20 % → Cible
         if (state.targetVar === 'endSoc' || state.targetVar === 'startSoc') {
-          state.targetVar = 'endTime';
+          state.targetVar = 'startTime';
         }
-        state.endSoc = nextEndSoc;
-        state.startSoc = Math.min(20, Math.max(0, nextEndSoc - 1));
+
         el.locationGrid.querySelectorAll('.loc-tile').forEach((t) => t.classList.toggle('active', t === tile));
         triggerHaptic();
         recalculate(true);
@@ -3010,7 +3568,7 @@
       el.endTimeInput.addEventListener('input', () => {
         const mins = inputToMins(el.endTimeInput.value);
         state.endMinutes = mins;
-        if (state.targetVar === 'endTime') {
+        if (state.targetVar === 'endTime' || state.targetVar === 'duration') {
           state.targetVar = 'endSoc';
           let diff = state.endMinutes - state.startMinutes;
           if (diff <= 0) diff += 1440;
@@ -3023,23 +3581,20 @@
         recalculate(true);
       });
 
-      // Saison (avec curseur coulissant iOS)
-      const SEASON_ORDER = ['summer', 'mid', 'winter'];
+      // Saison avec indicateur coulissant iOS
       function updateSeasonButtons() {
+        const sObj = SEASONS[state.season] || SEASONS.mid;
+        el.seasonIndicator.style.transform = `translateX(${sObj.index * 100}%)`;
         el.seasonControl.querySelectorAll('.seg-btn').forEach((b) => {
           const isActive = b.dataset.season === state.season;
           b.classList.toggle('active', isActive);
           b.setAttribute('aria-selected', isActive ? 'true' : 'false');
         });
-        const idx = Math.max(0, SEASON_ORDER.indexOf(state.season));
-        if (el.seasonIndicator) {
-          el.seasonIndicator.style.transform = `translateX(${idx * 100}%)`;
-        }
       }
 
       el.seasonControl.addEventListener('click', (e) => {
         const btn = e.target.closest('.seg-btn');
-        if (!btn) return;
+        if (!btn || !SEASONS[btn.dataset.season]) return;
         state.season = btn.dataset.season;
         triggerHaptic();
         updateSeasonButtons();
@@ -3052,7 +3607,7 @@
         recalculate(true);
       });
 
-      // Import photo véhicule & fichiers PWA
+      // Import / suppression photo véhicule + export fichiers
       el.carPlaceholder.addEventListener('click', () => el.carFileInput.click());
       el.btnImportCar.addEventListener('click', () => el.carFileInput.click());
       el.carFileInput.addEventListener('change', (e) => {
@@ -3073,7 +3628,7 @@
          12. BOTTOM SHEETS : DURÉE & RÉGLAGES
          ======================================================================== */
       let draftHours = 4;
-      let draftMins = 45;
+      let draftMins = 40;
 
       function renderDraftDuration() {
         el.durHourVal.textContent = String(draftHours);
@@ -3083,7 +3638,7 @@
       function applyDraftDuration() {
         const total = Math.max(5, draftHours * 60 + draftMins);
         state.durationMinutes = total;
-        if (state.targetVar === 'duration' || state.targetVar === 'endTime') {
+        if (state.targetVar === 'duration' || state.targetVar === 'endTime' || state.targetVar === 'startTime') {
           state.targetVar = 'endSoc';
         }
         state.endMinutes = (state.startMinutes + state.durationMinutes) % 1440;
@@ -3147,10 +3702,10 @@
         el.setRegDate.value = settings.regDate || '2026-06';
         el.setSohSummary.textContent = `SOH auto : ${fmtNum(soh.autoSoh, 1)} % (${fmtNum(soh.autoCap, 1)} kWh)`;
         el.setManualCapVal.value = settings.manualCapValue === '' ? '' : settings.manualCapValue;
-        el.setTargetHome.value = getTargetSocForLocation('home');
-        el.setTargetWork.value = getTargetSocForLocation('work');
-        el.setTargetCity.value = getTargetSocForLocation('city');
-        el.setTargetHighway.value = getTargetSocForLocation('highway');
+        el.setTargetHome.value = settings.targetSocHome;
+        el.setTargetWork.value = settings.targetSocWork;
+        el.setTargetCity.value = settings.targetSocCity;
+        el.setTargetHighway.value = settings.targetSocHighway;
         el.setPriceHome.value = settings.priceHome;
         el.setPriceCity.value = settings.priceCity;
         el.setPriceTesla.value = settings.priceTesla;
@@ -3166,6 +3721,7 @@
       function closeSettingsSheet() {
         el.settingsBackdrop.classList.remove('open');
         el.settingsBackdrop.setAttribute('aria-hidden', 'true');
+        el.syncPasteBox.classList.remove('open');
       }
 
       el.closeSettingsBtn.addEventListener('click', closeSettingsSheet);
@@ -3200,10 +3756,9 @@
             settings[key] = val;
             saveSettings();
             if (state.location === locKey) {
-              if (state.targetVar === 'endSoc') state.targetVar = 'endTime';
               state.endSoc = val;
               if (state.startSoc >= state.endSoc) {
-                state.startSoc = Math.max(0, state.endSoc - 10);
+                state.startSoc = Math.max(0, state.endSoc - 1);
               }
               recalculate(false);
             }
@@ -3231,12 +3786,213 @@
         settings = Object.assign({}, DEFAULT_SETTINGS);
         saveSettings();
         syncSettingsFields();
-        state.endSoc = getTargetSocForLocation(state.location);
-        if (state.startSoc >= state.endSoc) {
-          state.startSoc = Math.max(0, state.endSoc - 10);
-        }
+        const tSoc = getLocationTargetSoc(state.location);
+        state.endSoc = tSoc;
+        state.startSoc = Math.min(20, Math.max(0, tSoc - 1));
         recalculate(true);
         showToast('Réglages réinitialisés');
+      });
+
+      /* ========================================================================
+         SYNCHRONISATION DES RÉGLAGES (COPIER / COLLER iPHONE ↔ VOITURE)
+         ======================================================================== */
+      function encodeSettingsSync() {
+        const payload = {
+          v: 1,
+          r: settings.regDate,
+          m: settings.manualCapValue,
+          ph: settings.priceHome,
+          pc: settings.priceCity,
+          pt: settings.priceTesla,
+          pd: settings.priceTotalDc,
+          th: settings.targetSocHome,
+          tw: settings.targetSocWork,
+          tc: settings.targetSocCity,
+          ta: settings.targetSocHighway
+        };
+        const json = JSON.stringify(payload);
+        let b64 = '';
+        if (typeof TextEncoder !== 'undefined') {
+          const bytes = new TextEncoder().encode(json);
+          let bin = '';
+          for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          b64 = btoa(bin);
+        } else {
+          b64 = btoa(unescape(encodeURIComponent(json)));
+        }
+        return 'CS1:' + b64;
+      }
+
+      function decodeSettingsSync(rawText) {
+        const trimmed = String(rawText || '').trim();
+        if (!trimmed) throw new Error('empty');
+        let jsonStr = trimmed;
+        if (trimmed.startsWith('CS1:')) {
+          const b64 = trimmed.slice(4).replace(/\s+/g, '');
+          const bin = atob(b64);
+          if (typeof TextDecoder !== 'undefined') {
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            jsonStr = new TextDecoder().decode(bytes);
+          } else {
+            jsonStr = decodeURIComponent(escape(bin));
+          }
+        }
+        const parsed = JSON.parse(jsonStr);
+        if (!parsed || typeof parsed !== 'object') throw new Error('invalid');
+
+        const next = Object.assign({}, settings);
+        const reg = parsed.r !== undefined ? parsed.r : parsed.regDate;
+        if (typeof reg === 'string' && /^\d{4}-\d{2}$/.test(reg)) {
+          next.regDate = reg;
+        }
+        const manual = parsed.m !== undefined ? parsed.m : parsed.manualCapValue;
+        if (manual === '' || manual === null) {
+          next.manualCapValue = '';
+        } else if (manual !== undefined) {
+          const num = parseFloat(String(manual).replace(',', '.'));
+          if (!Number.isNaN(num) && num >= 40 && num <= 90) {
+            next.manualCapValue = String(num);
+          }
+        }
+
+        const priceMap = [
+          ['ph', 'priceHome'],
+          ['pc', 'priceCity'],
+          ['pt', 'priceTesla'],
+          ['pd', 'priceTotalDc']
+        ];
+        priceMap.forEach(([shortK, fullK]) => {
+          const v = parsed[shortK] !== undefined ? parsed[shortK] : parsed[fullK];
+          const num = parseFloat(String(v).replace(',', '.'));
+          if (v !== undefined && !Number.isNaN(num) && num >= 0 && num <= 10) {
+            next[fullK] = num;
+          }
+        });
+
+        const socMap = [
+          ['th', 'targetSocHome'],
+          ['tw', 'targetSocWork'],
+          ['tc', 'targetSocCity'],
+          ['ta', 'targetSocHighway']
+        ];
+        socMap.forEach(([shortK, fullK]) => {
+          const v = parsed[shortK] !== undefined ? parsed[shortK] : parsed[fullK];
+          const num = parseInt(v, 10);
+          if (v !== undefined && !Number.isNaN(num) && num >= 10 && num <= 100) {
+            next[fullK] = num;
+          }
+        });
+
+        return next;
+      }
+
+      function fallbackCopyText(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        if (!ok) throw new Error('copy-failed');
+      }
+
+      function copySettingsCode(code) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(code).catch(() => fallbackCopyText(code));
+        }
+        return new Promise((resolve, reject) => {
+          try {
+            fallbackCopyText(code);
+            resolve();
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function applySyncedString(rawStr) {
+        try {
+          const imported = decodeSettingsSync(rawStr);
+          settings = imported;
+          saveSettings();
+          syncSettingsFields();
+          const tSoc = getLocationTargetSoc(state.location);
+          state.endSoc = tSoc;
+          if (state.startSoc >= state.endSoc) {
+            state.startSoc = Math.max(0, state.endSoc - 1);
+          }
+          el.syncPasteBox.classList.remove('open');
+          el.syncInput.value = '';
+          recalculate(true);
+          triggerHaptic();
+          showToast('Réglages synchronisés et sauvegardés');
+          return true;
+        } catch (err) {
+          showToast('Code de réglages invalide');
+          return false;
+        }
+      }
+
+      el.btnCopySettings.addEventListener('click', () => {
+        const code = encodeSettingsSync();
+        copySettingsCode(code)
+          .then(() => {
+            triggerHaptic();
+            showToast('Réglages copiés dans le presse-papiers');
+          })
+          .catch(() => {
+            el.syncPasteBox.classList.add('open');
+            el.syncInput.value = code;
+            el.syncInput.focus();
+            el.syncInput.select();
+            showToast('Sélectionné : copiez le code manuellement');
+          });
+      });
+
+      el.btnPasteSettings.addEventListener('click', () => {
+        el.syncPasteBox.classList.add('open');
+        el.syncInput.value = '';
+        el.syncInput.focus();
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          navigator.clipboard.readText()
+            .then((clipText) => {
+              if (clipText && (clipText.trim().startsWith('CS1:') || clipText.trim().startsWith('{'))) {
+                el.syncInput.value = clipText.trim();
+                applySyncedString(clipText);
+              }
+            })
+            .catch(() => {
+              // Lecture auto refusée : l'utilisateur peut coller directement dans le champ ouvert
+            });
+        }
+      });
+
+      el.btnApplySync.addEventListener('click', () => {
+        applySyncedString(el.syncInput.value);
+      });
+
+      el.btnCancelSync.addEventListener('click', () => {
+        el.syncPasteBox.classList.remove('open');
+        el.syncInput.value = '';
+      });
+
+      el.syncInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          applySyncedString(el.syncInput.value);
+        }
       });
 
       /* ========================================================================
