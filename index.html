@@ -14,7 +14,7 @@
 
   <style>
     /* ==========================================================================
-       DESIGN SYSTEM : MY RENAULT / OPENR LINK DARK + APPLE HIG iOS 26
+       DESIGN SYSTEM : MY RENAULT / OPENR LINK DARK + APPLE HIG iOS 26 !
        ========================================================================== */
     :root {
       --bg-app: #0A0B0E;
@@ -327,18 +327,18 @@
     }
 
     /* ==========================================================================
-       BLOC 2 : LIEU DE RECHARGE (5 TUILES COMPACTES)
+       BLOC 2 : LIEU DE RECHARGE (4 TUILES COMPACTES)
        ========================================================================== */
     .location-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 6px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
     }
 
     .loc-tile {
       position: relative;
       min-height: 82px;
-      padding: 8px 3px 7px;
+      padding: 8px 4px 7px;
       border-radius: 13px;
       border: 1px solid var(--border-subtle);
       background-color: var(--bg-control);
@@ -837,6 +837,35 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+    }
+
+    .power-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .plug-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .plug-badge.is-dc {
+      color: var(--pink);
+      border-color: rgba(247, 76, 138, 0.34);
+      background: rgba(247, 76, 138, 0.10);
     }
 
     .power-title {
@@ -847,6 +876,22 @@
     .power-val-accent {
       color: #FFFFFF;
       font-weight: 800;
+    }
+
+    .cap-pill-inline {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 7px;
+      background: rgba(0, 180, 240, 0.14);
+      color: var(--blue);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cap-pill-inline.is-dc {
+      background: rgba(247, 76, 138, 0.16);
+      color: var(--pink);
     }
 
     .power-controls-row {
@@ -947,11 +992,26 @@
     }
 
     .power-notches-labels {
-      display: flex;
-      justify-content: space-between;
+      position: relative;
+      height: 14px;
       font-size: 9.5px;
       color: var(--text-tertiary);
-      padding-right: 90px;
+      margin-right: 92px;
+    }
+
+    .power-notches-labels span {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    .power-notches-labels span:first-child {
+      transform: translateX(0);
+    }
+
+    .power-notches-labels span:last-child {
+      transform: translateX(-100%);
     }
 
     /* ==========================================================================
@@ -1339,7 +1399,7 @@
     <main class="main-stack">
 
       <!-- ====================================================================
-           BLOC 2 : LIEU DE RECHARGE (5 TUILES)
+           BLOC 2 : LIEU DE RECHARGE (4 TUILES)
            ==================================================================== -->
       <section class="card">
         <div class="card-header">
@@ -1347,14 +1407,9 @@
           <span id="locationEffTag" class="section-meta tabular">Rendement 90 %</span>
         </div>
         <div class="location-grid" id="locationGrid">
-          <button type="button" class="loc-tile" data-loc="home_domestic">
-            <svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="9" y1="10" x2="9" y2="10.01" stroke-width="2.5"/><line x1="15" y1="10" x2="15" y2="10.01" stroke-width="2.5"/><line x1="12" y1="15" x2="12" y2="16.5"/></svg>
-            <span class="loc-name">Domicile Prise</span>
-            <span class="loc-sub tabular">2,3 kW</span>
-          </button>
-          <button type="button" class="loc-tile" data-loc="home_reinforced">
-            <svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M12 12v5"/></svg>
-            <span class="loc-name">Domicile Renforcé</span>
+          <button type="button" class="loc-tile" data-loc="home">
+            <svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+            <span class="loc-name">Domicile</span>
             <span class="loc-sub tabular">3,7 kW</span>
           </button>
           <button type="button" class="loc-tile active" data-loc="work">
@@ -1364,12 +1419,12 @@
           </button>
           <button type="button" class="loc-tile" data-loc="city">
             <svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="10" height="18" rx="1.5"/><path d="M14 8h4a2 2 0 0 1 2 2v11H14"/><line x1="8" y1="7" x2="10" y2="7"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/></svg>
-            <span class="loc-name">Ville AC</span>
-            <span class="loc-sub tabular">7,4 kW</span>
+            <span class="loc-name">Ville</span>
+            <span class="loc-sub tabular">22 kW</span>
           </button>
           <button type="button" class="loc-tile" data-loc="highway">
             <svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-            <span class="loc-name">Autoroute DC</span>
+            <span class="loc-name">Autoroute</span>
             <span class="loc-sub tabular">150 kW</span>
           </button>
         </div>
@@ -1513,18 +1568,21 @@
 
         <div class="power-section">
           <div class="power-top-row">
-            <span class="power-title"><span id="powerLabelPrefix">Puissance réelle</span> : <span id="powerValueText" class="power-val-accent tabular">7,4 kW</span></span>
+            <div class="power-title-wrap">
+              <span id="plugIconBox" class="plug-badge" aria-hidden="true"></span>
+              <span class="power-title"><span id="powerLabelPrefix">Puissance réelle</span> : <span id="powerValueText" class="power-val-accent tabular">7,4 kW</span></span>
+            </div>
             <span id="powerAvgHint" class="section-meta tabular"></span>
           </div>
           <div class="power-controls-row">
-            <div id="powerSlider" class="single-slider-wrap" role="slider" tabindex="0" aria-label="Puissance réelle">
+            <div id="powerSlider" class="single-slider-wrap" role="slider" tabindex="0" aria-label="Puissance de charge">
               <div class="single-track" id="powerTrack">
-                <div id="powerFill" class="single-fill" style="width: 100%;"></div>
+                <div id="powerFill" class="single-fill" style="width: 13.33%;"></div>
               </div>
-              <div id="powerThumb" class="single-thumb" style="left: 100%;"></div>
+              <div id="powerThumb" class="single-thumb" style="left: 13.33%;"></div>
             </div>
-            <button type="button" id="powerMinusBtn" class="step-btn" aria-label="Diminuer la puissance">−</button>
-            <button type="button" id="powerPlusBtn" class="step-btn" aria-label="Augmenter la puissance">+</button>
+            <button type="button" id="powerMinusBtn" class="step-btn" aria-label="Cran de puissance précédent">−</button>
+            <button type="button" id="powerPlusBtn" class="step-btn" aria-label="Cran de puissance suivant">+</button>
           </div>
           <div id="powerNotchLabels" class="power-notches-labels tabular"></div>
         </div>
@@ -1678,6 +1736,28 @@
         </div>
 
         <div>
+          <div class="section-title" style="margin:0 0 8px 4px;">Cible batterie auto (%)</div>
+          <div class="settings-group">
+            <div class="settings-row">
+              <div class="settings-label"><span>Domicile</span></div>
+              <input type="number" id="setTargetHome" class="settings-input tabular" min="10" max="100" step="5">
+            </div>
+            <div class="settings-row">
+              <div class="settings-label"><span>Travail</span></div>
+              <input type="number" id="setTargetWork" class="settings-input tabular" min="10" max="100" step="5">
+            </div>
+            <div class="settings-row">
+              <div class="settings-label"><span>Ville</span></div>
+              <input type="number" id="setTargetCity" class="settings-input tabular" min="10" max="100" step="5">
+            </div>
+            <div class="settings-row">
+              <div class="settings-label"><span>Autoroute</span></div>
+              <input type="number" id="setTargetHighway" class="settings-input tabular" min="10" max="100" step="5">
+            </div>
+          </div>
+        </div>
+
+        <div>
           <div class="section-title" style="margin:0 0 8px 4px;">Tarifs (€ / kWh)</div>
           <div class="settings-group">
             <div class="settings-row">
@@ -1721,7 +1801,11 @@
         priceHome: 0.20,
         priceCity: 0.40,
         priceTesla: 0.49,
-        priceTotalDc: 0.63
+        priceTotalDc: 0.63,
+        targetSocHome: 60,
+        targetSocWork: 60,
+        targetSocCity: 60,
+        targetSocHighway: 80
       };
 
       /* Consommations réelles mesurées sur Renault Scénic E-Tech 87 kWh (juin 2026, 625 km WLTP)
@@ -1732,12 +1816,23 @@
         winter: { label: 'Hiver',     city: 21.5, highway: 28.5 }
       };
 
+      /* 16 crans exacts de puissance de borne (kW) */
+      const POWER_STEPS = [2.3, 3.7, 7.4, 11, 22, 50, 80, 90, 100, 120, 150, 180, 200, 250, 300, 350];
+
+      /* 4 lieux de recharge */
       const LOCATIONS = {
-        home_domestic:   { name: 'Domicile Prise',    type: 'ac', defaultPower: 2.3, eff: 0.84, min: 1.4, max: 7.4, step: 0.1, notches: [1.8, 2.3, 3.0, 3.7, 5.0, 7.4] },
-        home_reinforced: { name: 'Domicile Renforcé', type: 'ac', defaultPower: 3.7, eff: 0.87, min: 1.4, max: 7.4, step: 0.1, notches: [1.8, 2.3, 3.0, 3.7, 5.0, 7.4] },
-        work:            { name: 'Travail',           type: 'ac', defaultPower: 7.4, eff: 0.90, min: 1.4, max: 7.4, step: 0.1, notches: [1.8, 2.3, 3.0, 3.7, 5.0, 7.4] },
-        city:            { name: 'Ville AC',          type: 'ac', defaultPower: 7.4, eff: 0.90, min: 1.4, max: 7.4, step: 0.1, notches: [1.8, 2.3, 3.0, 3.7, 5.0, 7.4] },
-        highway:         { name: 'Autoroute DC',      type: 'dc', defaultPower: 150, eff: 0.92, min: 30,  max: 150, step: 5,   notches: [50, 75, 100, 125, 150] }
+        home:    { name: 'Domicile',  defaultPowerIndex: 1 },  // 3,7 kW
+        work:    { name: 'Travail',   defaultPowerIndex: 2 },  // 7,4 kW
+        city:    { name: 'Ville',     defaultPowerIndex: 4 },  // 22 kW
+        highway: { name: 'Autoroute', defaultPowerIndex: 10 }  // 150 kW
+      };
+
+      /* 4 pictogrammes de prises SVG distincts */
+      const PLUG_ICONS = {
+        domestic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="12.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="12.5" r="1.2" fill="currentColor" stroke="none"/><line x1="12" y1="7.5" x2="12" y2="9.5" stroke-width="2.1"/></svg>',
+        reinforced: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12.5" r="5.5"/><circle cx="9.8" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="14.2" cy="13" r="1" fill="currentColor" stroke="none"/><line x1="12" y1="9.4" x2="12" y2="10.8" stroke-width="1.9"/><path d="M16.8 5.2l-1.4 2.2h1.5l-1.1 2" stroke-width="1.4"/></svg>',
+        type2: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5h9L20.5 9v6.5A5.5 5.5 0 0 1 15 21H9a5.5 5.5 0 0 1-5.5-5.5V9l4-4.5z"/><circle cx="9.2" cy="8.8" r="1.05" fill="currentColor" stroke="none"/><circle cx="14.8" cy="8.8" r="1.05" fill="currentColor" stroke="none"/><circle cx="7.4" cy="12.6" r="1.25" fill="currentColor" stroke="none"/><circle cx="12" cy="12.6" r="1.25" fill="currentColor" stroke="none"/><circle cx="16.6" cy="12.6" r="1.25" fill="currentColor" stroke="none"/><circle cx="9.6" cy="16.4" r="1.25" fill="currentColor" stroke="none"/><circle cx="14.4" cy="16.4" r="1.25" fill="currentColor" stroke="none"/></svg>',
+        ccs: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 2.5h7l3 3v3.8a3.5 3.5 0 0 1-3.5 3.5H9a3.5 3.5 0 0 1-3.5-3.5V5.5l3-3z"/><circle cx="9.8" cy="6.4" r="0.9" fill="currentColor" stroke="none"/><circle cx="14.2" cy="6.4" r="0.9" fill="currentColor" stroke="none"/><circle cx="8.5" cy="9.4" r="0.95" fill="currentColor" stroke="none"/><circle cx="12" cy="9.4" r="0.95" fill="currentColor" stroke="none"/><circle cx="15.5" cy="9.4" r="0.95" fill="currentColor" stroke="none"/><rect x="5.5" y="14.8" width="13" height="6.8" rx="3.4"/><circle cx="9.3" cy="18.2" r="1.6" fill="currentColor" stroke="none"/><circle cx="14.7" cy="18.2" r="1.6" fill="currentColor" stroke="none"/></svg>'
       };
 
       const TARGET_LABELS = {
@@ -1790,18 +1885,33 @@
         return (Math.round((d.getHours() * 60 + d.getMinutes()) / 15) * 15) % 1440;
       }
 
+      function getTargetSocForLocation(locKey) {
+        const map = {
+          home: settings.targetSocHome,
+          work: settings.targetSocWork,
+          city: settings.targetSocCity,
+          highway: settings.targetSocHighway
+        };
+        const raw = parseInt(map[locKey], 10);
+        if (Number.isNaN(raw)) return locKey === 'highway' ? 80 : 60;
+        return Math.max(10, Math.min(100, raw));
+      }
+
       const state = {
         location: 'work',
-        powerKw: 7.4,
+        powerIndex: 2, // 7,4 kW par défaut (Travail)
         season: detectSeason(),
         preconditioned: true,
         startSoc: 20,
-        endSoc: 60,
+        endSoc: getTargetSocForLocation('work'),
         startMinutes: getRoundedNowMins(),
         endMinutes: 18 * 60,
         durationMinutes: 282,
         targetVar: 'startTime'
       };
+      if (state.startSoc >= state.endSoc) {
+        state.startSoc = Math.max(0, state.endSoc - 10);
+      }
 
       /* ========================================================================
          4. RÉFÉRENCES DOM
@@ -1844,6 +1954,7 @@
         precondRow: document.getElementById('precondRow'),
         precondSwitch: document.getElementById('precondSwitch'),
         precondHint: document.getElementById('precondHint'),
+        plugIconBox: document.getElementById('plugIconBox'),
         powerLabelPrefix: document.getElementById('powerLabelPrefix'),
         powerValueText: document.getElementById('powerValueText'),
         powerAvgHint: document.getElementById('powerAvgHint'),
@@ -1888,6 +1999,10 @@
         btnExportStandalone: document.getElementById('btnExportStandalone'),
         btnDownloadSw: document.getElementById('btnDownloadSw'),
         btnDownloadManifest: document.getElementById('btnDownloadManifest'),
+        setTargetHome: document.getElementById('setTargetHome'),
+        setTargetWork: document.getElementById('setTargetWork'),
+        setTargetCity: document.getElementById('setTargetCity'),
+        setTargetHighway: document.getElementById('setTargetHighway'),
         setPriceHome: document.getElementById('setPriceHome'),
         setPriceCity: document.getElementById('setPriceCity'),
         setPriceTesla: document.getElementById('setPriceTesla'),
@@ -1901,6 +2016,10 @@
       function fmtNum(val, decimals) {
         const d = typeof decimals === 'number' ? decimals : 1;
         return Number(val).toFixed(d).replace('.', ',');
+      }
+
+      function fmtKw(val) {
+        return Number.isInteger(val) ? String(val) : fmtNum(val, 1);
       }
 
       function fmtEuro(val) {
@@ -1962,8 +2081,36 @@
       }
 
       /* ========================================================================
-         6. MOTEUR PHYSIQUE : SOH & COURBES DE CHARGE AC / DC
+         6. MOTEUR PHYSIQUE : SOH, PROFIL DE BORNE & COURBES AC / DC
          ======================================================================== */
+      function getPowerProfile() {
+        const stationKw = POWER_STEPS[state.powerIndex] || 7.4;
+        if (stationKw === 2.3) {
+          return { stationKw, vehicleKw: 2.3, type: 'ac', eff: 0.84, plug: 'domestic', capped: false };
+        }
+        if (stationKw === 3.7) {
+          return { stationKw, vehicleKw: 3.7, type: 'ac', eff: 0.87, plug: 'reinforced', capped: false };
+        }
+        if (stationKw <= 22) {
+          return {
+            stationKw,
+            vehicleKw: Math.min(stationKw, 7.4),
+            type: 'ac',
+            eff: 0.90,
+            plug: 'type2',
+            capped: stationKw > 7.4
+          };
+        }
+        return {
+          stationKw,
+          vehicleKw: Math.min(stationKw, 150),
+          type: 'dc',
+          eff: 0.92,
+          plug: 'ccs',
+          capped: stationKw > 150
+        };
+      }
+
       function computeSoh() {
         const now = new Date();
         const parts = (settings.regDate || '2026-06').split('-');
@@ -1995,37 +2142,37 @@
        * Puissance instantanée (kW) délivrée à la batterie au pourcentage `soc`.
        * Courbe DC réelle du Scénic E-Tech 87 kWh (version juin 2026 : 15→80 % en ~37 min) :
        * 150 kW jusqu'à 20 %, 150→105 kW (20-40 %), 105→75 kW (40-65 %), 75→55 kW (65-80 %), puis 38 kW (>80 %).
-       * Pénalité -20 % en hiver si non préconditionnée.
+       * Plafonnée par la borne si stationKw < 150 kW, et -20 % en hiver si non préconditionnée.
        */
       function getInstantPowerKw(soc) {
-        const loc = LOCATIONS[state.location];
-        if (loc.type === 'ac') {
-          return Math.max(0.5, state.powerKw);
+        const prof = getPowerProfile();
+        if (prof.type === 'ac') {
+          return Math.max(0.5, prof.vehicleKw);
         }
-        const scale = Math.max(0.1, state.powerKw / 150);
         const winterFactor = (state.season === 'winter' && !state.preconditioned) ? 0.80 : 1.0;
-        let baseKw = 150;
+        let carCurveKw = 150;
         if (soc <= 20) {
-          baseKw = 150;
+          carCurveKw = 150;
         } else if (soc <= 40) {
-          baseKw = 150 - ((soc - 20) / 20) * 45;
+          carCurveKw = 150 - ((soc - 20) / 20) * 45;
         } else if (soc <= 65) {
-          baseKw = 105 - ((soc - 40) / 25) * 30;
+          carCurveKw = 105 - ((soc - 40) / 25) * 30;
         } else if (soc <= 80) {
-          baseKw = 75 - ((soc - 65) / 15) * 20;
+          carCurveKw = 75 - ((soc - 65) / 15) * 20;
         } else {
-          baseKw = 38;
+          carCurveKw = 38;
         }
-        return Math.max(5, baseKw * scale * winterFactor);
+        const carLimitKw = carCurveKw * winterFactor;
+        return Math.max(5, Math.min(prof.vehicleKw, carLimitKw));
       }
 
       /** Calcule la durée (en heures) pour passer de startSoc à endSoc. */
       function calcDurationHours(startSoc, endSoc, usableCap) {
         if (endSoc <= startSoc) return 0;
-        const loc = LOCATIONS[state.location];
-        if (loc.type === 'ac') {
+        const prof = getPowerProfile();
+        if (prof.type === 'ac') {
           const kwh = usableCap * ((endSoc - startSoc) / 100);
-          return kwh / Math.max(0.5, state.powerKw);
+          return kwh / Math.max(0.5, prof.vehicleKw);
         }
         const step = 0.25;
         let hours = 0;
@@ -2045,9 +2192,9 @@
         if (hours >= fullHours) {
           return { soc: 100, reachedFullAtHours: fullHours };
         }
-        const loc = LOCATIONS[state.location];
-        if (loc.type === 'ac') {
-          const addedKwh = state.powerKw * hours;
+        const prof = getPowerProfile();
+        if (prof.type === 'ac') {
+          const addedKwh = prof.vehicleKw * hours;
           const addedPct = (addedKwh / usableCap) * 100;
           return { soc: Math.min(100, Math.round(startSoc + addedPct)), reachedFullAtHours: null };
         }
@@ -2077,9 +2224,9 @@
         if (hours >= fullFromZeroHours) {
           return { soc: 0, reachedZeroAtHours: fullFromZeroHours };
         }
-        const loc = LOCATIONS[state.location];
-        if (loc.type === 'ac') {
-          const addedKwh = state.powerKw * hours;
+        const prof = getPowerProfile();
+        if (prof.type === 'ac') {
+          const addedKwh = prof.vehicleKw * hours;
           const addedPct = (addedKwh / usableCap) * 100;
           return { soc: Math.max(0, Math.round(endSoc - addedPct)), reachedZeroAtHours: null };
         }
@@ -2137,7 +2284,7 @@
             </div>
           `;
           el.bilLossEuro.textContent = `0,00 € (éco ${fmtEuro(lossKwh * settings.priceHome)})`;
-        } else if (locKey === 'home_domestic' || locKey === 'home_reinforced') {
+        } else if (locKey === 'home') {
           const cost = drawnKwh * settings.priceHome;
           const lossCost = lossKwh * settings.priceHome;
           html = `
@@ -2199,7 +2346,7 @@
       function recalculate(shouldFlash) {
         const soh = computeSoh();
         const usableCap = soh.usableCap;
-        const loc = LOCATIONS[state.location];
+        const prof = getPowerProfile();
         let isPrevDay = false;
         let isNextDay = false;
         let noticeText = '';
@@ -2246,7 +2393,7 @@
 
         const deltaSoc = Math.max(0, state.endSoc - state.startSoc);
         const usefulKwh = usableCap * (deltaSoc / 100);
-        const drawnKwh = usefulKwh / loc.eff;
+        const drawnKwh = usefulKwh / prof.eff;
         const lossKwh = drawnKwh - usefulKwh;
         const seasonObj = SEASONS[state.season];
         const kmCity = Math.round((usefulKwh / seasonObj.city) * 100);
@@ -2264,7 +2411,7 @@
         el.heroRangeFast.textContent = String(totalKmFast);
 
         // BLOC 2 : LIEU
-        el.locationEffTag.textContent = `Rendement ${Math.round(loc.eff * 100)} %`;
+        el.locationEffTag.textContent = `Rendement ${Math.round(prof.eff * 100)} %`;
 
         // BLOC 3 : NIVEAU DE BATTERIE
         el.socDeltaTag.textContent = `+${deltaSoc} %`;
@@ -2295,19 +2442,26 @@
 
         // BLOC 5 : PUISSANCE & SAISON
         el.seasonConsoTag.textContent = `${fmtNum(seasonObj.city, 1)} / ${fmtNum(seasonObj.highway, 1)} kWh/100`;
-        const isDc = loc.type === 'dc';
+        const isDc = prof.type === 'dc';
         el.precondRow.classList.toggle('is-disabled', !isDc);
         el.precondSwitch.disabled = !isDc;
         el.precondHint.classList.remove('text-amber');
 
+        // Picto de prise dynamique
+        el.plugIconBox.innerHTML = PLUG_ICONS[prof.plug];
+        el.plugIconBox.classList.toggle('is-dc', isDc);
+
         if (isDc) {
           const winterPenalty = state.season === 'winter' && !state.preconditioned;
-          const effPeak = winterPenalty ? state.powerKw * 0.8 : state.powerKw;
           el.powerLabelPrefix.textContent = 'Pic DC borne';
-          el.powerValueText.textContent = `${Math.round(effPeak)} kW`;
+          el.powerValueText.textContent = `${fmtKw(prof.stationKw)} kW`;
           const actualHours = calcDurationHours(state.startSoc, state.endSoc, usableCap);
-          const avgKw = actualHours > 0 ? usefulKwh / actualHours : effPeak;
-          el.powerAvgHint.textContent = `Moy. ${fmtNum(avgKw, 0)} kW`;
+          const avgKw = actualHours > 0 ? usefulKwh / actualHours : prof.vehicleKw;
+          if (prof.capped) {
+            el.powerAvgHint.innerHTML = `<span class="cap-pill-inline is-dc">Plafonné 150 kW véhicule · moy. ${fmtNum(avgKw, 0)} kW</span>`;
+          } else {
+            el.powerAvgHint.textContent = `Moy. ${fmtNum(avgKw, 0)} kW`;
+          }
           if (winterPenalty) {
             el.precondHint.textContent = 'Désactivé • −20 % de puissance DC en hiver';
             el.precondHint.classList.add('text-amber');
@@ -2317,16 +2471,24 @@
               : 'Utile en hiver sur borne rapide DC';
           }
         } else {
-          el.powerLabelPrefix.textContent = 'Puissance réelle';
-          el.powerValueText.textContent = `${fmtNum(state.powerKw, 1)} kW`;
-          el.powerAvgHint.textContent = 'AC monophasé (max 7,4 kW)';
+          el.powerLabelPrefix.textContent = prof.capped ? 'Borne AC' : 'Puissance réelle';
+          el.powerValueText.textContent = `${fmtKw(prof.stationKw)} kW`;
+          if (prof.capped) {
+            el.powerAvgHint.innerHTML = '<span class="cap-pill-inline">Plafonné 7,4 kW véhicule</span>';
+          } else if (prof.plug === 'domestic') {
+            el.powerAvgHint.textContent = 'Prise domestique Type E';
+          } else if (prof.plug === 'reinforced') {
+            el.powerAvgHint.textContent = 'Prise renforcée Green\'Up';
+          } else {
+            el.powerAvgHint.textContent = 'Type 2 AC (max 7,4 kW)';
+          }
           el.precondHint.textContent = 'Uniquement en charge rapide DC';
         }
         updatePowerSliderVisual();
 
         // BLOC 6 : BILAN
         el.bilUsefulKwh.textContent = `${fmtNum(usefulKwh, 1)} kWh`;
-        el.bilLossLabel.textContent = `Pertes (${Math.round((1 - loc.eff) * 100)} %)`;
+        el.bilLossLabel.textContent = `Pertes (${Math.round((1 - prof.eff) * 100)} %)`;
         el.bilLossKwh.textContent = `${fmtNum(lossKwh, 1)} kWh`;
         el.bilDrawnKwh.textContent = `${fmtNum(drawnKwh, 1)} kWh`;
         el.bilKmCity.textContent = `+${kmCity} km`;
@@ -2430,7 +2592,6 @@
         el.dualSlider.addEventListener('pointerup', endDrag);
         el.dualSlider.addEventListener('pointercancel', endDrag);
 
-        // Accessibilité clavier
         [el.thumbStart, el.thumbEnd].forEach((thumb) => {
           thumb.addEventListener('keydown', (e) => {
             const isStart = thumb === el.thumbStart;
@@ -2451,70 +2612,59 @@
       }
 
       /* ========================================================================
-         9. SLIDER PUISSANCE À CRANS MAGNÉTIQUES
+         9. SLIDER PUISSANCE À 16 CRANS EXACTS (2,3 → 350 kW)
          ======================================================================== */
       function renderPowerNotches() {
-        const loc = LOCATIONS[state.location];
+        const maxIdx = POWER_STEPS.length - 1;
         el.powerTrack.querySelectorAll('.power-notch-dot').forEach((n) => n.remove());
 
-        loc.notches.forEach((val) => {
-          const ratio = ((val - loc.min) / (loc.max - loc.min)) * 100;
+        for (let i = 0; i <= maxIdx; i++) {
+          const pct = (i / maxIdx) * 100;
           const dot = document.createElement('div');
           dot.className = 'power-notch-dot';
-          dot.style.left = `${ratio}%`;
+          dot.style.left = `${pct}%`;
           el.powerTrack.appendChild(dot);
-        });
+        }
 
-        el.powerNotchLabels.innerHTML = loc.notches
-          .map((v) => `<span>${loc.type === 'dc' ? v : fmtNum(v, 1)}</span>`)
+        // Repères lisibles espacés sur les 16 crans
+        const labelIndices = [0, 2, 4, 5, 10, 15];
+        el.powerNotchLabels.innerHTML = labelIndices
+          .map((idx) => {
+            const pct = (idx / maxIdx) * 100;
+            return `<span style="left:${pct}%;">${fmtKw(POWER_STEPS[idx])}</span>`;
+          })
           .join('');
       }
 
       function updatePowerSliderVisual() {
-        const loc = LOCATIONS[state.location];
-        const ratio = Math.max(0, Math.min(1, (state.powerKw - loc.min) / (loc.max - loc.min)));
-        const pct = ratio * 100;
+        const maxIdx = POWER_STEPS.length - 1;
+        const pct = (state.powerIndex / maxIdx) * 100;
         el.powerFill.style.width = `${pct}%`;
         el.powerThumb.style.left = `${pct}%`;
-      }
-
-      function snapPowerWithMagnet(rawKw) {
-        const loc = LOCATIONS[state.location];
-        const clamped = Math.max(loc.min, Math.min(loc.max, rawKw));
-        const threshold = (loc.max - loc.min) * 0.032;
-        for (let i = 0; i < loc.notches.length; i++) {
-          if (Math.abs(clamped - loc.notches[i]) <= threshold) {
-            return loc.notches[i];
-          }
-        }
-        const stepped = Math.round(clamped / loc.step) * loc.step;
-        return Number(stepped.toFixed(loc.type === 'dc' ? 0 : 1));
+        el.powerSlider.setAttribute('aria-valuemin', '0');
+        el.powerSlider.setAttribute('aria-valuemax', String(maxIdx));
+        el.powerSlider.setAttribute('aria-valuenow', String(state.powerIndex));
+        el.powerSlider.setAttribute('aria-valuetext', `${fmtKw(POWER_STEPS[state.powerIndex])} kW`);
       }
 
       function setupPowerSlider() {
         let dragging = false;
-        let lastNotch = null;
+        const maxIdx = POWER_STEPS.length - 1;
 
         function applyFromX(clientX) {
-          const loc = LOCATIONS[state.location];
           const rect = el.powerSlider.getBoundingClientRect();
           if (rect.width <= 0) return;
           const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-          const rawKw = loc.min + ratio * (loc.max - loc.min);
-          const snapped = snapPowerWithMagnet(rawKw);
-          if (snapped !== state.powerKw) {
-            state.powerKw = snapped;
-            if (loc.notches.includes(snapped) && snapped !== lastNotch) {
-              triggerHaptic();
-              lastNotch = snapped;
-            }
+          const nextIdx = Math.round(ratio * maxIdx);
+          if (nextIdx !== state.powerIndex) {
+            state.powerIndex = nextIdx;
+            triggerHaptic();
             recalculate(false);
           }
         }
 
         el.powerSlider.addEventListener('pointerdown', (e) => {
           dragging = true;
-          lastNotch = state.powerKw;
           el.powerThumb.classList.add('dragging');
           if (el.powerSlider.setPointerCapture) {
             try { el.powerSlider.setPointerCapture(e.pointerId); } catch (err) {}
@@ -2537,23 +2687,38 @@
         el.powerSlider.addEventListener('pointerup', stopPowerDrag);
         el.powerSlider.addEventListener('pointercancel', stopPowerDrag);
 
+        el.powerSlider.addEventListener('keydown', (e) => {
+          const delta = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1
+            : (e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0);
+          if (!delta) return;
+          e.preventDefault();
+          const nextIdx = Math.max(0, Math.min(maxIdx, state.powerIndex + delta));
+          if (nextIdx !== state.powerIndex) {
+            state.powerIndex = nextIdx;
+            triggerHaptic();
+            recalculate(true);
+          }
+        });
+
         el.powerMinusBtn.addEventListener('click', () => {
-          const loc = LOCATIONS[state.location];
-          const delta = loc.type === 'dc' ? 10 : 0.2;
-          state.powerKw = Number(Math.max(loc.min, state.powerKw - delta).toFixed(loc.type === 'dc' ? 0 : 1));
-          recalculate(true);
+          if (state.powerIndex > 0) {
+            state.powerIndex -= 1;
+            triggerHaptic();
+            recalculate(true);
+          }
         });
 
         el.powerPlusBtn.addEventListener('click', () => {
-          const loc = LOCATIONS[state.location];
-          const delta = loc.type === 'dc' ? 10 : 0.2;
-          state.powerKw = Number(Math.min(loc.max, state.powerKw + delta).toFixed(loc.type === 'dc' ? 0 : 1));
-          recalculate(true);
+          if (state.powerIndex < maxIdx) {
+            state.powerIndex += 1;
+            triggerHaptic();
+            recalculate(true);
+          }
         });
       }
 
       /* ========================================================================
-         10. GESTION DE LA PHOTO PNG DU SCÉNIC & EXPORT AUTONOME
+         10. GESTION DE LA PHOTO PNG DU SCÉNIC & EXPORT AUTONOME / PWA
          ======================================================================== */
       function showCarPlaceholder() {
         el.carImg.classList.add('hidden');
@@ -2583,7 +2748,6 @@
           }
         } catch (err) {}
 
-        // Vérifie si ./scenic.png est déjà chargé ou en échec
         if (el.carImg.complete && el.carImg.naturalWidth === 0) {
           showCarPlaceholder();
         }
@@ -2617,7 +2781,6 @@
             cloneImg.classList.remove('hidden');
             if (clonePlaceholder) clonePlaceholder.classList.remove('visible');
           }
-          // Ferme les modales dans le fichier exporté
           clone.querySelectorAll('.sheet-backdrop.open').forEach((b) => b.classList.remove('open'));
           const htmlText = '<!DOCTYPE html>\n' + clone.outerHTML;
           const blob = new Blob([htmlText], { type: 'text/html;charset=utf-8' });
@@ -2727,20 +2890,26 @@
       /* ========================================================================
          11. ÉCOUTEURS D'ÉVÉNEMENTS PRINCIPAUX
          ======================================================================== */
-      // Lieux de recharge
+      // Lieux de recharge (4 tuiles)
       el.locationGrid.addEventListener('click', (e) => {
         const tile = e.target.closest('.loc-tile');
         if (!tile) return;
         const key = tile.dataset.loc;
         if (!LOCATIONS[key]) return;
         state.location = key;
-        state.powerKw = LOCATIONS[key].defaultPower;
+        state.powerIndex = LOCATIONS[key].defaultPowerIndex;
+        const nextEndSoc = getTargetSocForLocation(key);
+        if (state.targetVar === 'endSoc') {
+          state.targetVar = 'endTime';
+        }
+        state.endSoc = nextEndSoc;
         if (key === 'highway') {
-          state.startSoc = 20;
-          state.endSoc = 80;
+          state.startSoc = Math.min(20, Math.max(0, nextEndSoc - 1));
+        } else if (state.startSoc >= state.endSoc) {
+          state.startSoc = Math.max(0, state.endSoc - 10);
         }
         el.locationGrid.querySelectorAll('.loc-tile').forEach((t) => t.classList.toggle('active', t === tile));
-        renderPowerNotches();
+        triggerHaptic();
         recalculate(true);
       });
 
@@ -2762,7 +2931,6 @@
         if (state.targetVar === 'startTime') {
           state.targetVar = 'endTime';
         } else if (state.targetVar === 'endSoc' || state.targetVar === 'startSoc') {
-          // Recalcule le créneau entre startMinutes et endMinutes (passage minuit géré)
           let diff = state.endMinutes - state.startMinutes;
           if (diff <= 0) diff += 1440;
           state.durationMinutes = diff;
@@ -2775,7 +2943,6 @@
         const mins = inputToMins(el.endTimeInput.value);
         state.endMinutes = mins;
         if (state.targetVar === 'endTime') {
-          // Bascule bidirectionnelle automatique vers % cible
           state.targetVar = 'endSoc';
           let diff = state.endMinutes - state.startMinutes;
           if (diff <= 0) diff += 1440;
@@ -2809,7 +2976,7 @@
         recalculate(true);
       });
 
-      // Import photo véhicule
+      // Import photo véhicule & fichiers PWA
       el.carPlaceholder.addEventListener('click', () => el.carFileInput.click());
       el.btnImportCar.addEventListener('click', () => el.carFileInput.click());
       el.carFileInput.addEventListener('change', (e) => {
@@ -2904,6 +3071,10 @@
         el.setRegDate.value = settings.regDate || '2026-06';
         el.setSohSummary.textContent = `SOH auto : ${fmtNum(soh.autoSoh, 1)} % (${fmtNum(soh.autoCap, 1)} kWh)`;
         el.setManualCapVal.value = settings.manualCapValue === '' ? '' : settings.manualCapValue;
+        el.setTargetHome.value = getTargetSocForLocation('home');
+        el.setTargetWork.value = getTargetSocForLocation('work');
+        el.setTargetCity.value = getTargetSocForLocation('city');
+        el.setTargetHighway.value = getTargetSocForLocation('highway');
         el.setPriceHome.value = settings.priceHome;
         el.setPriceCity.value = settings.priceCity;
         el.setPriceTesla.value = settings.priceTesla;
@@ -2942,6 +3113,29 @@
       });
 
       [
+        [el.setTargetHome, 'targetSocHome', 'home'],
+        [el.setTargetWork, 'targetSocWork', 'work'],
+        [el.setTargetCity, 'targetSocCity', 'city'],
+        [el.setTargetHighway, 'targetSocHighway', 'highway']
+      ].forEach(([input, key, locKey]) => {
+        input.addEventListener('input', () => {
+          const val = parseInt(input.value, 10);
+          if (!Number.isNaN(val) && val >= 10 && val <= 100) {
+            settings[key] = val;
+            saveSettings();
+            if (state.location === locKey) {
+              if (state.targetVar === 'endSoc') state.targetVar = 'endTime';
+              state.endSoc = val;
+              if (state.startSoc >= state.endSoc) {
+                state.startSoc = Math.max(0, state.endSoc - 10);
+              }
+              recalculate(false);
+            }
+          }
+        });
+      });
+
+      [
         [el.setPriceHome, 'priceHome'],
         [el.setPriceCity, 'priceCity'],
         [el.setPriceTesla, 'priceTesla'],
@@ -2961,6 +3155,10 @@
         settings = Object.assign({}, DEFAULT_SETTINGS);
         saveSettings();
         syncSettingsFields();
+        state.endSoc = getTargetSocForLocation(state.location);
+        if (state.startSoc >= state.endSoc) {
+          state.startSoc = Math.max(0, state.endSoc - 10);
+        }
         recalculate(true);
         showToast('Réglages réinitialisés');
       });
