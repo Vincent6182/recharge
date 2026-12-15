@@ -2531,16 +2531,16 @@
             el.powerAvgHint.textContent = `Moy. ${fmtNum(avgKw, 0)} kW`;
           }
           if (state.season === 'summer') {
-            el.precondHint.textContent = 'Inutile en été (> 20 °C)';
+            el.precondHint.textContent = 'Inutile en été';
           } else if (hasPenalty) {
             el.precondHint.textContent = isWinter
-              ? 'Désactivé • −20 % de puissance DC (< 10 °C)'
-              : 'Désactivé • −8 % de puissance DC (10–20 °C)';
+              ? 'Désactivé • −20 % de puissance DC (< 10)'
+              : 'Désactivé • −8 % de puissance DC (10–20)';
             el.precondHint.classList.add('text-amber');
           } else {
             el.precondHint.textContent = isWinter
-              ? 'Actif • Puissance DC optimale en hiver (< 10 °C)'
-              : 'Actif • Puissance DC optimale en mi-saison (10–20 °C)';
+              ? 'Actif • Puissance DC optimale en hiver (< 10)'
+              : 'Actif • Puissance DC optimale en mi-saison (10–20)';
           }
         } else {
           el.powerLabelPrefix.textContent = prof.capped ? 'Borne AC' : 'Puissance réelle';
