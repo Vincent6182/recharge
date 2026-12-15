@@ -2204,7 +2204,7 @@
         <div class="top-bar-spacer" aria-hidden="true"></div>
         <div class="top-bar-center">
           <h1 class="app-title">Charge Scénic</h1>
-          <div id="headerSohSubtitle" class="soh-subtitle tabular">86,5 kWh • SOH 99,4 % (Sept. 2026)</div>
+          <div id="headerSohSubtitle" class="soh-subtitle tabular">85,8 kWh • SOH 98,6 % (Juin 2026)</div>
         </div>
         <button id="openSettingsBtn" class="icon-btn" type="button" aria-label="Ouvrir les réglages">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2708,7 +2708,7 @@
       ];
 
       const DEFAULT_SETTINGS = {
-        regDate: '2026-09',
+        regDate: '2026-06',
         manualCapValue: '',
         priceHome: 0.20,
         priceCity: 0.40,
@@ -2720,13 +2720,13 @@
         targetSocHighway: 80
       };
 
-      /* Consommations calibrées sur vos relevés réels Scénic E-Tech 87 kWh
-         (conduite souple / chauffage modéré : ~415 km à 82 % et ~385 km à 78 % en hiver doux ≈ 17,2 kWh/100)
-         + impact thermique DC sans préconditionnement (Hiver -20 %, Mi-Saison -8 %, Été 0 %). */
+      /* Consommations calibrées sur vos relevés réels Scénic E-Tech 87 kWh (base Juin 2026 ≈ 85,8 kWh)
+         Mixte : conduite souple (~409 km à 82 % et ~389 km à 78 % en hiver)
+         Autoroute : 130 km/h régulateur */
       const SEASONS = {
-        summer: { label: 'Été',       index: 0, tempRange: '> 20 °C',  city: 14.2, highway: 19.5, unprecondFactor: 1.00, unprecondLossPct: 0 },
-        mid:    { label: 'Mi-Saison', index: 1, tempRange: '10–20 °C', city: 15.2, highway: 21.0, unprecondFactor: 0.92, unprecondLossPct: 8 },
-        winter: { label: 'Hiver',     index: 2, tempRange: '< 10 °C',  city: 17.2, highway: 23.5, unprecondFactor: 0.80, unprecondLossPct: 20 }
+        summer: { label: 'Été',       index: 0, tempRange: '> 20 °C',  city: 14.2, highway: 20.8, unprecondFactor: 1.00, unprecondLossPct: 0 },
+        mid:    { label: 'Mi-Saison', index: 1, tempRange: '10–20 °C', city: 15.2, highway: 22.0, unprecondFactor: 0.92, unprecondLossPct: 8 },
+        winter: { label: 'Hiver',     index: 2, tempRange: '< 10 °C',  city: 17.2, highway: 23.8, unprecondFactor: 0.80, unprecondLossPct: 20 }
       };
 
       /* 16 crans exacts de puissance de borne (kW) */
@@ -2981,11 +2981,11 @@
       }
 
       function formatRegDateLabel(ym) {
-        if (!ym || !ym.includes('-')) return 'Sept. 2026';
+        if (!ym || !ym.includes('-')) return 'Juin 2026';
         const parts = ym.split('-');
         const year = parseInt(parts[0], 10);
         const monthIdx = parseInt(parts[1], 10) - 1;
-        const mName = MONTHS_FR[monthIdx] || 'Sept.';
+        const mName = MONTHS_FR[monthIdx] || 'Juin';
         return `${mName} ${year}`;
       }
 
@@ -3016,9 +3016,9 @@
          ======================================================================== */
       function computeSoh() {
         const now = new Date();
-        const parts = (settings.regDate || '2026-09').split('-');
+        const parts = (settings.regDate || '2026-06').split('-');
         const regYear = parseInt(parts[0], 10) || 2026;
-        const regMonth = (parseInt(parts[1], 10) || 9) - 1;
+        const regMonth = (parseInt(parts[1], 10) || 6) - 1;
         const regDate = new Date(regYear, regMonth, 1);
 
         const diffMs = now.getTime() - regDate.getTime();
@@ -4167,7 +4167,7 @@
       // Réglages
       function syncSettingsFields() {
         const soh = computeSoh();
-        el.setRegDate.value = settings.regDate || '2026-09';
+        el.setRegDate.value = settings.regDate || '2026-06';
         el.setSohSummary.textContent = `SOH auto : ${fmtNum(soh.autoSoh, 1)} % (${fmtNum(soh.autoCap, 1)} kWh)`;
         el.setManualCapVal.value = settings.manualCapValue === '' ? '' : settings.manualCapValue;
         el.setTargetHome.value = settings.targetSocHome;
