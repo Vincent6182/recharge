@@ -713,46 +713,83 @@
     }
 
     /* ==========================================================================
-       BLOC 5 : PUISSANCE & SAISON
+       BLOC 5 : CHARGEUR & SAISON
        ========================================================================== */
     .segmented {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       background-color: var(--bg-control);
       padding: 3px;
-      border-radius: 12px;
+      border-radius: 13px;
       border: 1px solid var(--border-subtle);
-      gap: 3px;
+    }
+
+    .seg-indicator {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc((100% - 6px) / 3);
+      border-radius: 10px;
+      background: linear-gradient(180deg, #323746 0%, #272B36 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+      z-index: 1;
+      transition: transform 0.32s var(--spring);
+      will-change: transform;
     }
 
     .seg-btn {
-      min-height: 38px;
+      position: relative;
+      z-index: 2;
+      min-height: 44px;
+      padding: 5px 4px;
       border: none;
-      border-radius: 9px;
+      border-radius: 10px;
       background: transparent;
       color: var(--text-secondary);
       font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.14s var(--spring);
+      transition: color 0.2s ease, transform 0.14s var(--spring);
     }
 
     .seg-btn:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     .seg-btn.active {
-      background-color: #2B303C;
       color: #FFFFFF;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .seg-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .seg-temp {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      line-height: 1.1;
+      transition: color 0.2s ease;
+    }
+
+    .seg-btn.active .seg-temp {
+      color: rgba(245, 245, 247, 0.72);
     }
 
     .switch-row {
       margin-top: 12px;
-      padding: 10px 0;
+      padding: 12px 0 2px;
       border-top: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -827,7 +864,7 @@
     }
 
     .power-section {
-      margin-top: 12px;
+      margin-top: 0;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1408,7 +1445,7 @@
         </div>
         <div class="location-grid" id="locationGrid">
           <button type="button" class="loc-tile" data-loc="home">
-            <svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+            <svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M12 12v5"/></svg>
             <span class="loc-name">Domicile</span>
             <span class="loc-sub tabular">3,7 kW</span>
           </button>
@@ -1541,29 +1578,12 @@
       </section>
 
       <!-- ====================================================================
-           BLOC 5 : PUISSANCE & SAISON
+           BLOC 5A : CHARGEUR (RÉGLETTE PUISSANCE + PRÉCONDITIONNEMENT)
            ==================================================================== -->
       <section class="card">
         <div class="card-header">
-          <h2 class="section-title">Puissance & Saison</h2>
-          <span id="seasonConsoTag" class="section-meta tabular">17,0 / 23,0 kWh/100</span>
-        </div>
-
-        <div class="segmented" id="seasonControl" role="tablist" aria-label="Saison">
-          <button type="button" class="seg-btn" data-season="summer">Été</button>
-          <button type="button" class="seg-btn" data-season="mid">Mi-Saison</button>
-          <button type="button" class="seg-btn" data-season="winter">Hiver</button>
-        </div>
-
-        <div id="precondRow" class="switch-row is-disabled">
-          <div class="switch-label-col">
-            <span class="switch-title">Batterie préconditionnée</span>
-            <span id="precondHint" class="switch-sub">Uniquement en charge rapide DC</span>
-          </div>
-          <label class="ios-switch">
-            <input type="checkbox" id="precondSwitch" checked disabled>
-            <span class="ios-switch-track"></span>
-          </label>
+          <h2 class="section-title">Chargeur</h2>
+          <span id="powerAvgHint" class="section-meta tabular"></span>
         </div>
 
         <div class="power-section">
@@ -1572,7 +1592,6 @@
               <span id="plugIconBox" class="plug-badge" aria-hidden="true"></span>
               <span class="power-title"><span id="powerLabelPrefix">Puissance réelle</span> : <span id="powerValueText" class="power-val-accent tabular">7,4 kW</span></span>
             </div>
-            <span id="powerAvgHint" class="section-meta tabular"></span>
           </div>
           <div class="power-controls-row">
             <div id="powerSlider" class="single-slider-wrap" role="slider" tabindex="0" aria-label="Puissance de charge">
@@ -1585,6 +1604,43 @@
             <button type="button" id="powerPlusBtn" class="step-btn" aria-label="Cran de puissance suivant">+</button>
           </div>
           <div id="powerNotchLabels" class="power-notches-labels tabular"></div>
+        </div>
+
+        <div id="precondRow" class="switch-row is-disabled">
+          <div class="switch-label-col">
+            <span class="switch-title">Batterie préconditionnée</span>
+            <span id="precondHint" class="switch-sub">Uniquement en charge rapide DC</span>
+          </div>
+          <label class="ios-switch">
+            <input type="checkbox" id="precondSwitch" checked disabled>
+            <span class="ios-switch-track"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           BLOC 5B : SAISON (SÉLECTEUR COULISSANT iOS + REPÈRES TEMPÉRATURE)
+           ==================================================================== -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="section-title">Saison</h2>
+          <span id="seasonConsoTag" class="section-meta tabular">18,0 / 24,8 kWh/100</span>
+        </div>
+
+        <div class="segmented" id="seasonControl" role="tablist" aria-label="Saison">
+          <div id="seasonIndicator" class="seg-indicator" aria-hidden="true"></div>
+          <button type="button" class="seg-btn" role="tab" data-season="summer">
+            <span class="seg-label">Été</span>
+            <span class="seg-temp tabular">&gt; 20 °C</span>
+          </button>
+          <button type="button" class="seg-btn" role="tab" data-season="mid">
+            <span class="seg-label">Mi-Saison</span>
+            <span class="seg-temp tabular">10–20 °C</span>
+          </button>
+          <button type="button" class="seg-btn" role="tab" data-season="winter">
+            <span class="seg-label">Hiver</span>
+            <span class="seg-temp tabular">&lt; 10 °C</span>
+          </button>
         </div>
       </section>
 
@@ -1951,6 +2007,7 @@
 
         seasonConsoTag: document.getElementById('seasonConsoTag'),
         seasonControl: document.getElementById('seasonControl'),
+        seasonIndicator: document.getElementById('seasonIndicator'),
         precondRow: document.getElementById('precondRow'),
         precondSwitch: document.getElementById('precondSwitch'),
         precondHint: document.getElementById('precondHint'),
@@ -2142,14 +2199,22 @@
        * Puissance instantanée (kW) délivrée à la batterie au pourcentage `soc`.
        * Courbe DC réelle du Scénic E-Tech 87 kWh (version juin 2026 : 15→80 % en ~37 min) :
        * 150 kW jusqu'à 20 %, 150→105 kW (20-40 %), 105→75 kW (40-65 %), 75→55 kW (65-80 %), puis 38 kW (>80 %).
-       * Plafonnée par la borne si stationKw < 150 kW, et -20 % en hiver si non préconditionnée.
+       * Plafonnée par la borne si stationKw < 150 kW, avec pénalité thermique sans préconditionnement :
+       * −20 % en Hiver (< 10 °C), −8 % en Mi-Saison (10–20 °C), 0 % en Été (> 20 °C).
        */
       function getInstantPowerKw(soc) {
         const prof = getPowerProfile();
         if (prof.type === 'ac') {
           return Math.max(0.5, prof.vehicleKw);
         }
-        const winterFactor = (state.season === 'winter' && !state.preconditioned) ? 0.80 : 1.0;
+        let tempFactor = 1.0;
+        if (!state.preconditioned) {
+          if (state.season === 'winter') {
+            tempFactor = 0.80;
+          } else if (state.season === 'mid') {
+            tempFactor = 0.92;
+          }
+        }
         let carCurveKw = 150;
         if (soc <= 20) {
           carCurveKw = 150;
@@ -2162,7 +2227,7 @@
         } else {
           carCurveKw = 38;
         }
-        const carLimitKw = carCurveKw * winterFactor;
+        const carLimitKw = carCurveKw * tempFactor;
         return Math.max(5, Math.min(prof.vehicleKw, carLimitKw));
       }
 
@@ -2440,11 +2505,12 @@
         el.jPlusTag.style.display = isNextDay ? 'inline-block' : 'none';
         updateTargetIndicators();
 
-        // BLOC 5 : PUISSANCE & SAISON
+        // BLOC 5A & 5B : CHARGEUR & SAISON
         el.seasonConsoTag.textContent = `${fmtNum(seasonObj.city, 1)} / ${fmtNum(seasonObj.highway, 1)} kWh/100`;
         const isDc = prof.type === 'dc';
-        el.precondRow.classList.toggle('is-disabled', !isDc);
-        el.precondSwitch.disabled = !isDc;
+        const precondUseful = isDc && state.season !== 'summer';
+        el.precondRow.classList.toggle('is-disabled', !precondUseful);
+        el.precondSwitch.disabled = !precondUseful;
         el.precondHint.classList.remove('text-amber');
 
         // Picto de prise dynamique
@@ -2452,7 +2518,9 @@
         el.plugIconBox.classList.toggle('is-dc', isDc);
 
         if (isDc) {
-          const winterPenalty = state.season === 'winter' && !state.preconditioned;
+          const isWinter = state.season === 'winter';
+          const isMid = state.season === 'mid';
+          const hasPenalty = !state.preconditioned && (isWinter || isMid);
           el.powerLabelPrefix.textContent = 'Pic DC borne';
           el.powerValueText.textContent = `${fmtKw(prof.stationKw)} kW`;
           const actualHours = calcDurationHours(state.startSoc, state.endSoc, usableCap);
@@ -2462,13 +2530,17 @@
           } else {
             el.powerAvgHint.textContent = `Moy. ${fmtNum(avgKw, 0)} kW`;
           }
-          if (winterPenalty) {
-            el.precondHint.textContent = 'Désactivé • −20 % de puissance DC en hiver';
+          if (state.season === 'summer') {
+            el.precondHint.textContent = 'Inutile en été (> 20 °C)';
+          } else if (hasPenalty) {
+            el.precondHint.textContent = isWinter
+              ? 'Désactivé • −20 % de puissance DC (< 10 °C)'
+              : 'Désactivé • −8 % de puissance DC (10–20 °C)';
             el.precondHint.classList.add('text-amber');
           } else {
-            el.precondHint.textContent = state.season === 'winter'
-              ? 'Actif • Puissance DC optimale en hiver'
-              : 'Utile en hiver sur borne rapide DC';
+            el.precondHint.textContent = isWinter
+              ? 'Actif • Puissance DC optimale en hiver (< 10 °C)'
+              : 'Actif • Puissance DC optimale en mi-saison (10–20 °C)';
           }
         } else {
           el.powerLabelPrefix.textContent = prof.capped ? 'Borne AC' : 'Puissance réelle';
@@ -2899,15 +2971,11 @@
         state.location = key;
         state.powerIndex = LOCATIONS[key].defaultPowerIndex;
         const nextEndSoc = getTargetSocForLocation(key);
-        if (state.targetVar === 'endSoc') {
+        if (state.targetVar === 'endSoc' || state.targetVar === 'startSoc') {
           state.targetVar = 'endTime';
         }
         state.endSoc = nextEndSoc;
-        if (key === 'highway') {
-          state.startSoc = Math.min(20, Math.max(0, nextEndSoc - 1));
-        } else if (state.startSoc >= state.endSoc) {
-          state.startSoc = Math.max(0, state.endSoc - 10);
-        }
+        state.startSoc = Math.min(20, Math.max(0, nextEndSoc - 1));
         el.locationGrid.querySelectorAll('.loc-tile').forEach((t) => t.classList.toggle('active', t === tile));
         triggerHaptic();
         recalculate(true);
@@ -2955,17 +3023,25 @@
         recalculate(true);
       });
 
-      // Saison
+      // Saison (avec curseur coulissant iOS)
+      const SEASON_ORDER = ['summer', 'mid', 'winter'];
       function updateSeasonButtons() {
         el.seasonControl.querySelectorAll('.seg-btn').forEach((b) => {
-          b.classList.toggle('active', b.dataset.season === state.season);
+          const isActive = b.dataset.season === state.season;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-selected', isActive ? 'true' : 'false');
         });
+        const idx = Math.max(0, SEASON_ORDER.indexOf(state.season));
+        if (el.seasonIndicator) {
+          el.seasonIndicator.style.transform = `translateX(${idx * 100}%)`;
+        }
       }
 
       el.seasonControl.addEventListener('click', (e) => {
         const btn = e.target.closest('.seg-btn');
         if (!btn) return;
         state.season = btn.dataset.season;
+        triggerHaptic();
         updateSeasonButtons();
         recalculate(true);
       });
