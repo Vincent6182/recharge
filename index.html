@@ -2398,12 +2398,12 @@
       </section>
 
       <!-- ====================================================================
-           BLOC 5A : CHARGEUR (RÉGLETTE 16 CRANS + PRISE + PRÉCONDITIONNEMENT)
+           BLOC 5A : CHARGEUR (RÉGLETTE 17 CRANS + PRISE + PRÉCONDITIONNEMENT)
            ==================================================================== -->
       <section class="card card-chargeur">
         <div class="card-header">
           <h2 class="section-title">Chargeur</h2>
-          <span id="powerAvgHint" class="section-meta tabular">Type 2 AC (max 7,4 kW)</span>
+          <span id="powerAvgHint" class="section-meta tabular">Type 2 AC (max 22 kW)</span>
         </div>
 
         <div class="power-section">
@@ -2585,6 +2585,16 @@
               </div>
               <input type="number" id="setManualCapVal" class="settings-input tabular" min="40" max="90" step="0.1" placeholder="Auto">
             </div>
+            <div class="settings-row">
+              <div class="settings-label">
+                <span>Marge réelle (+1 % &amp; rampe)</span>
+                <span class="settings-sub">Arrêt réel à +1 %, démarrage et ralentissement</span>
+              </div>
+              <label class="ios-switch">
+                <input type="checkbox" id="setEndMarginSwitch" checked>
+                <span class="ios-switch-track"></span>
+              </label>
+            </div>
           </div>
         </div>
 
@@ -2718,7 +2728,8 @@
         targetSocHome: 60,
         targetSocWork: 60,
         targetSocCity: 60,
-        targetSocHighway: 80
+        targetSocHighway: 80,
+        endChargeMargin: true
       };
 
       /* Consommations calibrées sur vos relevés réels Scénic E-Tech 87 kWh (base Juin 2026 ≈ 85,8 kWh)
@@ -2730,16 +2741,16 @@
         winter: { label: 'Hiver',     index: 2, tempRange: '< 10 °C',  city: 17.2, highway: 23.8, unprecondFactor: 0.80, unprecondLossPct: 20 }
       };
 
-      /* 16 crans exacts de puissance de borne (kW) */
+      /* 17 crans exacts de puissance de borne (kW) — chargeur embarqué AC 22 kW */
       const POWER_STEPS = [2.3, 3.7, 7.4, 11, 18, 22, 50, 80, 90, 100, 120, 150, 180, 200, 250, 300, 350];
-      const POWER_LABEL_INDICES = [0, 2, 4, 5, 6, 9, 11, 14, 16];
+      const POWER_LABEL_INDICES = [0, 2, 5, 6, 9, 11, 14, 16];
 
       /* 4 lieux de recharge rapides */
       const LOCATIONS = {
         home:    { name: 'Domicile',  defaultStepIdx: 1,  targetKey: 'targetSocHome' },
         work:    { name: 'Travail',   defaultStepIdx: 2,  targetKey: 'targetSocWork' },
-        city:    { name: 'Ville',     defaultStepIdx: ,  targetKey: 'targetSocCity' },
-        highway: { name: 'Autoroute', defaultStepIdx: 10, targetKey: 'targetSocHighway' }
+        city:    { name: 'Ville',     defaultStepIdx: 5,  targetKey: 'targetSocCity' },
+        highway: { name: 'Autoroute', defaultStepIdx: 11, targetKey: 'targetSocHighway' }
       };
 
       /* 4 pictogrammes de prises distincts (Type E, Renforcée Green'Up, Type 2 AC, Combo CCS DC) */
@@ -2779,6 +2790,7 @@
           merged.targetSocWork = sanitizeTargetSoc(merged.targetSocWork, 60);
           merged.targetSocCity = sanitizeTargetSoc(merged.targetSocCity, 60);
           merged.targetSocHighway = sanitizeTargetSoc(merged.targetSocHighway, 80);
+          merged.endChargeMargin = merged.endChargeMargin !== false;
           return merged;
         } catch (err) {
           return Object.assign({}, DEFAULT_SETTINGS);
@@ -2920,6 +2932,7 @@
         setSohSummary: document.getElementById('setSohSummary'),
         setRegDate: document.getElementById('setRegDate'),
         setManualCapVal: document.getElementById('setManualCapVal'),
+        setEndMarginSwitch: document.getElementById('setEndMarginSwitch'),
         btnImportCar: document.getElementById('btnImportCar'),
         btnRemoveCar: document.getElementById('btnRemoveCar'),
         btnExportStandalone: document.getElementById('btnExportStandalone'),
@@ -3046,7 +3059,7 @@
        * Déduit le profil électrique exact à partir du cran de puissance sélectionné.
        * - 2,3 kW : Prise domestique Type E (rendement 84 %)
        * - 3,7 kW : Prise renforcée Green'Up (rendement 87 %)
-       * - 7,4 / 11 / 22 kW : Type 2 AC, plafonné à 7,4 kW côté Scénic (rendement 90 %)
+       * - 7,4 / 11 / 18 / 22 kW : Type 2 AC, chargeur embarqué Scénic 22 kW (rendement 90 %)
        * - 50 à 350 kW : Combo CCS DC, pic plafonné à 150 kW côté Scénic (rendement 92 %)
        */
       function getPowerProfile() {
@@ -3063,7 +3076,7 @@
             type: 'ac',
             plug: 'type2',
             eff: 0.90,
-            vehicleMaxKw: 22,
+            vehicleMaxKw: Math.min(22, borneKw),
             capped: false,
             shortHint: 'Type 2 AC (max 22 kW)'
           };
@@ -3073,14 +3086,24 @@
       }
 
       /**
-       * Puissance instantanée (kW) délivrée à la batterie au pourcentage `soc`.
-       * Courbe DC Scénic E-Tech 87 kWh :
-       * 150 kW (0–20 %), 150→105 kW (20–40 %), 105→75 kW (40–65 %), 75→55 kW (65–80 %), puis 38 kW (>80 %).
-       * Limitée par la borne (ex. 50–120 kW) et par la pénalité thermique saisonnière si non préconditionnée.
+       * Puissance nette instantanée (kW) réellement stockée dans la batterie au pourcentage `soc`.
+       * - En AC : puissance borne × rendement chargeur (84 à 90 %), avec ralentissement
+       *   progressif d'équilibrage en fin de charge (> 90 % en triphasé, > 95 % en monophasé).
+       * - En DC : courbe Scénic E-Tech 87 kWh (150 → 55 kW jusqu'à 80 %, puis 38 kW),
+       *   plafonnée par la borne et ajustée par la pénalité thermique si non préconditionnée.
        */
       function getInstantPowerKw(soc, profile) {
         if (profile.type === 'ac') {
-          return profile.vehicleMaxKw;
+          const netKw = Math.max(0.5, profile.vehicleMaxKw * profile.eff);
+          if (profile.vehicleMaxKw >= 11 && soc > 90) {
+            const taper = 1 - ((soc - 90) / 10) * 0.55;
+            return Math.max(2.5, netKw * taper);
+          }
+          if (profile.vehicleMaxKw < 11 && soc > 95) {
+            const taper = 1 - ((soc - 95) / 5) * 0.40;
+            return Math.max(1.0, netKw * taper);
+          }
+          return netKw;
         }
         let carCurveKw = 150;
         if (soc <= 20) {
@@ -3100,36 +3123,42 @@
         return Math.max(5, limitedKw);
       }
 
+      /** Marge réelle Scénic : arrêt effectif à +1 % (sous 100 %) et +2 min de rampe démarrage/coupure. */
+      function getEffectiveEndSoc(endSoc) {
+        if (settings.endChargeMargin && endSoc < 100) {
+          return Math.min(100, endSoc + 1);
+        }
+        return endSoc;
+      }
+
+      function getRampHours() {
+        return settings.endChargeMargin ? (2 / 60) : 0;
+      }
+
       /** Durée (en heures) pour passer de startSoc à endSoc. */
       function calcDurationHours(startSoc, endSoc, usableCap, profile) {
         if (endSoc <= startSoc) return 0;
-        if (profile.type === 'ac') {
-          const kwh = usableCap * ((endSoc - startSoc) / 100);
-          return kwh / Math.max(0.5, profile.vehicleMaxKw);
-        }
+        const targetEnd = getEffectiveEndSoc(endSoc);
         const step = 0.25;
         let hours = 0;
-        for (let s = startSoc; s < endSoc; s += step) {
-          const nextS = Math.min(endSoc, s + step);
+        for (let s = startSoc; s < targetEnd; s += step) {
+          const nextS = Math.min(targetEnd, s + step);
           const midS = (s + nextS) / 2;
           const dKwh = usableCap * ((nextS - s) / 100);
           hours += dKwh / getInstantPowerKw(midS, profile);
         }
-        return hours;
+        return hours + getRampHours();
       }
 
-      /** % final atteint depuis startSoc après `hours` heures (plafonné à 100 %). */
+      /** % cible atteignable depuis startSoc après `hours` heures (plafonné à 100 %). */
       function calcEndSocAfterHours(startSoc, hours, usableCap, profile) {
         if (hours <= 0) return { soc: startSoc, reachedFullAtHours: null };
         const fullHours = calcDurationHours(startSoc, 100, usableCap, profile);
         if (hours >= fullHours) {
           return { soc: 100, reachedFullAtHours: fullHours };
         }
-        if (profile.type === 'ac') {
-          const addedKwh = profile.vehicleMaxKw * hours;
-          const addedPct = (addedKwh / usableCap) * 100;
-          return { soc: Math.min(100, Math.round(startSoc + addedPct)), reachedFullAtHours: null };
-        }
+        const netHours = Math.max(0, hours - getRampHours());
+        if (netHours <= 0) return { soc: startSoc, reachedFullAtHours: null };
         const step = 0.25;
         let elapsed = 0;
         let s = startSoc;
@@ -3138,15 +3167,16 @@
           const midS = (s + nextS) / 2;
           const dKwh = usableCap * ((nextS - s) / 100);
           const dt = dKwh / getInstantPowerKw(midS, profile);
-          if (elapsed + dt >= hours) {
-            const frac = (hours - elapsed) / dt;
+          if (elapsed + dt >= netHours) {
+            const frac = (netHours - elapsed) / dt;
             s = s + (nextS - s) * frac;
             break;
           }
           elapsed += dt;
           s = nextS;
         }
-        return { soc: Math.min(100, Math.round(s)), reachedFullAtHours: null };
+        const programmedSoc = settings.endChargeMargin ? Math.max(startSoc, Math.round(s - 1)) : Math.round(s);
+        return { soc: Math.min(100, programmedSoc), reachedFullAtHours: null };
       }
 
       /** % de début nécessaire pour atteindre endSoc après `hours` heures (plancher 0 %). */
@@ -3156,28 +3186,25 @@
         if (hours >= fullFromZeroHours) {
           return { soc: 0, reachedZeroAtHours: fullFromZeroHours };
         }
-        if (profile.type === 'ac') {
-          const addedKwh = profile.vehicleMaxKw * hours;
-          const addedPct = (addedKwh / usableCap) * 100;
-          return { soc: Math.max(0, Math.round(endSoc - addedPct)), reachedZeroAtHours: null };
-        }
+        const netHours = Math.max(0, hours - getRampHours());
+        if (netHours <= 0) return { soc: endSoc, reachedZeroAtHours: null };
         const step = 0.25;
         let elapsed = 0;
-        let s = endSoc;
+        let s = getEffectiveEndSoc(endSoc);
         while (s > 0) {
           const prevS = Math.max(0, s - step);
           const midS = (s + prevS) / 2;
           const dKwh = usableCap * ((s - prevS) / 100);
           const dt = dKwh / getInstantPowerKw(midS, profile);
-          if (elapsed + dt >= hours) {
-            const frac = (hours - elapsed) / dt;
+          if (elapsed + dt >= netHours) {
+            const frac = (netHours - elapsed) / dt;
             s = s - (s - prevS) * frac;
             break;
           }
           elapsed += dt;
           s = prevS;
         }
-        return { soc: Math.max(0, Math.round(s)), reachedZeroAtHours: null };
+        return { soc: Math.max(0, Math.min(endSoc, Math.round(s))), reachedZeroAtHours: null };
       }
 
       /* ========================================================================
@@ -3409,7 +3436,7 @@
           el.powerAvgHint.textContent = profile.shortHint;
 
           if (profile.capped) {
-            el.powerCapPill.textContent = 'Plafonné 7,4 kW véhicule';
+            el.powerCapPill.textContent = 'Plafonné 22 kW véhicule';
             el.powerCapPill.classList.add('visible');
             el.powerCapPill.classList.remove('is-dc');
           } else {
@@ -3856,7 +3883,8 @@
           th: settings.targetSocHome,
           tw: settings.targetSocWork,
           tc: settings.targetSocCity,
-          ta: settings.targetSocHighway
+          ta: settings.targetSocHighway,
+          em: settings.endChargeMargin ? 1 : 0
         };
         return 'CS1:' + btoa(JSON.stringify(payload));
       }
@@ -3905,6 +3933,9 @@
           const v = obj[shortKey] !== undefined ? obj[shortKey] : obj[fullKey];
           if (v !== undefined) next[fullKey] = sanitizeTargetSoc(v, next[fullKey]);
         });
+
+        if (obj.em !== undefined) next.endChargeMargin = Boolean(obj.em);
+        else if (obj.endChargeMargin !== undefined) next.endChargeMargin = Boolean(obj.endChargeMargin);
 
         settings = next;
         saveSettings();
@@ -4178,6 +4209,7 @@
         el.setRegDate.value = settings.regDate || '2026-06';
         el.setSohSummary.textContent = `SOH auto : ${fmtNum(soh.autoSoh, 1)} % (${fmtNum(soh.autoCap, 1)} kWh)`;
         el.setManualCapVal.value = settings.manualCapValue === '' ? '' : settings.manualCapValue;
+        el.setEndMarginSwitch.checked = Boolean(settings.endChargeMargin);
         el.setTargetHome.value = settings.targetSocHome;
         el.setTargetWork.value = settings.targetSocWork;
         el.setTargetCity.value = settings.targetSocCity;
@@ -4220,23 +4252,10 @@
         recalculate(false);
       });
 
-      [
-        [el.setTargetHome, 'targetSocHome', 'home'],
-        [el.setTargetWork, 'targetSocWork', 'work'],
-        [el.setTargetCity, 'targetSocCity', 'city'],
-        [el.setTargetHighway, 'targetSocHighway', 'highway']
-      ].forEach(([input, key, locKey]) => {
-        input.addEventListener('input', () => {
-          const val = parseInt(input.value, 10);
-          if (!Number.isNaN(val) && val >= 10 && val <= 100) {
-            settings[key] = val;
-            saveSettings();
-            if (state.location === locKey) {
-              state.endSoc = Math.max(state.startSoc + 1, val);
-              recalculate(false);
-            }
-          }
-        });
+      el.setEndMarginSwitch.addEventListener('change', () => {
+        settings.endChargeMargin = el.setEndMarginSwitch.checked;
+        saveSettings();
+        recalculate(true);
       });
 
       [
