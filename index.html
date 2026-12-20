@@ -717,77 +717,94 @@
     }
 
     /* ==========================================================================
-       BLOC 5A & 5B : CHARGEUR & SAISON
+       BLOC 5A & 5B : CHARGEUR & TEMPÉRATURE EXTÉRIEURE (HORS LIGNE)
        ========================================================================== */
-    .segmented {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .temp-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .temp-auto-pill {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-height: 24px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 180, 240, 0.36);
+      background: rgba(0, 180, 240, 0.14);
+      color: var(--blue);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.14s var(--spring), background-color 0.18s ease;
+    }
+
+    .temp-auto-pill.visible {
+      display: inline-flex;
+    }
+
+    .temp-auto-pill:active {
+      transform: scale(0.93);
+      background: rgba(0, 180, 240, 0.24);
+    }
+
+    .temp-stepper-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       background-color: var(--bg-control);
-      padding: 3px;
-      border-radius: 13px;
+      padding: 4px;
+      border-radius: 14px;
       border: 1px solid var(--border-subtle);
     }
 
-    .seg-indicator {
-      position: absolute;
-      top: 3px;
-      bottom: 3px;
-      left: 3px;
-      width: calc((100% - 6px) / 3);
+    .temp-step-btn {
+      width: 52px;
+      height: 42px;
       border-radius: 10px;
-      background: linear-gradient(180deg, #323746 0%, #272B36 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      pointer-events: none;
-      z-index: 1;
-      transition: transform 0.32s var(--spring);
-      will-change: transform;
-    }
-
-    .seg-btn {
-      position: relative;
-      z-index: 2;
-      min-height: 44px;
-      padding: 5px 4px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--text-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: linear-gradient(180deg, #2B303D 0%, #222630 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
       font-family: var(--font-sans);
-      display: flex;
-      flex-direction: column;
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 1px;
       cursor: pointer;
-      transition: color 0.2s ease, transform 0.14s var(--spring);
+      flex-shrink: 0;
+      transition: transform 0.14s var(--spring), opacity 0.18s ease;
     }
 
-    .seg-btn:active {
-      transform: scale(0.96);
+    .temp-step-btn:active:not(:disabled) {
+      transform: scale(0.93);
     }
 
-    .seg-btn.active {
+    .temp-step-btn:disabled {
+      opacity: 0.32;
+      cursor: default;
+    }
+
+    .temp-readout {
+      flex: 1;
+      text-align: center;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       color: #FFFFFF;
-    }
-
-    .seg-label {
-      font-size: 12.5px;
-      font-weight: 700;
-      line-height: 1.15;
-    }
-
-    .seg-temp {
-      font-size: 10px;
-      font-weight: 500;
-      color: var(--text-tertiary);
       line-height: 1.1;
-      transition: color 0.2s ease;
-    }
-
-    .seg-btn.active .seg-temp {
-      color: rgba(245, 245, 247, 0.72);
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .switch-row {
@@ -874,18 +891,22 @@
       gap: 8px;
     }
 
+    .card-chargeur .section-meta {
+      white-space: nowrap;
+    }
+
     .power-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 6px;
+      flex-wrap: nowrap;
     }
 
     .power-title-wrap {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       min-width: 0;
     }
 
@@ -913,6 +934,7 @@
     .power-title {
       font-size: 13.5px;
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .power-val-accent {
@@ -1454,6 +1476,65 @@
       transform: translate(-50%, 0);
     }
 
+    /* Indicateur discret Pull-to-Refresh (Web App iOS) */
+    .ptr-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 160;
+      display: flex;
+      justify-content: center;
+      padding-top: calc(env(safe-area-inset-top) + 8px);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-120%);
+      transition: transform 0.26s var(--spring), opacity 0.2s ease;
+      will-change: transform, opacity;
+    }
+
+    .ptr-bar.pulling {
+      transition: none;
+    }
+
+    .ptr-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(24, 27, 35, 0.92);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .ptr-icon {
+      flex-shrink: 0;
+      color: var(--blue);
+      transition: transform 0.2s var(--spring);
+    }
+
+    .ptr-bar.ptr-ready .ptr-icon {
+      transform: rotate(180deg);
+      color: var(--pink);
+    }
+
+    .ptr-bar.ptr-refreshing .ptr-icon {
+      color: var(--blue);
+      animation: ptrSpin 0.85s linear infinite;
+    }
+
+    @keyframes ptrSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
     /* ==========================================================================
        ADAPTATION GRAND ÉCRAN — RENAULT SCÉNIC E-TECH 12" PORTRAIT (OPENR LINK)
        Zéro scroll vertical, Héro 2 zones côte à côte, Grille 2 colonnes :
@@ -1751,17 +1832,21 @@
         font-size: 12px;
       }
 
-      /* Saison */
-      .seg-btn {
-        min-height: 48px;
-      }
-
-      .seg-label {
-        font-size: 14.5px;
-      }
-
-      .seg-temp {
+      /* Température */
+      .temp-auto-pill {
         font-size: 11.5px;
+        min-height: 26px;
+        padding: 3px 10px;
+      }
+
+      .temp-step-btn {
+        width: 58px;
+        height: 44px;
+        font-size: 24px;
+      }
+
+      .temp-readout {
+        font-size: 24px;
       }
 
       /* Bilan (colonne droite bas = hauteur Chargeur + Saison) */
@@ -1804,8 +1889,7 @@
       }
     }
 
-    /* Palier natif écran 12" OpenR Link Chrome à 100 % de zoom (~1250 px CSS) :
-       remplit 100 % largeur & hauteur avec échelle conduite sans zoom manuel */
+    /* Palier natif écran 12" OpenR Link Chrome à 100 % de zoom (~1250 px CSS) */
     @media (min-width: 1024px) and (min-height: 860px) {
       .hero-wrapper {
         padding: 12px 22px;
@@ -2031,16 +2115,21 @@
         font-size: 14.5px;
       }
 
-      .seg-btn {
-        min-height: 58px;
+      .temp-auto-pill {
+        font-size: 13px;
+        min-height: 30px;
+        padding: 4px 12px;
       }
 
-      .seg-label {
-        font-size: 18px;
+      .temp-step-btn {
+        width: 68px;
+        height: 52px;
+        font-size: 28px;
+        border-radius: 13px;
       }
 
-      .seg-temp {
-        font-size: 13.5px;
+      .temp-readout {
+        font-size: 29px;
       }
 
       .summary-sub-label {
@@ -2107,8 +2196,12 @@
         height: 50px;
       }
 
-      .seg-btn {
-        min-height: 50px;
+      .temp-step-btn {
+        height: 46px;
+      }
+
+      .temp-readout {
+        font-size: 25px;
       }
 
       .metrics-box {
@@ -2175,8 +2268,14 @@
         height: 38px;
       }
 
-      .seg-btn {
-        min-height: 40px;
+      .temp-step-btn {
+        width: 48px;
+        height: 36px;
+        font-size: 20px;
+      }
+
+      .temp-readout {
+        font-size: 20px;
       }
 
       .switch-row {
@@ -2195,6 +2294,17 @@
   </style>
 </head>
 <body>
+  <!-- Indicateur Pull-to-Refresh (Web App iOS plein écran) -->
+  <div id="ptrBar" class="ptr-bar" aria-hidden="true">
+    <div class="ptr-pill">
+      <svg id="ptrIcon" class="ptr-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <polyline points="19 12 12 19 5 12"></polyline>
+      </svg>
+      <span id="ptrText">Tirer pour actualiser</span>
+    </div>
+  </div>
+
   <div class="app-shell">
 
     <!-- ======================================================================
@@ -2237,12 +2347,12 @@
       <div class="hero-stats">
         <div class="hero-range-grid tabular">
           <div class="hero-range-col">
-            <div class="hero-range-val"><span id="heroRangeMixte">302</span><span class="hero-range-unit">km</span></div>
+            <div class="hero-range-val"><span id="heroRangeMixte">293</span><span class="hero-range-unit">km</span></div>
             <span class="hero-range-sub">Mixte</span>
           </div>
           <div class="hero-range-divider" aria-hidden="true"></div>
           <div class="hero-range-col">
-            <div class="hero-range-val"><span id="heroRangeFast">221</span><span class="hero-range-unit">km</span></div>
+            <div class="hero-range-val"><span id="heroRangeFast">214</span><span class="hero-range-unit">km</span></div>
             <span class="hero-range-sub">Rapide</span>
           </div>
         </div>
@@ -2268,7 +2378,7 @@
           <button type="button" class="loc-tile active" data-loc="work">
             <svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
             <span class="loc-name">Travail</span>
-            <span class="loc-sub tabular">7,4 kW · 0€</span>
+            <span class="loc-sub tabular">7,4 kW</span>
           </button>
           <button type="button" class="loc-tile" data-loc="city">
             <svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="10" height="18" rx="1.5"/><path d="M14 8h4a2 2 0 0 1 2 2v11H14"/><line x1="8" y1="7" x2="10" y2="7"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/></svg>
@@ -2376,7 +2486,7 @@
               </button>
             </div>
             <button type="button" id="durationTrigger" class="duration-trigger tabular" aria-label="Modifier la durée">
-              <span id="durationDisplay">04h40</span>
+              <span id="durationDisplay">05h19</span>
             </button>
           </div>
 
@@ -2403,7 +2513,7 @@
       <section class="card card-chargeur">
         <div class="card-header">
           <h2 class="section-title">Chargeur</h2>
-          <span id="powerAvgHint" class="section-meta tabular">Type 2 AC (max 22 kW)</span>
+          <span id="powerAvgHint" class="section-meta tabular">Type 2 · AC mono · 32 A (box)</span>
         </div>
 
         <div class="power-section">
@@ -2417,9 +2527,9 @@
           <div class="power-controls-row">
             <div id="powerSlider" class="single-slider-wrap" role="slider" tabindex="0" aria-label="Puissance de charge">
               <div class="single-track" id="powerTrack">
-                <div id="powerFill" class="single-fill" style="width: 13.33%;"></div>
+                <div id="powerFill" class="single-fill" style="width: 12.5%;"></div>
               </div>
-              <div id="powerThumb" class="single-thumb" style="left: 13.33%;"></div>
+              <div id="powerThumb" class="single-thumb" style="left: 12.5%;"></div>
             </div>
             <button type="button" id="powerMinusBtn" class="step-btn" aria-label="Cran de puissance précédent">−</button>
             <button type="button" id="powerPlusBtn" class="step-btn" aria-label="Cran de puissance suivant">+</button>
@@ -2440,28 +2550,23 @@
       </section>
 
       <!-- ====================================================================
-           BLOC 5B : SAISON (SÉLECTEUR COULISSANT iOS + REPÈRES TEMPÉRATURE)
+           BLOC 5B : TEMPÉRATURE EXTÉRIEURE (HORS LIGNE, −10 À +34 °C, PAS DE 2 °C)
            ==================================================================== -->
       <section class="card card-saison">
         <div class="card-header">
-          <h2 class="section-title">Saison</h2>
-          <span id="seasonConsoTag" class="section-meta tabular">17,2 / 23,5 kWh/100</span>
+          <div class="temp-header-left">
+            <h2 class="section-title">Température</h2>
+            <button type="button" id="tempAutoBtn" class="temp-auto-pill" aria-label="Revenir à la température automatique du mois">↺ Auto</button>
+          </div>
+          <span id="tempConsoTag" class="section-meta tabular">17,6 / 24,1 kWh/100</span>
         </div>
 
-        <div class="segmented" id="seasonControl" role="tablist" aria-label="Saison">
-          <div id="seasonIndicator" class="seg-indicator" aria-hidden="true"></div>
-          <button type="button" class="seg-btn" role="tab" data-season="summer">
-            <span class="seg-label">Été</span>
-            <span class="seg-temp tabular">&gt; 20 °C</span>
-          </button>
-          <button type="button" class="seg-btn" role="tab" data-season="mid">
-            <span class="seg-label">Mi-Saison</span>
-            <span class="seg-temp tabular">10–20 °C</span>
-          </button>
-          <button type="button" class="seg-btn" role="tab" data-season="winter">
-            <span class="seg-label">Hiver</span>
-            <span class="seg-temp tabular">&lt; 10 °C</span>
-          </button>
+        <div class="temp-stepper-bar" role="group" aria-label="Température extérieure">
+          <button type="button" id="tempMinusBtn" class="temp-step-btn" aria-label="Diminuer la température de 2 °C">−</button>
+          <div class="temp-readout tabular" aria-live="polite">
+            <span id="tempValueText">8 °C</span>
+          </div>
+          <button type="button" id="tempPlusBtn" class="temp-step-btn" aria-label="Augmenter la température de 2 °C">+</button>
         </div>
       </section>
 
@@ -2479,7 +2584,7 @@
             <div class="metrics-box cols-3 tabular">
               <div class="metric-item">
                 <span class="metric-label">Utile</span>
-                <span id="bilUsefulKwh" class="metric-val">34,6 kWh</span>
+                <span id="bilUsefulKwh" class="metric-val">34,3 kWh</span>
               </div>
               <div class="metric-item">
                 <span id="bilLossLabel" class="metric-label">Pertes (10 %)</span>
@@ -2488,7 +2593,7 @@
               </div>
               <div class="metric-item">
                 <span class="metric-label">Total</span>
-                <span id="bilDrawnKwh" class="metric-val">38,4 kWh</span>
+                <span id="bilDrawnKwh" class="metric-val">38,1 kWh</span>
               </div>
             </div>
           </div>
@@ -2498,13 +2603,13 @@
             <div class="metrics-box cols-2 tabular">
               <div class="metric-item">
                 <span class="metric-label">Mixte</span>
-                <span id="bilKmCity" class="metric-val text-blue">+201 km</span>
-                <span id="bilKmCitySub" class="metric-sub">17,2 kWh/100 km</span>
+                <span id="bilKmCity" class="metric-val text-blue">+195 km</span>
+                <span id="bilKmCitySub" class="metric-sub">17,6 kWh/100 km</span>
               </div>
               <div class="metric-item">
                 <span class="metric-label">Autoroute</span>
-                <span id="bilKmHighway" class="metric-val text-blue">+147 km</span>
-                <span id="bilKmHighwaySub" class="metric-sub">23,5 kWh/100 km</span>
+                <span id="bilKmHighway" class="metric-val text-blue">+142 km</span>
+                <span id="bilKmHighwaySub" class="metric-sub">24,1 kWh/100 km</span>
               </div>
             </div>
           </div>
@@ -2540,7 +2645,7 @@
             <span class="dur-box-label">Heures</span>
             <div class="dur-stepper">
               <button type="button" id="durHourMinus" class="step-btn" aria-label="Moins 1 heure">−</button>
-              <span id="durHourVal" class="dur-num">4</span>
+              <span id="durHourVal" class="dur-num">5</span>
               <button type="button" id="durHourPlus" class="step-btn" aria-label="Plus 1 heure">+</button>
             </div>
           </div>
@@ -2548,7 +2653,7 @@
             <span class="dur-box-label">Minutes</span>
             <div class="dur-stepper">
               <button type="button" id="durMinMinus" class="step-btn" aria-label="Moins 5 minutes">−</button>
-              <span id="durMinVal" class="dur-num">40</span>
+              <span id="durMinVal" class="dur-num">20</span>
               <button type="button" id="durMinPlus" class="step-btn" aria-label="Plus 5 minutes">+</button>
             </div>
           </div>
@@ -2569,12 +2674,12 @@
       </div>
       <div class="sheet-body">
         <div>
-          <div class="section-title" style="margin:0 0 8px 4px;">Véhicule & Batterie</div>
+          <div class="section-title" style="margin:0 0 8px 4px;">Véhicule &amp; Batterie</div>
           <div class="settings-group">
             <div class="settings-row">
               <div class="settings-label">
                 <span>Mise en circulation</span>
-                <span id="setSohSummary" class="settings-sub tabular">SOH auto : 99,4 %</span>
+                <span id="setSohSummary" class="settings-sub tabular">SOH auto : 98,6 %</span>
               </div>
               <input type="month" id="setRegDate" class="settings-input tabular">
             </div>
@@ -2732,25 +2837,21 @@
         endChargeMargin: true
       };
 
-      /* Consommations calibrées sur vos relevés réels Scénic E-Tech 87 kWh (base Juin 2026 ≈ 85,8 kWh)
-         Mixte : conduite souple (~409 km à 82 % et ~389 km à 78 % en hiver)
-         Autoroute : 130 km/h régulateur */
-      const SEASONS = {
-        summer: { label: 'Été',       index: 0, tempRange: '> 20 °C',  city: 14.2, highway: 20.8, unprecondFactor: 1.00, unprecondLossPct: 0 },
-        mid:    { label: 'Mi-Saison', index: 1, tempRange: '10–20 °C', city: 15.2, highway: 22.0, unprecondFactor: 0.92, unprecondLossPct: 8 },
-        winter: { label: 'Hiver',     index: 2, tempRange: '< 10 °C',  city: 17.2, highway: 23.8, unprecondFactor: 0.80, unprecondLossPct: 20 }
-      };
+      /* Normales de température max en journée en Île-de-France / Trappes (index 0 = Janv. à 11 = Déc., 100 % hors ligne) */
+      const DEFAULT_TEMP_BY_MONTH = [7, 8, 12, 15, 19, 22, 25, 25, 21, 16, 11, 8];
+      const TEMP_MIN = -10;
+      const TEMP_MAX = 34;
 
       /* 17 crans exacts de puissance de borne (kW) — chargeur embarqué AC 22 kW */
       const POWER_STEPS = [2.3, 3.7, 7.4, 11, 18, 22, 50, 80, 90, 100, 120, 150, 180, 200, 250, 300, 350];
-      const POWER_LABEL_INDICES = [0, 2, 5, 6, 9, 11, 14, 16];
+      const POWER_LABEL_INDICES = [0, 2, 4, 5, 6, 9, 11, 14, 16];
 
-      /* 4 lieux de recharge rapides */
+      /* 4 lieux de recharge rapides (Ville par défaut sur 18 kW -> index 4) */
       const LOCATIONS = {
-        home:    { name: 'Domicile',  defaultStepIdx: 1,  targetKey: 'targetSocHome' },
-        work:    { name: 'Travail',   defaultStepIdx: 2,  targetKey: 'targetSocWork' },
-        city:    { name: 'Ville',     defaultStepIdx: 5,  targetKey: 'targetSocCity' },
-        highway: { name: 'Autoroute', defaultStepIdx: 11, targetKey: 'targetSocHighway' }
+        home:    { name: 'Domicile',  defaultPower: 3.7, defaultStepIdx: 1,  targetKey: 'targetSocHome' },
+        work:    { name: 'Travail',   defaultPower: 7.4, defaultStepIdx: 2,  targetKey: 'targetSocWork' },
+        city:    { name: 'Ville',     defaultPower: 18,  defaultStepIdx: 4,  targetKey: 'targetSocCity' },
+        highway: { name: 'Autoroute', defaultPower: 150, defaultStepIdx: 11, targetKey: 'targetSocHighway' }
       };
 
       /* 4 pictogrammes de prises distincts (Type E, Renforcée Green'Up, Type 2 AC, Combo CCS DC) */
@@ -2811,18 +2912,6 @@
       let settings = loadSettings();
       let toastTimer = null;
 
-      /* Détection saisonnière basée sur les températures moyennes récentes en journée (8h-18h)
-         sur l'axe Paris-Lyon :
-         - Été (> 20 °C)      : Juin, Juillet, Août, Septembre
-         - Mi-Saison (10-20°) : Mars, Avril, Mai, Octobre
-         - Hiver (< 10 °C)    : Novembre, Décembre, Janvier, Février */
-      function detectSeason() {
-        const m = new Date().getMonth() + 1;
-        if (m >= 6 && m <= 9) return 'summer';
-        if (m === 11 || m === 12 || m <= 2) return 'winter';
-        return 'mid';
-      }
-
       function getRoundedNowMins() {
         const d = new Date();
         return (Math.round((d.getHours() * 60 + d.getMinutes()) / 15) * 15) % 1440;
@@ -2834,16 +2923,67 @@
         return sanitizeTargetSoc(settings[loc.targetKey], locKey === 'highway' ? 80 : 60);
       }
 
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      /** Retourne la température de journée par défaut du mois donné (ou du mois courant). */
+      function getDefaultMonthTemp(monthIdx) {
+        const idx = typeof monthIdx === 'number' ? monthIdx : new Date().getMonth();
+        const val = DEFAULT_TEMP_BY_MONTH[idx];
+        return typeof val === 'number' ? val : 8;
+      }
+
+      /**
+       * Formule continue température extérieure -> consommation (arrondie à 1 décimale).
+       * Calibrée sur l'échelle de journée : 8 °C ≈ 17,6 / 24,1 et >= 25 °C = 14,5 / 20,8 kWh/100.
+       */
+      function calcConsoForTemp(tempC) {
+        const delta = Math.max(0, 25 - tempC);
+        const city = clamp(14.5 + delta * 0.185, 14.5, 21.0);
+        const highway = clamp(20.8 + delta * 0.195, 20.8, 27.6);
+        return {
+          city: Math.round(city * 10) / 10,
+          highway: Math.round(highway * 10) / 10
+        };
+      }
+
+      /**
+       * Tranches de ralentissement DC sans préconditionnement batterie selon la température :
+       * >= 20 °C : 0 % | 15–19 °C : -5 % | 10–14 °C : -10 % | 5–9 °C : -18 % | 0–4 °C : -25 % | < 0 °C : -32 %
+       */
+      function getDcThermalPenalty(tempC) {
+        if (tempC >= 20) return { lossPct: 0,  factor: 1.00, needed: false };
+        if (tempC >= 15) return { lossPct: 5,  factor: 0.95, needed: true };
+        if (tempC >= 10) return { lossPct: 10, factor: 0.90, needed: true };
+        if (tempC >= 5)  return { lossPct: 18, factor: 0.82, needed: true };
+        if (tempC >= 0)  return { lossPct: 25, factor: 0.75, needed: true };
+        return                  { lossPct: 32, factor: 0.68, needed: true };
+      }
+
+      /** Pas de 2 °C dans [-10, +34] en recalant un départ impair sur le multiple de 2 le plus proche. */
+      function stepTemperature(currentTemp, direction) {
+        const isOdd = Math.abs(currentTemp) % 2 !== 0;
+        const next = direction > 0
+          ? (isOdd ? currentTemp + 1 : currentTemp + 2)
+          : (isOdd ? currentTemp - 1 : currentTemp - 2);
+        return clamp(next, TEMP_MIN, TEMP_MAX);
+      }
+
+      const initialMonthIdx = new Date().getMonth();
+
       const state = {
         location: 'work',
         powerIdx: 2, // 7,4 kW
-        season: detectSeason(),
+        autoMonthIdx: initialMonthIdx,
+        tempAuto: true,
+        tempC: getDefaultMonthTemp(initialMonthIdx),
         preconditioned: true,
         startSoc: 20,
         endSoc: getTargetSocForLocation('work'),
         startMinutes: getRoundedNowMins(),
         endMinutes: 18 * 60,
-        durationMinutes: 280,
+        durationMinutes: 319,
         targetVar: 'startTime'
       };
 
@@ -2900,9 +3040,15 @@
         precondSwitch: document.getElementById('precondSwitch'),
         precondHint: document.getElementById('precondHint'),
 
-        seasonConsoTag: document.getElementById('seasonConsoTag'),
-        seasonControl: document.getElementById('seasonControl'),
-        seasonIndicator: document.getElementById('seasonIndicator'),
+        tempConsoTag: document.getElementById('tempConsoTag'),
+        tempAutoBtn: document.getElementById('tempAutoBtn'),
+        tempMinusBtn: document.getElementById('tempMinusBtn'),
+        tempPlusBtn: document.getElementById('tempPlusBtn'),
+        tempValueText: document.getElementById('tempValueText'),
+
+        ptrBar: document.getElementById('ptrBar'),
+        ptrIcon: document.getElementById('ptrIcon'),
+        ptrText: document.getElementById('ptrText'),
 
         bilUsefulKwh: document.getElementById('bilUsefulKwh'),
         bilLossLabel: document.getElementById('bilLossLabel'),
@@ -2997,8 +3143,8 @@
       function formatRegDateLabel(ym) {
         if (!ym || !ym.includes('-')) return 'Juin 2026';
         const parts = ym.split('-');
-        const year = parseInt(parts[0], 10);
-        const monthIdx = parseInt(parts[1], 10) - 1;
+        const year = parseInt(parts[0], 10) || 2026;
+        const monthIdx = (parseInt(parts[1], 10) || 6) - 1;
         const mName = MONTHS_FR[monthIdx] || 'Juin';
         return `${mName} ${year}`;
       }
@@ -3057,49 +3203,82 @@
 
       /**
        * Déduit le profil électrique exact à partir du cran de puissance sélectionné.
-       * - 2,3 kW : Prise domestique Type E (rendement 84 %)
-       * - 3,7 kW : Prise renforcée Green'Up (rendement 87 %)
-       * - 7,4 / 11 / 18 / 22 kW : Type 2 AC, chargeur embarqué Scénic 22 kW (rendement 90 %)
+       * - 2,3 kW : Prise domestique Type E · AC mono · 8 A (rendement 84 %)
+       * - 3,7 kW : Prise renforcée Type E renforcé · AC mono · 16 A (aimant) (rendement 87 %)
+       * - 7,4 / 11 / 18 / 22 kW : Type 2 AC, chargeur embarqué Scénic 22 kW débloqué (rendement 90 %)
        * - 50 à 350 kW : Combo CCS DC, pic plafonné à 150 kW côté Scénic (rendement 92 %)
        */
       function getPowerProfile() {
         const borneKw = POWER_STEPS[state.powerIdx];
         if (borneKw <= 2.3) {
-          return { borneKw, type: 'ac', plug: 'domestic', eff: 0.84, vehicleMaxKw: 2.3, capped: false, shortHint: 'Prise domestique Type E' };
+          return {
+            borneKw,
+            type: 'ac',
+            plug: 'domestic',
+            eff: 0.84,
+            vehicleMaxKw: 2.3,
+            capped: false,
+            shortHint: 'Type E · AC mono · 8 A'
+          };
         }
         if (borneKw <= 3.7) {
-          return { borneKw, type: 'ac', plug: 'reinforced', eff: 0.87, vehicleMaxKw: 3.7, capped: false, shortHint: 'Prise renforcée 16 A' };
+          return {
+            borneKw,
+            type: 'ac',
+            plug: 'reinforced',
+            eff: 0.87,
+            vehicleMaxKw: 3.7,
+            capped: false,
+            shortHint: 'Type E renforcé · AC mono · 16 A (aimant)'
+          };
         }
         if (borneKw <= 22) {
+          let shortHint = 'Type 2 · AC mono · 32 A (box)';
+          if (borneKw === 11) {
+            shortHint = 'Type 2 · AC tri · 16 A';
+          } else if (borneKw === 18) {
+            shortHint = 'Type 2 · AC tri · 26 A';
+          } else if (borneKw === 22) {
+            shortHint = 'Type 2 · AC tri · 32 A';
+          }
           return {
             borneKw,
             type: 'ac',
             plug: 'type2',
             eff: 0.90,
-            vehicleMaxKw: Math.min(22, borneKw),
+            vehicleMaxKw: 22,
             capped: false,
-            shortHint: 'Type 2 AC (max 22 kW)'
+            shortHint
           };
         }
         const capped = borneKw > 150;
-        return { borneKw, type: 'dc', plug: 'ccs', eff: 0.92, vehicleMaxKw: Math.min(150, borneKw), capped, shortHint: 'Combo CCS DC' };
+        return {
+          borneKw,
+          type: 'dc',
+          plug: 'ccs',
+          eff: 0.92,
+          vehicleMaxKw: Math.min(150, borneKw),
+          capped,
+          shortHint: 'CCS · DC'
+        };
       }
 
       /**
        * Puissance nette instantanée (kW) réellement stockée dans la batterie au pourcentage `soc`.
-       * - En AC : puissance borne × rendement chargeur (84 à 90 %), avec ralentissement
-       *   progressif d'équilibrage en fin de charge (> 90 % en triphasé, > 95 % en monophasé).
+       * - En AC : min(puissance borne, capacité chargeur véhicule) × rendement (84 à 90 %),
+       *   avec ralentissement d'équilibrage en haut de batterie (> 90 % triphasé, > 95 % monophasé).
        * - En DC : courbe Scénic E-Tech 87 kWh (150 → 55 kW jusqu'à 80 %, puis 38 kW),
-       *   plafonnée par la borne et ajustée par la pénalité thermique si non préconditionnée.
+       *   limitée par la borne et ajustée par la pénalité thermique si non préconditionnée.
        */
       function getInstantPowerKw(soc, profile) {
         if (profile.type === 'ac') {
-          const netKw = Math.max(0.5, profile.vehicleMaxKw * profile.eff);
-          if (profile.vehicleMaxKw >= 11 && soc > 90) {
+          const acDrawnKw = Math.min(profile.borneKw, profile.vehicleMaxKw);
+          const netKw = Math.max(0.5, acDrawnKw * profile.eff);
+          if (acDrawnKw >= 11 && soc > 90) {
             const taper = 1 - ((soc - 90) / 10) * 0.55;
             return Math.max(2.5, netKw * taper);
           }
-          if (profile.vehicleMaxKw < 11 && soc > 95) {
+          if (acDrawnKw < 11 && soc > 95) {
             const taper = 1 - ((soc - 95) / 5) * 0.40;
             return Math.max(1.0, netKw * taper);
           }
@@ -3117,8 +3296,8 @@
         } else {
           carCurveKw = 38;
         }
-        const seasonObj = SEASONS[state.season];
-        const thermalFactor = state.preconditioned ? 1.0 : seasonObj.unprecondFactor;
+        const thermal = getDcThermalPenalty(state.tempC);
+        const thermalFactor = state.preconditioned ? 1.0 : thermal.factor;
         const limitedKw = Math.min(profile.borneKw, carCurveKw * thermalFactor);
         return Math.max(5, limitedKw);
       }
@@ -3305,7 +3484,8 @@
         const soh = computeSoh();
         const usableCap = soh.usableCap;
         const profile = getPowerProfile();
-        const seasonObj = SEASONS[state.season];
+        const conso = calcConsoForTemp(state.tempC);
+        const thermal = getDcThermalPenalty(state.tempC);
         let isPrevDay = false;
         let isNextDay = false;
         let noticeText = '';
@@ -3354,13 +3534,13 @@
         const usefulKwh = usableCap * (deltaSoc / 100);
         const drawnKwh = usefulKwh / profile.eff;
         const lossKwh = drawnKwh - usefulKwh;
-        const kmCity = Math.round((usefulKwh / seasonObj.city) * 100);
-        const kmHighway = Math.round((usefulKwh / seasonObj.highway) * 100);
+        const kmCity = Math.round((usefulKwh / conso.city) * 100);
+        const kmHighway = Math.round((usefulKwh / conso.highway) * 100);
 
         // Autonomie totale estimée au pourcentage cible (SOH inclus)
         const totalEnergyAtEnd = usableCap * (state.endSoc / 100);
-        const totalKmMixte = Math.round((totalEnergyAtEnd / seasonObj.city) * 100);
-        const totalKmFast = Math.round((totalEnergyAtEnd / seasonObj.highway) * 100);
+        const totalKmMixte = Math.round((totalEnergyAtEnd / conso.city) * 100);
+        const totalKmFast = Math.round((totalEnergyAtEnd / conso.highway) * 100);
 
         // BLOC 1 : HÉRO
         const sohTag = soh.isManual ? 'Manuel' : `SOH ${fmtNum(soh.effSoh, 1)} % (${formatRegDateLabel(settings.regDate)})`;
@@ -3403,52 +3583,48 @@
         el.plugIconBox.innerHTML = PLUG_ICONS[profile.plug];
         el.plugIconBox.classList.toggle('is-dc', isDc);
 
-        const canPrecond = isDc && state.season !== 'summer';
+        const canPrecond = isDc && thermal.needed;
         el.precondRow.classList.toggle('is-disabled', !canPrecond);
         el.precondSwitch.disabled = !canPrecond;
         el.precondHint.classList.remove('text-amber');
 
         if (isDc) {
-          el.powerLabelPrefix.textContent = 'Pic DC borne';
+          el.powerLabelPrefix.textContent = 'Puissance pic';
           el.powerValueText.textContent = `${fmtPower(profile.borneKw)} kW`;
           const actualHours = calcDurationHours(state.startSoc, state.endSoc, usableCap, profile);
           const avgKw = actualHours > 0 ? usefulKwh / actualHours : profile.vehicleMaxKw;
-          el.powerAvgHint.textContent = `Moy. ${fmtNum(avgKw, 0)} kW`;
+          el.powerAvgHint.textContent = `CCS · DC · Moy. ${fmtNum(avgKw, 0)} kW`;
 
           if (profile.capped) {
-            el.powerCapPill.textContent = 'Plafonné 150 kW véhicule';
+            el.powerCapPill.textContent = 'Plafond : 150 kW';
             el.powerCapPill.classList.add('visible', 'is-dc');
           } else {
             el.powerCapPill.classList.remove('visible', 'is-dc');
           }
 
-          if (state.season === 'summer') {
-            el.precondHint.textContent = 'Inutile en été (> 20 °C)';
+          if (!thermal.needed) {
+            el.precondHint.textContent = 'Inutile ≥ 20 °C';
           } else if (!state.preconditioned) {
-            el.precondHint.textContent = `Désactivé • −${seasonObj.unprecondLossPct} % de puissance DC (${seasonObj.label.toLowerCase()})`;
+            el.precondHint.textContent = `Désactivé • −${thermal.lossPct} % de puissance DC (${state.tempC} °C)`;
             el.precondHint.classList.add('text-amber');
           } else {
-            el.precondHint.textContent = `Actif • Puissance DC optimale (${seasonObj.tempRange})`;
+            el.precondHint.textContent = `Actif • Puissance DC optimale (${state.tempC} °C)`;
           }
         } else {
           el.powerLabelPrefix.textContent = 'Puissance réelle';
           el.powerValueText.textContent = `${fmtPower(profile.borneKw)} kW`;
           el.powerAvgHint.textContent = profile.shortHint;
-
-          if (profile.capped) {
-            el.powerCapPill.textContent = 'Plafonné 22 kW véhicule';
-            el.powerCapPill.classList.add('visible');
-            el.powerCapPill.classList.remove('is-dc');
-          } else {
-            el.powerCapPill.classList.remove('visible', 'is-dc');
-          }
-
+          el.powerCapPill.classList.remove('visible', 'is-dc');
           el.precondHint.textContent = 'Uniquement en charge rapide DC';
         }
         updatePowerSliderVisual();
 
-        // BLOC 5B : SAISON
-        el.seasonConsoTag.textContent = `${fmtNum(seasonObj.city, 1)} / ${fmtNum(seasonObj.highway, 1)} kWh/100`;
+        // BLOC 5B : TEMPÉRATURE EXTÉRIEURE
+        el.tempValueText.textContent = `${state.tempC} °C`;
+        el.tempConsoTag.textContent = `${fmtNum(conso.city, 1)} / ${fmtNum(conso.highway, 1)} kWh/100`;
+        el.tempAutoBtn.classList.toggle('visible', !state.tempAuto);
+        el.tempMinusBtn.disabled = state.tempC <= TEMP_MIN;
+        el.tempPlusBtn.disabled = state.tempC >= TEMP_MAX;
 
         // BLOC 6 : BILAN
         el.bilUsefulKwh.textContent = `${fmtNum(usefulKwh, 1)} kWh`;
@@ -3456,9 +3632,9 @@
         el.bilLossKwh.textContent = `${fmtNum(lossKwh, 1)} kWh`;
         el.bilDrawnKwh.textContent = `${fmtNum(drawnKwh, 1)} kWh`;
         el.bilKmCity.textContent = `+${kmCity} km`;
-        el.bilKmCitySub.textContent = `${fmtNum(seasonObj.city, 1)} kWh/100 km`;
+        el.bilKmCitySub.textContent = `${fmtNum(conso.city, 1)} kWh/100 km`;
         el.bilKmHighway.textContent = `+${kmHighway} km`;
-        el.bilKmHighwaySub.textContent = `${fmtNum(seasonObj.highway, 1)} kWh/100 km`;
+        el.bilKmHighwaySub.textContent = `${fmtNum(conso.highway, 1)} kWh/100 km`;
         renderCostBlock(state.location, drawnKwh, lossKwh);
 
         if (shouldFlash) {
@@ -3575,7 +3751,7 @@
       }
 
       /* ========================================================================
-         9. SLIDER PUISSANCE À 16 CRANS EXACTS (2,3 → 350 kW)
+         9. SLIDER PUISSANCE À 17 CRANS EXACTS (2,3 → 350 kW)
          ======================================================================== */
       function renderPowerNotches() {
         const maxIdx = POWER_STEPS.length - 1;
@@ -3676,7 +3852,200 @@
       }
 
       /* ========================================================================
-         10. GESTION DE LA PHOTO PNG DU SCÉNIC, EXPORT AUTONOME & FICHIERS PWA
+         10. SÉLECTEUR DE TEMPÉRATURE (− / + / ↺ Auto), RÉVEIL MOIS & PULL-TO-REFRESH
+         ======================================================================== */
+      function setupTempControl() {
+        el.tempMinusBtn.addEventListener('click', () => {
+          const next = stepTemperature(state.tempC, -1);
+          if (next === state.tempC && !state.tempAuto) return;
+          state.tempC = next;
+          state.tempAuto = false;
+          triggerHaptic();
+          recalculate(true);
+        });
+
+        el.tempPlusBtn.addEventListener('click', () => {
+          const next = stepTemperature(state.tempC, 1);
+          if (next === state.tempC && !state.tempAuto) return;
+          state.tempC = next;
+          state.tempAuto = false;
+          triggerHaptic();
+          recalculate(true);
+        });
+
+        el.tempAutoBtn.addEventListener('click', () => {
+          const curMonth = new Date().getMonth();
+          state.autoMonthIdx = curMonth;
+          state.tempC = getDefaultMonthTemp(curMonth);
+          state.tempAuto = true;
+          triggerHaptic();
+          recalculate(true);
+        });
+      }
+
+      /** Met à jour température, consommations et SOH hors-ligne si l'app revient au premier plan sur un nouveau mois. */
+      function setupAutoMonthWatcher() {
+        function checkMonthChange() {
+          const curMonth = new Date().getMonth();
+          if (state.tempAuto && curMonth !== state.autoMonthIdx) {
+            state.autoMonthIdx = curMonth;
+            state.tempC = getDefaultMonthTemp(curMonth);
+            recalculate(false);
+          }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            checkMonthChange();
+          }
+        });
+
+        window.addEventListener('pageshow', checkMonthChange);
+      }
+
+      /** Geste "tirer vers le bas pour actualiser" dédié aux Web Apps plein écran iOS. */
+      function setupPullToRefresh() {
+        const PULL_THRESHOLD = 62;
+        const MAX_PULL = 88;
+        let tracking = false;
+        let pulling = false;
+        let armed = false;
+        let refreshing = false;
+        let startX = 0;
+        let startY = 0;
+
+        function getScrollTop() {
+          return window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+        }
+
+        function shouldIgnoreTarget(target) {
+          if (!target || !target.closest) return true;
+          if (el.settingsBackdrop.classList.contains('open') || el.durationBackdrop.classList.contains('open')) {
+            return true;
+          }
+          return Boolean(target.closest(
+            'button, input, textarea, select, label, a, [role="slider"], .dual-slider-wrap, .single-slider-wrap, .ios-switch, .sheet-backdrop, .bottom-sheet'
+          ));
+        }
+
+        function resetIndicator() {
+          el.ptrBar.classList.remove('pulling', 'ptr-ready', 'ptr-refreshing');
+          el.ptrBar.style.transform = 'translateY(-120%)';
+          el.ptrBar.style.opacity = '0';
+          el.ptrBar.setAttribute('aria-hidden', 'true');
+          el.ptrText.textContent = 'Tirer pour actualiser';
+        }
+
+        function triggerReloadWithSwUpdate() {
+          refreshing = true;
+          el.ptrBar.classList.remove('pulling', 'ptr-ready');
+          el.ptrBar.classList.add('ptr-refreshing');
+          el.ptrBar.style.transform = 'translateY(8px)';
+          el.ptrBar.style.opacity = '1';
+          el.ptrText.textContent = 'Actualisation...';
+          el.ptrIcon.innerHTML = '<path d="M21 12a9 9 0 1 1-6.22-8.56"></path>';
+
+          let done = false;
+          function doReload() {
+            if (done) return;
+            done = true;
+            window.location.reload();
+          }
+
+          const safetyTimer = setTimeout(doReload, 900);
+
+          if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistration) {
+            navigator.serviceWorker.getRegistration()
+              .then((reg) => {
+                if (reg && typeof reg.update === 'function') {
+                  return reg.update().catch(() => {});
+                }
+              })
+              .catch(() => {})
+              .finally(() => {
+                clearTimeout(safetyTimer);
+                setTimeout(doReload, 250);
+              });
+          } else {
+            clearTimeout(safetyTimer);
+            setTimeout(doReload, 250);
+          }
+        }
+
+        window.addEventListener('touchstart', (e) => {
+          if (refreshing || !e.touches || e.touches.length !== 1) return;
+          if (getScrollTop() > 0) return;
+          if (shouldIgnoreTarget(e.target)) return;
+          tracking = true;
+          pulling = false;
+          armed = false;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+          if (!tracking || refreshing || !e.touches || e.touches.length !== 1) return;
+          if (getScrollTop() > 0) {
+            tracking = false;
+            if (pulling) resetIndicator();
+            pulling = false;
+            return;
+          }
+
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
+
+          if (!pulling) {
+            if (dy <= 8 || Math.abs(dx) > Math.abs(dy)) {
+              if (dy < -8 || Math.abs(dx) > 12) tracking = false;
+              return;
+            }
+            pulling = true;
+            el.ptrBar.classList.add('pulling');
+            el.ptrBar.setAttribute('aria-hidden', 'false');
+          }
+
+          if (dy <= 0) {
+            resetIndicator();
+            pulling = false;
+            return;
+          }
+
+          e.preventDefault();
+          const dist = Math.min(MAX_PULL, (dy - 8) * 0.48);
+          const progress = Math.min(1, dist / PULL_THRESHOLD);
+          el.ptrBar.style.transform = `translateY(${Math.round(dist - 44)}px)`;
+          el.ptrBar.style.opacity = String(progress.toFixed(2));
+
+          const nowArmed = dist >= PULL_THRESHOLD;
+          if (nowArmed !== armed) {
+            armed = nowArmed;
+            el.ptrBar.classList.toggle('ptr-ready', armed);
+            el.ptrText.textContent = armed ? 'Relâcher pour actualiser' : 'Tirer pour actualiser';
+            if (armed) triggerHaptic();
+          }
+        }, { passive: false });
+
+        function endPull() {
+          if (!tracking || refreshing) return;
+          tracking = false;
+          if (pulling && armed) {
+            pulling = false;
+            armed = false;
+            triggerReloadWithSwUpdate();
+          } else {
+            pulling = false;
+            armed = false;
+            resetIndicator();
+          }
+        }
+
+        window.addEventListener('touchend', endPull, { passive: true });
+        window.addEventListener('touchcancel', endPull, { passive: true });
+      }
+
+      /* ========================================================================
+         11. GESTION DE LA PHOTO PNG DU SCÉNIC, EXPORT AUTONOME & FICHIERS PWA
          ======================================================================== */
       let carFallbackIdx = 0;
 
@@ -3799,7 +4168,7 @@
 
       function downloadSwFile() {
         const swCode = [
-          "const CACHE_NAME = 'charge-scenic-v4';",
+          "const CACHE_NAME = 'charge-scenic-v6';",
           "const CORE_ASSETS = ['./', './index.html'];",
           "const OPTIONAL_ASSETS = ['./scenic.png', './recharge.png', './manifest.json'];",
           "",
@@ -3870,7 +4239,7 @@
       }
 
       /* ========================================================================
-         11. SYNCHRONISATION RÉGLAGES (iPHONE ↔ VOITURE)
+         12. SYNCHRONISATION RÉGLAGES (iPHONE ↔ VOITURE)
          ======================================================================== */
       function encodeSettingsCode() {
         const payload = {
@@ -3911,6 +4280,9 @@
         if (obj.m !== undefined) next.manualCapValue = String(obj.m);
         else if (obj.manualCapValue !== undefined) next.manualCapValue = String(obj.manualCapValue);
 
+        if (obj.em !== undefined) next.endChargeMargin = Boolean(obj.em);
+        else if (obj.endChargeMargin !== undefined) next.endChargeMargin = Boolean(obj.endChargeMargin);
+
         const numMap = [
           ['ph', 'priceHome'],
           ['pc', 'priceCity'],
@@ -3933,9 +4305,6 @@
           const v = obj[shortKey] !== undefined ? obj[shortKey] : obj[fullKey];
           if (v !== undefined) next[fullKey] = sanitizeTargetSoc(v, next[fullKey]);
         });
-
-        if (obj.em !== undefined) next.endChargeMargin = Boolean(obj.em);
-        else if (obj.endChargeMargin !== undefined) next.endChargeMargin = Boolean(obj.endChargeMargin);
 
         settings = next;
         saveSettings();
@@ -3975,7 +4344,7 @@
       }
 
       /* ========================================================================
-         12. ÉCOUTEURS D'ÉVÉNEMENTS PRINCIPAUX
+         13. ÉCOUTEURS D'ÉVÉNEMENTS PRINCIPAUX
          ======================================================================== */
       // Lieux de recharge (4 tuiles)
       el.locationGrid.addEventListener('click', (e) => {
@@ -4036,27 +4405,6 @@
           if (diff <= 0) diff += 1440;
           state.durationMinutes = diff;
         }
-        recalculate(true);
-      });
-
-      // Saison (contrôle segmenté coulissant iOS)
-      function updateSeasonButtons() {
-        const sObj = SEASONS[state.season] || SEASONS.winter;
-        el.seasonIndicator.style.transform = `translateX(${sObj.index * 100}%)`;
-        el.seasonControl.querySelectorAll('.seg-btn').forEach((b) => {
-          const active = b.dataset.season === state.season;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-      }
-
-      el.seasonControl.addEventListener('click', (e) => {
-        const btn = e.target.closest('.seg-btn');
-        if (!btn || !SEASONS[btn.dataset.season]) return;
-        if (state.season === btn.dataset.season) return;
-        state.season = btn.dataset.season;
-        triggerHaptic();
-        updateSeasonButtons();
         recalculate(true);
       });
 
@@ -4132,10 +4480,10 @@
       });
 
       /* ========================================================================
-         13. BOTTOM SHEETS : DURÉE & RÉGLAGES
+         14. BOTTOM SHEETS : DURÉE & RÉGLAGES
          ======================================================================== */
-      let draftHours = 4;
-      let draftMins = 40;
+      let draftHours = 5;
+      let draftMins = 20;
 
       function renderDraftDuration() {
         el.durHourVal.textContent = String(draftHours);
@@ -4209,7 +4557,7 @@
         el.setRegDate.value = settings.regDate || '2026-06';
         el.setSohSummary.textContent = `SOH auto : ${fmtNum(soh.autoSoh, 1)} % (${fmtNum(soh.autoCap, 1)} kWh)`;
         el.setManualCapVal.value = settings.manualCapValue === '' ? '' : settings.manualCapValue;
-        el.setEndMarginSwitch.checked = Boolean(settings.endChargeMargin);
+        el.setEndMarginSwitch.checked = settings.endChargeMargin !== false;
         el.setTargetHome.value = settings.targetSocHome;
         el.setTargetWork.value = settings.targetSocWork;
         el.setTargetCity.value = settings.targetSocCity;
@@ -4259,6 +4607,25 @@
       });
 
       [
+        [el.setTargetHome, 'targetSocHome', 'home'],
+        [el.setTargetWork, 'targetSocWork', 'work'],
+        [el.setTargetCity, 'targetSocCity', 'city'],
+        [el.setTargetHighway, 'targetSocHighway', 'highway']
+      ].forEach(([input, key, locKey]) => {
+        input.addEventListener('input', () => {
+          const val = parseInt(input.value, 10);
+          if (!Number.isNaN(val) && val >= 10 && val <= 100) {
+            settings[key] = val;
+            saveSettings();
+            if (state.location === locKey) {
+              state.endSoc = Math.max(state.startSoc + 1, val);
+              recalculate(false);
+            }
+          }
+        });
+      });
+
+      [
         [el.setPriceHome, 'priceHome'],
         [el.setPriceCity, 'priceCity'],
         [el.setPriceTesla, 'priceTesla'],
@@ -4285,14 +4652,16 @@
       });
 
       /* ========================================================================
-         14. INITIALISATION & SERVICE WORKER HORS-LIGNE
+         15. INITIALISATION & SERVICE WORKER HORS-LIGNE
          ======================================================================== */
       window.addEventListener('DOMContentLoaded', () => {
         initCarImage();
         setupDualSlider();
         setupPowerSlider();
+        setupTempControl();
+        setupAutoMonthWatcher();
+        setupPullToRefresh();
         renderPowerNotches();
-        updateSeasonButtons();
         recalculate(false);
       });
 
