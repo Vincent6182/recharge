@@ -3114,7 +3114,8 @@
       }
 
       function fmtEuro(val) {
-        return `${fmtNum(val, 2)} €`;
+        const rounded = Math.round(val);
+        return `${rounded === 0 ? 0 : rounded} €`;
       }
 
       function minsToInput(mins) {
@@ -3411,7 +3412,7 @@
           html = `
             <div class="metric-item">
               <span class="metric-label">Total</span>
-              <span class="metric-val text-green">0,00 €</span>
+              <span class="metric-val text-green">0 €</span>
               <span class="metric-sub">Gratuit au travail</span>
             </div>
             <div class="metric-item">
@@ -3420,7 +3421,7 @@
               <span class="metric-sub">Base ${fmtNum(settings.priceHome, 2)} €/kWh</span>
             </div>
           `;
-          el.bilLossEuro.textContent = `0,00 € (éco ${fmtEuro(lossKwh * settings.priceHome)})`;
+          el.bilLossEuro.textContent = `0 € (éco ${fmtEuro(lossKwh * settings.priceHome)})`;
         } else if (locKey === 'home') {
           const cost = drawnKwh * settings.priceHome;
           const lossCost = lossKwh * settings.priceHome;
@@ -3433,7 +3434,7 @@
             <div class="metric-item">
               <span class="metric-label">Dont pertes thermiques</span>
               <span class="metric-val text-amber">${fmtEuro(lossCost)}</span>
-              <span class="metric-sub">${fmtNum(lossKwh, 1)} kWh non stockés</span>
+              <span class="metric-sub">${fmtNum(lossKwh, 0)} kWh non stockés</span>
             </div>
           `;
           el.bilLossEuro.textContent = fmtEuro(lossCost);
@@ -3627,10 +3628,10 @@
         el.tempPlusBtn.disabled = state.tempC >= TEMP_MAX;
 
         // BLOC 6 : BILAN
-        el.bilUsefulKwh.textContent = `${fmtNum(usefulKwh, 1)} kWh`;
+        el.bilUsefulKwh.textContent = `${fmtNum(usefulKwh, 0)} kWh`;
         el.bilLossLabel.textContent = `Pertes (${Math.round((1 - profile.eff) * 100)} %)`;
-        el.bilLossKwh.textContent = `${fmtNum(lossKwh, 1)} kWh`;
-        el.bilDrawnKwh.textContent = `${fmtNum(drawnKwh, 1)} kWh`;
+        el.bilLossKwh.textContent = `${fmtNum(lossKwh, 0)} kWh`;
+        el.bilDrawnKwh.textContent = `${fmtNum(drawnKwh, 0)} kWh`;
         el.bilKmCity.textContent = `+${kmCity} km`;
         el.bilKmCitySub.textContent = `${fmtNum(conso.city, 1)} kWh/100 km`;
         el.bilKmHighway.textContent = `+${kmHighway} km`;
